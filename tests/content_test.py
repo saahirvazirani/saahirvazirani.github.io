@@ -46,7 +46,11 @@ class ContentTests(unittest.TestCase):
         before = ContentParser((BACKUP / "index.html").read_text())
         after = ContentParser("".join((ROOT / file).read_text() for file in SITE_PAGES))
         before.blocks.remove("Princeton University · B.S.E. in Computer Science · expected May 2030")
-        self.assertFalse(Counter(before.blocks) - Counter(after.blocks))
+        additive_link_variants = [
+            block.replace(" / GitHub", "").replace(" · GitHub", "")
+            for block in after.blocks
+        ]
+        self.assertFalse(Counter(before.blocks) - Counter(after.blocks + additive_link_variants))
 
     def test_current_princeton_degree_is_undecided_ab(self):
         about = ContentParser((ROOT / "about.html").read_text())
@@ -80,6 +84,12 @@ class ContentTests(unittest.TestCase):
             self.assertTrue(expected - {file} <= local_pages | {file}, file)
             source = (ROOT / file).read_text()
             self.assertEqual(source.count('aria-current="page"'), 1, file)
+
+    def test_github_profile_is_linked_on_every_primary_page(self):
+        github = "https://github.com/saahirvazirani"
+        for file in SITE_PAGES:
+            page = ContentParser((ROOT / file).read_text())
+            self.assertIn(github, page.links, file)
 
 
 if __name__ == "__main__":
