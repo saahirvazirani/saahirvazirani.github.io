@@ -9,8 +9,10 @@
       content="Saahir Vazirani works on AI safety, AI safety entrepreneurship, public policy, and research."
     />
     <meta name="theme-color" content="#080b12" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=20261024" />
+    <link rel="stylesheet" href="styles.css?v=20261205" />
   </head>
   <body>
     <a class="skip-link" href="#page-title">Skip to content</a>
@@ -28,24 +30,24 @@
 
       <section class="intro-block" aria-labelledby="page-title">
         <div class="intro-copy">
-        <h1 id="page-title" tabindex="-1"><span>Saahir</span> <span>Vazirani</span></h1>
-        <p class="fields">AI safety · entrepreneurship · public policy · research</p>
-        <p class="lede">
-          I work on the technical and policy questions around increasingly capable AI systems:
-          how they behave, how they should be governed, and how they can remain useful to the
-          public. I am also interested in the broader AI safety entrepreneurship field: building,
-          supporting, and studying ventures that turn safety ideas into useful technical and
-          institutional capacity.
-        </p>
-        <p class="intro-links">
-          <a href="mailto:vaziranisaahir@gmail.com">Email</a>
-          <span aria-hidden="true">/</span>
-          <a href="https://www.linkedin.com/in/saahir-vazirani-5850a9297/" target="_blank" rel="noreferrer">LinkedIn</a>
-          <span aria-hidden="true">/</span>
-          <a href="https://github.com/saahirvazirani" target="_blank" rel="noreferrer">GitHub</a>
-          <span aria-hidden="true">/</span>
-          <a href="https://saahirvazirani.github.io" target="_blank" rel="noreferrer">Website</a>
-        </p>
+          <p class="page-kicker">AI safety · public policy · entrepreneurship</p>
+          <h1 id="page-title" tabindex="-1"><span>Saahir</span> <span>Vazirani</span></h1>
+          <p class="hero-thesis">
+            I am a Princeton undergraduate working on how increasingly capable AI systems behave,
+            how they should be governed, and how safety work can become useful institutions.
+          </p>
+          <p class="lede">
+            My recent work spans model evaluation at Triage, AI safety research through SPAR,
+            and youth online-safety policy in New Jersey. I am especially interested in AI safety
+            entrepreneurship: turning technical and policy insight into organizations that matter.
+          </p>
+          <p class="intro-links">
+            <a href="mailto:saahir@princeton.edu">saahir@princeton.edu</a>
+            <span aria-hidden="true">/</span>
+            <a href="https://www.linkedin.com/in/saahir-vazirani-5850a9297/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span aria-hidden="true">/</span>
+            <a href="https://github.com/saahirvazirani" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </p>
         </div>
         <div class="signal-scene">
           <svg class="signal-fallback" viewBox="0 0 600 600" fill="none" aria-hidden="true">
@@ -64,22 +66,36 @@
             <button class="motion-toggle" type="button" hidden>Pause animation</button>
           </div>
         </div>
-        <a class="explore-link" href="#focus-heading">Explore my work <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" /></svg></a>
+        <a class="explore-link" href="#selected-heading">Selected work <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" /></svg></a>
       </section>
 
-      <section class="section focus-section" aria-labelledby="focus-heading">
+      <section class="section selected-section" aria-labelledby="selected-heading">
         <div class="section-heading">
-          <h2 id="focus-heading">What I am thinking about</h2>
+          <h2 id="selected-heading">Selected work</h2>
         </div>
-        <p>
-          AI safety and alignment, AI safety entrepreneurship, AI governance, defense AI,
-          autonomous weapons, UAS/UTM policy, human-centric regulation, and the public-interest
-          institutions needed for advanced AI.
-        </p>
-        <p>
-          Alongside research, I care about making policy legible and actionable through advocacy,
-          civic education, and public-facing technical work.
-        </p>
+        <div class="signal-list">
+          <a href="work.html#triage">
+            <span>Technical evaluation</span>
+            <strong>Triage</strong>
+            <small>Ran 1,200 controlled tasks to study how compute and quantization can change model behavior.</small>
+          </a>
+          <a href="research.html#spar-project">
+            <span>AI safety research</span>
+            <strong>SPAR</strong>
+            <small>Selected from 1,600+ applicants and built a public GDPval capability demonstration.</small>
+          </a>
+          <a href="work.html#a4015">
+            <span>Public policy</span>
+            <strong>New Jersey A4015</strong>
+            <small>Spoke at the Assembly committee and at the Governor's bill signing after passage.</small>
+          </a>
+          <a href="research.html#defensive-agent">
+            <span>AI security</span>
+            <strong>Defensive AI agent</strong>
+            <small>Placed third and won in a hackathon with an agent for LLM-assisted polymorphic malware.</small>
+          </a>
+        </div>
+        <p class="section-note"><a href="research.html">All research and projects</a> · <a href="work.html">All experience and public work</a></p>
       </section>
 
       <section class="section" id="writing" aria-labelledby="writing-heading">
@@ -92,7 +108,7 @@
         <p class="section-note">
           <a href="blogs.html">Browse all posts</a>
           <span aria-hidden="true"> · </span>
-          <a href="https://substack.com/@saahirvazirani" target="_blank" rel="noreferrer">Substack</a>
+          <a href="https://substack.com/@saahirvazirani" target="_blank" rel="noopener noreferrer">Substack</a>
           <span aria-hidden="true"> · </span>
           <a href="BLOG_TEMPLATE.md">Suggest a post</a>
         </p>
@@ -103,68 +119,38 @@
 
       <section class="section" aria-labelledby="pathways-heading">
         <div class="section-heading">
-          <h2 id="pathways-heading">Explore</h2>
+          <h2 id="pathways-heading">Full record</h2>
         </div>
         <div class="pathway-list">
           <a class="pathway-link" href="research.html">
-            <span>01</span><strong>Research</strong><small>Papers and technical projects</small>
+            <strong>Research</strong><small>Every paper and technical project</small>
           </a>
           <a class="pathway-link" href="work.html">
-            <span>02</span><strong>Work</strong><small>Experience and public service</small>
+            <strong>Work</strong><small>Experience, advocacy, and public service</small>
           </a>
           <a class="pathway-link" href="about.html">
-            <span>03</span><strong>About</strong><small>Education, honors, and training</small>
+            <strong>About</strong><small>Education, honors, training, and contact</small>
           </a>
         </div>
       </section>
 
       <footer class="site-footer" id="contact">
-        <h2>Let's think<br />forward.</h2>
+        <h2>Contact</h2>
         <p>Open to conversations about AI safety, AI safety entrepreneurship, public policy, research, and public-interest technology.</p>
         <p>
-          <a href="mailto:vaziranisaahir@gmail.com">vaziranisaahir@gmail.com</a>
+          <a href="mailto:saahir@princeton.edu">saahir@princeton.edu</a>
           <span aria-hidden="true"> · </span>
-          <a href="https://www.linkedin.com/in/saahir-vazirani-5850a9297/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/saahir-vazirani-5850a9297/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <span aria-hidden="true"> · </span>
-          <a href="https://github.com/saahirvazirani" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/saahirvazirani" target="_blank" rel="noopener noreferrer">GitHub</a>
           <span aria-hidden="true"> · </span>
-          <a href="https://saahirvazirani.github.io" target="_blank" rel="noreferrer">Website</a>
+          <a href="https://saahirvazirani.github.io" target="_blank" rel="noopener noreferrer">Website</a>
           <span aria-hidden="true"> · </span>
-          <a href="https://substack.com/@saahirvazirani" target="_blank" rel="noreferrer">Substack</a>
+          <a href="https://substack.com/@saahirvazirani" target="_blank" rel="noopener noreferrer">Substack</a>
         </p>
       </footer>
     </main>
 
-    <script src="blogs/posts.js"></script>
-    <script src="site.js?v=20261024" defer></script>
-    <script src="blogs/substack.js?v=2"></script>
-    <script>
-      const latestWriting = document.querySelector("#latest-writing");
-      const latestPost = (window.BLOG_POSTS || [])[0];
-
-      if (latestPost) {
-        const article = document.createElement("article");
-        article.className = "latest-post";
-
-        const date = document.createElement("p");
-        date.className = "post-date";
-        date.textContent = latestPost.date;
-        article.append(date);
-
-        const heading = document.createElement("h3");
-        const link = document.createElement("a");
-        link.href = "blogs.html";
-        link.textContent = latestPost.title;
-        heading.append(link);
-        article.append(heading);
-
-        const summary = document.createElement("p");
-        summary.textContent = latestPost.summary;
-        article.append(summary);
-        latestWriting.replaceChildren(article);
-      }
-
-      loadSubstackPosts(document.querySelector("#latest-substack"), 2);
-    </script>
+    <script src="site.js?v=20261205" defer></script>
   </body>
 </html>

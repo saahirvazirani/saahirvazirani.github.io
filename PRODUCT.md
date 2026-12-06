@@ -12,7 +12,7 @@ research, public work, education, honors, and writing.
 - Preserve the current substantive content and all research and project links.
 - Keep the existing GitHub Pages deployment and local blog publishing workflow.
 - Preserve the Substack integration and a recoverable copy of the old site.
-- Contact email: vaziranisaahir@gmail.com.
+- Contact email: saahir@princeton.edu.
 - User-requested direction: unique blue-and-black theme and dynamic animations,
   inspired by Cadence and the Awwwards animation collection.
 

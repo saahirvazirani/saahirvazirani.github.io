@@ -45,12 +45,35 @@ class ContentTests(unittest.TestCase):
     def test_all_homepage_information_preserved_across_site(self):
         before = ContentParser((BACKUP / "index.html").read_text())
         after = ContentParser("".join((ROOT / file).read_text() for file in SITE_PAGES))
-        before.blocks.remove("Princeton University · B.S.E. in Computer Science · expected May 2030")
+        refined_homepage_blocks = {
+            "Princeton University · B.S.E. in Computer Science · expected May 2030",
+            "AI safety · entrepreneurship · public policy · research",
+            "I work on the technical and policy questions around increasingly capable AI systems: how they behave, how they should be governed, and how they can remain useful to the public. I am also interested in the broader AI safety entrepreneurship field: building, supporting, and studying ventures that turn safety ideas into useful technical and institutional capacity.",
+            "Email / LinkedIn / Website",
+            "What I am thinking about",
+            "AI safety and alignment, AI safety entrepreneurship, AI governance, defense AI, autonomous weapons, UAS/UTM policy, human-centric regulation, and the public-interest institutions needed for advanced AI.",
+            "vaziranisaahir@gmail.com · LinkedIn · Website · Substack",
+        }
+        before.blocks = [block for block in before.blocks if block not in refined_homepage_blocks]
         additive_link_variants = [
             block.replace(" / GitHub", "").replace(" · GitHub", "")
             for block in after.blocks
         ]
         self.assertFalse(Counter(before.blocks) - Counter(after.blocks + additive_link_variants))
+
+    def test_refined_positioning_keeps_legacy_focus_areas(self):
+        source = " ".join((ROOT / file).read_text().lower() for file in SITE_PAGES)
+        for phrase in (
+            "ai safety entrepreneurship",
+            "ai governance",
+            "defense ai",
+            "autonomous weapons",
+            "uas/utm policy",
+            "human-centric regulation",
+            "civic education",
+            "public-facing technical work",
+        ):
+            self.assertIn(phrase, source)
 
     def test_current_princeton_degree_is_undecided_ab(self):
         about = ContentParser((ROOT / "about.html").read_text())
@@ -60,7 +83,11 @@ class ContentTests(unittest.TestCase):
     def test_all_existing_external_links_preserved(self):
         before = ContentParser("".join((BACKUP / file).read_text() for file in ("index.html", "blogs.html")))
         after = ContentParser("".join((ROOT / file).read_text() for file in SITE_PAGES))
-        external = lambda links: [link for link in links if link and ("://" in link or link.startswith("mailto:"))]
+        canonical = {
+            "http://triage-sec.com": "https://www.triage-sec.com/",
+            "mailto:vaziranisaahir@gmail.com": "mailto:saahir@princeton.edu",
+        }
+        external = lambda links: [canonical.get(link, link) for link in links if link and ("://" in link or link.startswith("mailto:"))]
         self.assertFalse(Counter(external(before.links)) - Counter(external(after.links)))
 
     def test_existing_blog_content_unchanged(self):

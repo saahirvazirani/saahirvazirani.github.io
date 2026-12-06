@@ -8,7 +8,7 @@
     "test": "node --test tests/writing-pipeline.test.mjs tests/motion.test.mjs"
   },
   "dependencies": {
-    "fast-xml-parser": "5.11.2",
+    "fast-xml-parser": "5.12.1",
     "parse5": "8.0.1",
     "sanitize-html": "2.18.1"
   }

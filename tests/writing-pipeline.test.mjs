@@ -53,6 +53,7 @@ test('output is escaped and script links are removed', () => {
   assert.match(html, /&lt;script&gt;/);
   assert.doesNotMatch(html, /<script>/);
   assert.throws(() => postCard({ title: 'x', slug: 'x', body: [], links: [{ url: 'javascript:alert(1)' }] }, { full: true }));
+  assert.throws(() => postCard({ title: 'x', slug: 'x', body: [], links: [{ url: 'http://example.com' }] }, { full: true }));
   assert.throws(() => render('<div id="x"></div><div id="x"></div>', { x: '' }));
 });
 
@@ -65,6 +66,14 @@ test('build renders source templates and nested post pages without browser feed'
   const article = await readFile(join(root, 'dist/blog', post.slug, 'index.html'), 'utf8');
   for (const page of [home, index, article, ...sectionPages]) {
     assert.doesNotMatch(page, /loadSubstackPosts|blogs\/substack\.js|blogs\/posts\.js/);
+    assert.match(page, /http-equiv="Content-Security-Policy"/);
+    assert.match(page, /name="referrer" content="strict-origin-when-cross-origin"/);
+    assert.doesNotMatch(page, /<script(?![^>]*\bsrc=)[^>]*>/i);
+    assert.doesNotMatch(page, /<style\b/i);
+    assert.doesNotMatch(page, /href="http:\/\//i);
+    for (const tag of page.matchAll(/<a\b[^>]*target="_blank"[^>]*>/gi)) {
+      assert.match(tag[0], /rel="[^"]*noopener[^"]*noreferrer[^"]*"/i);
+    }
   }
   assert.match(home, /Coming soon/);
   assert.match(index, /Coming soon/);
@@ -75,6 +84,7 @@ test('build renders source templates and nested post pages without browser feed'
   assert.ok(article.includes(post.body[0]));
   assert.match(article, /rel="canonical"/);
   assert.match(article, /property="og:title"/);
+  assert.match(article, /github\.com\/saahirvazirani/);
   assert.match(sectionPages[0], /Autonomy in Conflict/);
   assert.match(sectionPages[1], /Triage · Member of Technical Staff/);
   assert.match(sectionPages[1], /Cardboard · Student Ambassador/);

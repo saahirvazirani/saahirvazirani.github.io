@@ -39,7 +39,7 @@ export function postCard(post, { full = false, latest = false } = {}) {
     html += post.body.map(p => `<p>${escapeHtml(p)}</p>`).join('');
     const links = (post.links || []).map(item => {
       const url = new URL(item.url);
-      if (!['http:', 'https:'].includes(url.protocol)) throw new Error('Invalid post link');
+      if (url.protocol !== 'https:') throw new Error('Post links must use HTTPS');
       return `<a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.label)}</a>`;
     });
     if (links.length) html += `<p class="blog-links">${links.join(' · ')}</p>`;
@@ -63,10 +63,10 @@ function displayDate(value) {
 function allPosts(local, substack) {
   const known = new Set(local.map(post => post.originalUrl).filter(Boolean).map(url => new URL(url).href.replace(/\/$/, '')));
   const entries = local.map(post => {
-    if (post.originalUrl && !['http:', 'https:'].includes(new URL(post.originalUrl).protocol)) throw new Error('Invalid original publication URL');
+    if (post.originalUrl && new URL(post.originalUrl).protocol !== 'https:') throw new Error('Original publication URLs must use HTTPS');
     const links = (post.links || []).map(item => {
       const url = new URL(item.url);
-      if (!['http:', 'https:'].includes(url.protocol)) throw new Error('Invalid post link');
+      if (url.protocol !== 'https:') throw new Error('Post links must use HTTPS');
       return `<a href="${escapeHtml(url.href)}" rel="noopener noreferrer">${escapeHtml(item.label)}</a>`;
     });
     return { ...post, text: post.body.join(' '), html: post.body.map(p => `<p>${escapeHtml(p)}</p>`).join('') + (links.length ? `<p>${links.join(' · ')}</p>` : ''), source: post.originalUrl || '', sourceType: 'local' };
@@ -103,7 +103,7 @@ function article(post) {
   const canonical = `https://saahirvazirani.github.io/blog/${post.slug}/`;
   const source = post.source ? `<p><a href="${escapeHtml(post.source)}" rel="noopener noreferrer">Read the original publication</a></p>` : '';
   const label = post.contentType === 'excerpt' ? '<p class="blog-summary">Excerpt from Substack</p>' : '';
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | Saahir Vazirani</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:type" content="article"><meta property="og:url" content="${canonical}"><meta name="twitter:card" content="summary"><meta name="theme-color" content="#080b12"><link rel="stylesheet" href="/styles.css?v=20261024"></head><body><a class="skip-link" href="#page-title">Skip to content</a><main class="page blog-page"><header class="site-header"><a class="site-name" href="/">Saahir Vazirani</a><nav aria-label="Primary navigation"><a href="/">Home</a><a href="/research.html">Research</a><a href="/work.html">Work</a><a href="/about.html">About</a><a href="/blogs.html" aria-current="page">Writing</a></nav></header><section class="intro-block blog-intro article-intro"><p class="back-link"><a href="/blogs.html">Back to writing</a></p><h1 id="page-title" tabindex="-1">${title}</h1><p class="post-date">${escapeHtml(displayDate(post.date))}</p></section><article class="blog-post article-body">${label}${post.html}${source}</article><footer class="site-footer"><p><a href="/blogs.html">Back to writing</a> · <a href="mailto:vaziranisaahir@gmail.com">Email</a> · <a href="https://substack.com/@saahirvazirani">Substack</a></p></footer></main></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | Saahir Vazirani</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:type" content="article"><meta property="og:url" content="${canonical}"><meta name="twitter:card" content="summary"><meta name="theme-color" content="#080b12"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="preload" href="/assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/styles.css?v=20261205"></head><body><a class="skip-link" href="#page-title">Skip to content</a><main class="page blog-page"><header class="site-header"><a class="site-name" href="/">Saahir Vazirani</a><nav aria-label="Primary navigation"><a href="/">Home</a><a href="/research.html">Research</a><a href="/work.html">Work</a><a href="/about.html">About</a><a href="/blogs.html" aria-current="page">Writing</a></nav></header><section class="intro-block blog-intro article-intro"><p class="back-link"><a href="/blogs.html">Back to writing</a></p><h1 id="page-title" tabindex="-1">${title}</h1><p class="post-date">${escapeHtml(displayDate(post.date))}</p></section><article class="blog-post article-body">${label}${post.html}${source}</article><footer class="site-footer"><p><a href="/blogs.html">Back to writing</a> · <a href="mailto:saahir@princeton.edu">Email</a> · <a href="https://github.com/saahirvazirani" rel="noopener noreferrer">GitHub</a> · <a href="https://substack.com/@saahirvazirani" rel="noopener noreferrer">Substack</a></p></footer></main></body></html>`;
 }
 
 function substackCards(posts) {
@@ -157,9 +157,6 @@ export function render(source, replacements, { nested = false, title } = {}) {
         }
       }
     });
-    const style = parseFragment('<style>.blog-post img{max-width:100%;height:auto}.blog-post pre{overflow-x:auto}.blog-post figure{margin:2rem 0}</style>').childNodes[0];
-    style.parentNode = head;
-    head.childNodes.push(style);
   }
   if (title) {
     if (!titleNode) throw new Error('Missing title');
