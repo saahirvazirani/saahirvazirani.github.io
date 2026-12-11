@@ -14,7 +14,11 @@ research, public work, education, honors, and writing.
 - Preserve the Substack integration and a recoverable copy of the old site.
 - Contact email: saahir@princeton.edu.
 - User-requested direction: a minimal one-page portfolio with persistent light and
-  dark modes, while preserving the site's blue-and-black identity.
+  dark modes, a personal notebook feel, Bricolage Grotesque headings, and selective
+  bold emphasis, while preserving the site's blue-and-black identity.
+- Opening positioning: technical and policy background, exploring embodied AI.
+- Optional embodied agent explores the visible page around text and controls;
+  visitors can direct it with pointer, touch, or keyboard and stop it at any time.
 
 ## Evidence
 Existing index.html, blogs.html, blogs/posts.js, and blogs/substack.js are the

@@ -9,8 +9,9 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin />
-    <script src="theme.js?v=20261210"></script>
-    <link rel="stylesheet" href="styles.css?v=20261210" />
+    <link rel="preload" href="assets/fonts/bricolage-grotesque.ttf" as="font" type="font/ttf" crossorigin />
+    <script src="theme.js?v=notebook-v2"></script>
+    <link rel="stylesheet" href="styles.css?v=notebook-v2" />
   </head>
   <body>
     <a class="skip-link" href="#page-title">Skip to content</a>
@@ -30,14 +31,11 @@
 
       <section class="one-page-intro" aria-labelledby="page-title">
         <h1 id="page-title" tabindex="-1">Hey, I’m Saahir.</h1>
-        <p class="hero-thesis">I’m from central New Jersey (it exists) and study computer science, technology policy, and economics at Princeton.</p>
-        <p class="lede">Previously, I worked on alignment and model evaluation at <a href="#triage">Triage</a>, was a <a href="#spar-project">SPAR fellow</a>, and served as a <a href="#ymca">National YMCA Youth Advocate</a>. I’m interested in AI safety entrepreneurship: turning technical and policy insight into useful institutions.</p>
+        <p class="hero-thesis">I’m from <strong>central New Jersey</strong> (it exists) and study computer science, technology policy, and economics at <strong>Princeton</strong>.</p>
+        <p class="lede">Previously, I worked on alignment and model evaluation at <a href="#triage"><strong>Triage</strong></a>, was a <a href="#spar-project"><strong>SPAR fellow</strong></a>, and served as a <a href="#ymca"><strong>National YMCA Youth Advocate</strong></a>.</p>
+        <p class="lede">I have a <strong>technical and policy background</strong>, and I’m exploring <strong>embodied AI</strong>.</p>
         <p class="hero-note">I believe we’re approaching the zenith of the rate of innovation, and we need to ensure we do so responsibly.</p>
         <button class="safety-toggle" type="button" aria-pressed="false" hidden>Explore AI safety mode</button>
-        <div class="safety-field" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span><span></span>
-          <span></span><span></span><span></span><span></span><span></span><span></span>
-        </div>
         <p class="intro-links">
           <a href="mailto:saahir@princeton.edu">saahir@princeton.edu</a><span aria-hidden="true">/</span>
           <a href="https://www.linkedin.com/in/saahir-vazirani-5850a9297/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span aria-hidden="true">/</span>
@@ -48,10 +46,10 @@
       <section class="section selected-section" aria-labelledby="selected-heading">
         <div class="section-heading"><h2 id="selected-heading">Selected work</h2></div>
         <div class="signal-list">
-          <a href="#triage"><span>Technical evaluation</span><strong>Triage</strong><small>Ran 1,200 controlled tasks to study how compute and quantization can change model behavior.</small></a>
-          <a href="#spar-project"><span>AI safety research</span><strong>SPAR</strong><small>Selected from 1,600+ applicants and built a public GDPval capability demonstration.</small></a>
+          <a href="#triage"><span>Technical evaluation</span><strong>Triage</strong><small>Ran <strong>1,200 controlled tasks</strong> to study how compute and quantization can change model behavior.</small></a>
+          <a href="#spar-project"><span>AI safety research</span><strong>SPAR</strong><small>Selected from <strong>1,600+ applicants</strong> and built a public GDPval capability demonstration.</small></a>
           <a href="#a4015"><span>Public policy</span><strong>New Jersey A4015</strong><small>Spoke at the Assembly committee and at the Governor's bill signing after passage.</small></a>
-          <a href="#defensive-agent"><span>AI security</span><strong>Defensive AI agent</strong><small>Placed third and won in a hackathon with an agent for LLM-assisted polymorphic malware.</small></a>
+          <a href="#defensive-agent"><span>AI security</span><strong>Defensive AI agent</strong><small><strong>Placed third</strong> and won in a hackathon with an agent for LLM-assisted polymorphic malware.</small></a>
         </div>
       </section>
 
@@ -152,6 +150,7 @@
       </footer>
       <blockquote class="closing-quote">“A robot may not harm humanity, or, by inaction, allow humanity to come to harm.” <cite>— Isaac Asimov, the Zeroth Law of Robotics</cite><p>Taking precedence over all other laws.</p></blockquote>
     </main>
-    <script src="site.js?v=20261210" defer></script>
+    <script src="site.js?v=notebook-v2" defer></script>
+    <script src="agent.js?v=notebook-v2" defer></script>
   </body>
 </html>

@@ -71,7 +71,7 @@ test('build renders source templates and nested post pages without browser feed'
     assert.doesNotMatch(page, /<script(?![^>]*\bsrc=)[^>]*>/i);
     assert.doesNotMatch(page, /<style\b/i);
     assert.doesNotMatch(page, /href="http:\/\//i);
-    assert.match(page, /theme\.js\?v=20261210/);
+    assert.match(page, /theme\.js\?v=notebook-v2/);
     assert.match(page, /class="theme-toggle"/);
     for (const tag of page.matchAll(/<a\b[^>]*target="_blank"[^>]*>/gi)) {
       assert.match(tag[0], /rel="[^"]*noopener[^"]*noreferrer[^"]*"/i);
@@ -82,6 +82,9 @@ test('build renders source templates and nested post pages without browser feed'
     assert.match(home, new RegExp(`id="${id}"`));
   }
   assert.match(home, /zenith/i);
+  assert.match(home, /agent\.js\?v=notebook-v2/);
+  assert.match(home, /embodied AI/);
+  assert.ok((await readFile(join(root, 'dist/assets/fonts/bricolage-grotesque.ttf'))).length > 0);
   assert.match(index, /Coming soon/);
   assert.ok(home.includes(`blog/${post.slug}/`));
   assert.ok(index.includes(`blog/${post.slug}/`));

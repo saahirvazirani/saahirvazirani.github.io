@@ -36,47 +36,6 @@ test('malformed hash encoding does not break initialization', () => {
   }));
 });
 
-test('safety button and keyboard phrase toggle accessible mode', () => {
-  const events = {};
-  const root = { dataset: {} };
-  const button = {
-    hidden: true,
-    attrs: {},
-    setAttribute(key, value) { this.attrs[key] = value; },
-    addEventListener(name, fn) { events.click = fn; },
-  };
-  const timers = new Map();
-  let timerId = 0;
-  runInNewContext(siteScript, {
-    window: {
-      location: { hash: '' },
-      addEventListener(name, fn) { events[name] = fn; },
-      IntersectionObserver: undefined,
-    },
-    document: {
-      documentElement: root,
-      getElementById() {},
-      querySelectorAll: () => [],
-      querySelector: selector => selector === '.safety-toggle' ? button : null,
-    },
-    setTimeout(fn) { timers.set(++timerId, fn); return timerId; },
-    clearTimeout(id) { timers.delete(id); },
-    decodeURIComponent,
-  });
-  assert.equal(button.hidden, false);
-  assert.equal(button.textContent, 'Explore AI safety mode');
-  assert.equal(button.attrs['aria-pressed'], 'false');
-  for (const key of 'ai safety') events.keydown({ key, target: {}, ctrlKey: false, metaKey: false, altKey: false });
-  assert.equal(root.dataset.safety, 'active');
-  assert.equal(button.textContent, 'Reset AI safety mode');
-  assert.equal(button.attrs['aria-pressed'], 'true');
-  events.keydown({ key: 'Escape', target: {}, ctrlKey: false, metaKey: false, altKey: false });
-  assert.equal(root.dataset.safety, undefined);
-  assert.equal(button.attrs['aria-pressed'], 'false');
-  events.click();
-  assert.equal(root.dataset.safety, 'active');
-});
-
 test('navigation highlights visible sections and clears after leaving', () => {
   const section = { id: 'research' };
   const attributes = {};

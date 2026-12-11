@@ -10,19 +10,22 @@ a concise thesis, selected work, the full research and experience record, backgr
 and writing. Permanent article pages and legacy routes remain available.
 
 ## Rules
-- Self-hosted Manrope; bright, spacious headings and restrained body typography.
+- Self-hosted Bricolage Grotesque for names and headings, Manrope for body text.
+  Conversational paragraphs, compact lists, selective bold emphasis, and whitespace
+  create the personal notebook direction approved December 10, 2026.
 - Dark palette: #080b12 with readable blue #78a5ff. Light palette: cool paper
   #f6f7fb with blue #175ed3. The saved preference is applied before first paint.
 - Native scrolling, text selection, links and details. No scroll hijacking,
   custom cursor, autoplay audio, loading gate, canvas, or continuous animation.
-- Desktop content uses a left heading rail and a wider right reading column;
-  mobile becomes a single column. Reading pages prioritize a comfortable measure.
+- One comfortable reading column replaces the repeated heading rail and ruled grids.
+  Native disclosures retain the complete record without overwhelming the first screen.
 - Research, Work, About, and Writing are sections on the primary page. Legacy routes
   remain for compatibility; article permalinks remain separate for readable URLs.
 - All biography and article content works without JavaScript. JavaScript only manages
   theme preference, section highlighting, hash-linked disclosures, and an optional
-  AI safety field activated by its button or typing "ai safety". Escape resets it;
-  reduced-motion users see static state changes. No keystrokes are transmitted.
+  embodied agent activated by its button or typing "ai safety". It finds paths around
+  visible text and controls. Escape resets it; reduced-motion users see a static route
+  preview. No keystrokes or pointer positions are transmitted.
 - Preserve every existing substantive statement and destination; do not add claims.
 
 ## Review inputs
