@@ -46,6 +46,7 @@ class ContentTests(unittest.TestCase):
         before = ContentParser((BACKUP / "index.html").read_text())
         after = ContentParser("".join((ROOT / file).read_text() for file in SITE_PAGES))
         refined_homepage_blocks = {
+            "Saahir Vazirani",
             "Princeton University · B.S.E. in Computer Science · expected May 2030",
             "AI safety · entrepreneurship · public policy · research",
             "I work on the technical and policy questions around increasingly capable AI systems: how they behave, how they should be governed, and how they can remain useful to the public. I am also interested in the broader AI safety entrepreneurship field: building, supporting, and studying ventures that turn safety ideas into useful technical and institutional capacity.",
@@ -53,6 +54,7 @@ class ContentTests(unittest.TestCase):
             "What I am thinking about",
             "AI safety and alignment, AI safety entrepreneurship, AI governance, defense AI, autonomous weapons, UAS/UTM policy, human-centric regulation, and the public-interest institutions needed for advanced AI.",
             "vaziranisaahir@gmail.com · LinkedIn · Website · Substack",
+            "Loading recent Substack posts...",
         }
         before.blocks = [block for block in before.blocks if block not in refined_homepage_blocks]
         additive_link_variants = [
@@ -84,6 +86,7 @@ class ContentTests(unittest.TestCase):
         before = ContentParser("".join((BACKUP / file).read_text() for file in ("index.html", "blogs.html")))
         after = ContentParser("".join((ROOT / file).read_text() for file in SITE_PAGES))
         canonical = {
+            "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5917022": "https://perrininstitution.org/archive/research/ai-strategic-trade-asset",
             "http://triage-sec.com": "https://www.triage-sec.com/",
             "mailto:vaziranisaahir@gmail.com": "mailto:saahir@princeton.edu",
         }
@@ -103,14 +106,42 @@ class ContentTests(unittest.TestCase):
                 if link.startswith("#"):
                     self.assertIn(link[1:], page.ids)
 
-    def test_primary_pages_have_consistent_navigation(self):
-        expected = {"index.html", "research.html", "work.html", "about.html", "blogs.html"}
-        for file in SITE_PAGES:
-            page = ContentParser((ROOT / file).read_text())
-            local_pages = {link.split("#", 1)[0] for link in page.links if link and link.endswith(".html")}
-            self.assertTrue(expected - {file} <= local_pages | {file}, file)
+    def test_homepage_is_the_complete_one_page_portfolio(self):
+        home = ContentParser((ROOT / "index.html").read_text())
+        self.assertTrue({"research", "work", "about", "writing"} <= set(home.ids))
+        for destination in ("#research", "#work", "#about", "#writing"):
+            self.assertIn(destination, home.links)
+        self.assertEqual((ROOT / "index.html").read_text().count('aria-current="page"'), 0)
+
+        source = (ROOT / "index.html").read_text()
+        for phrase in (
+            "Autonomy in Conflict",
+            "Towards Human-Centric AI Regulation",
+            "A.I. as a Strategic Trade Asset",
+            "A Defensive AI Agent",
+            "SPAR: GDPval capability demonstration",
+            "Machine Unlearning",
+            "Nuclear Nonproliferation",
+            "Green AI",
+            "Sleeper Agents Detector",
+            "Cardboard · Student Ambassador",
+            "Triage · Member of Technical Staff",
+            "Ballotpedia",
+            "Youth Lieutenant Governor",
+            "YMCA Youth Advocate Program",
+            "Encode · Education Volunteer",
+            "A4015 / New Jersey Kids Code",
+            "Morgan Stanley Finance Academy",
+            "Bachelor of Arts (A.B.)",
+            "BlueDot Impact",
+        ):
+            self.assertIn(phrase, source)
+
+    def test_legacy_routes_keep_consistent_navigation(self):
+        for file in ("research.html", "work.html", "about.html", "blogs.html"):
             source = (ROOT / file).read_text()
             self.assertEqual(source.count('aria-current="page"'), 1, file)
+            self.assertIn("theme.js?v=20261210", source)
 
     def test_github_profile_is_linked_on_every_primary_page(self):
         github = "https://github.com/saahirvazirani"

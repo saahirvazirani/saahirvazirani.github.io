@@ -71,11 +71,17 @@ test('build renders source templates and nested post pages without browser feed'
     assert.doesNotMatch(page, /<script(?![^>]*\bsrc=)[^>]*>/i);
     assert.doesNotMatch(page, /<style\b/i);
     assert.doesNotMatch(page, /href="http:\/\//i);
+    assert.match(page, /theme\.js\?v=20261210/);
+    assert.match(page, /class="theme-toggle"/);
     for (const tag of page.matchAll(/<a\b[^>]*target="_blank"[^>]*>/gi)) {
       assert.match(tag[0], /rel="[^"]*noopener[^"]*noreferrer[^"]*"/i);
     }
   }
   assert.match(home, /Coming soon/);
+  for (const id of ['research', 'work', 'about', 'writing', 'triage', 'spar-project', 'a4015', 'defensive-agent']) {
+    assert.match(home, new RegExp(`id="${id}"`));
+  }
+  assert.match(home, /zenith/i);
   assert.match(index, /Coming soon/);
   assert.ok(home.includes(`blog/${post.slug}/`));
   assert.ok(index.includes(`blog/${post.slug}/`));
@@ -89,7 +95,8 @@ test('build renders source templates and nested post pages without browser feed'
   assert.match(sectionPages[1], /Triage · Member of Technical Staff/);
   assert.match(sectionPages[1], /Cardboard · Student Ambassador/);
   assert.match(sectionPages[2], /Princeton University/);
-  for (const [name, page] of [['home', home], ['writing', index], ['research', sectionPages[0]], ['work', sectionPages[1]], ['about', sectionPages[2]]]) {
+  assert.equal((home.match(/aria-current="page"/g) || []).length, 0, 'one-page home');
+  for (const [name, page] of [['writing', index], ['research', sectionPages[0]], ['work', sectionPages[1]], ['about', sectionPages[2]]]) {
     assert.equal((page.match(/aria-current="page"/g) || []).length, 1, name);
   }
   const substack = (await readSnapshot()).find(entry => entry.link.endsWith('/coming-soon'));
@@ -97,4 +104,5 @@ test('build renders source templates and nested post pages without browser feed'
   assert.ok(substackPage.includes(substack.body));
   if (substack.contentType === 'excerpt') assert.match(substackPage, /Excerpt from Substack/);
   assert.ok((await readFile(join(root, 'dist/assets/fonts/manrope.ttf'))).length > 0);
+  assert.match(await readFile(join(root, 'dist/theme.js'), 'utf8'), /saahir-theme/);
 });

@@ -9,20 +9,20 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=20261205" />
+    <script src="theme.js?v=20261210"></script>
+    <link rel="stylesheet" href="styles.css?v=20261210" />
   </head>
   <body>
     <a class="skip-link" href="#page-title">Skip to content</a>
     <main class="page">
       <header class="site-header">
         <a class="site-name" href="index.html">Saahir Vazirani</a>
-        <nav aria-label="Primary navigation">
-          <a href="index.html">Home</a>
-          <a href="research.html" aria-current="page">Research</a>
-          <a href="work.html">Work</a>
-          <a href="about.html">About</a>
-          <a href="blogs.html">Writing</a>
-        </nav>
+        <div class="header-controls"><nav aria-label="Primary navigation">
+          <a href="index.html#research" aria-current="page">Research</a>
+          <a href="index.html#work">Work</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#writing">Writing</a>
+        </nav><button class="theme-toggle" type="button" aria-label="Switch to light theme">Light</button></div>
       </header>
 
       <section class="page-intro" aria-labelledby="page-title">
@@ -36,6 +36,7 @@
           <h2 id="research-heading">Papers</h2>
         </div>
         <div class="entry-list">
+          <details><summary>Europe’s Defense AI Dilemma: Reconciling Ethics with Strategic Capability</summary><p>Comparative research on defense AI ecosystems and the tension between ethical governance and strategic capability in Europe. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5917022" target="_blank" rel="noopener noreferrer">View original</a></p></details>
           <details>
             <summary>Autonomy in Conflict: Legal, Technical, and Strategic Challenges of AI-Enabled Autonomous Weapon Systems Under International Humanitarian Law</summary>
             <p>Policy paper on treaty mechanisms for reducing the risks posed by autonomous weapons systems. <a aria-label="View original: Autonomy in Conflict: Legal, Technical, and Strategic Challenges of AI-Enabled Autonomous Weapon Systems Under International Humanitarian Law" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5806704" target="_blank" rel="noopener noreferrer">View original</a></p>
@@ -46,7 +47,7 @@
           </details>
           <details>
             <summary>A.I. as a Strategic Trade Asset: Designing Export Controls for the Next Generation of Semiconductors</summary>
-            <p>Work examining AI as a geopolitical and economic lever in strategic trade policy. <a aria-label="View original: A.I. as a Strategic Trade Asset: Designing Export Controls for the Next Generation of Semiconductors" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5917022" target="_blank" rel="noopener noreferrer">View original</a></p>
+            <p>Work examining AI as a geopolitical and economic lever in strategic trade policy. <a aria-label="View original: A.I. as a Strategic Trade Asset: Designing Export Controls for the Next Generation of Semiconductors" href="https://perrininstitution.org/archive/research/ai-strategic-trade-asset" target="_blank" rel="noopener noreferrer">View original</a></p>
           </details>
           <details>
             <summary>ResearchGate: Towards Human-Centric AI Regulation</summary>
@@ -96,6 +97,6 @@
         <p><a href="mailto:saahir@princeton.edu">Email</a> · <a href="https://github.com/saahirvazirani" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="work.html">Experience</a> · <a href="blogs.html">Writing</a></p>
       </footer>
     </main>
-    <script src="site.js?v=20261205" defer></script>
+    <script src="site.js?v=20261210" defer></script>
   </body>
 </html>

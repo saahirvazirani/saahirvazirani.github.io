@@ -1,29 +1,28 @@
 # Visual System
 
 ## Direction
-Blue on black, with the feel of a kinetic typographic poster and an open research
-index. The user chose an animated opening and quieter reading sections. Cadence's
-text-reveal and page-transition examples inform the timing, not copied code.
-The Awwwards animation collection informs the contrast in scale and composition.
+An understated researcher-builder index with dark and light modes. Deep navy,
+paper white, and one blue accent carry the visual identity; hierarchy comes from
+type, spacing, and rules rather than decorative animation or card grids.
 
-The December 2026 refinement makes the homepage read like a researcher-builder's
-brief: a one-screen thesis, concrete selected work, then writing and the full record.
-Reference sites informed the information hierarchy, while the visual treatment remains
-original to this site.
+The December 2026 refinement consolidates the portfolio into one continuous page:
+a concise thesis, selected work, the full research and experience record, background,
+and writing. Permanent article pages and legacy routes remain available.
 
 ## Rules
 - Self-hosted Manrope; bright, spacious headings and restrained body typography.
-- Black #080b12, electric blue #235af5, readable blue #79a8ff, text #f0f3fb.
-- One signature motion: an original canvas field of interconnecting closed paths.
-  It is decorative geometry, not a representation of research results.
+- Dark palette: #080b12 with readable blue #78a5ff. Light palette: cool paper
+  #f6f7fb with blue #175ed3. The saved preference is applied before first paint.
 - Native scrolling, text selection, links and details. No scroll hijacking,
-  custom cursor, autoplay audio, loading gate or content-dependent animation.
+  custom cursor, autoplay audio, loading gate, canvas, or continuous animation.
 - Desktop content uses a left heading rail and a wider right reading column;
   mobile becomes a single column. Reading pages prioritize a comfortable measure.
-- The animated opening belongs only to the homepage. Research, Work, About, and
-  Writing are separate, quieter reading pages with consistent primary navigation.
-- Motion pauses offscreen, in background tabs, on request, and by default with
-  reduced-motion preferences. All biography content works without JavaScript.
+- Research, Work, About, and Writing are sections on the primary page. Legacy routes
+  remain for compatibility; article permalinks remain separate for readable URLs.
+- All biography and article content works without JavaScript. JavaScript only manages
+  theme preference, section highlighting, hash-linked disclosures, and an optional
+  AI safety field activated by its button or typing "ai safety". Escape resets it;
+  reduced-motion users see static state changes. No keystrokes are transmitted.
 - Preserve every existing substantive statement and destination; do not add claims.
 
 ## Review inputs
@@ -36,8 +35,8 @@ original to this site.
   interface avoids the recurring "AI portfolio" signals: gradient text, glass cards,
   pill-heavy navigation, ornamental metrics, custom cursors, and motion in reading
   sections.
-- Motion is concentrated in the opening. The rest of the site uses hierarchy, spacing,
-  rules, and disclosure controls instead of decorative animation.
+- The site uses hierarchy, spacing, rules, and disclosure controls instead of
+  decorative motion.
 
 ## Recovery
 The complete previous site is in archive/site-2026-10-20. See its README for

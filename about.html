@@ -9,20 +9,20 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=20261205" />
+    <script src="theme.js?v=20261210"></script>
+    <link rel="stylesheet" href="styles.css?v=20261210" />
   </head>
   <body>
     <a class="skip-link" href="#page-title">Skip to content</a>
     <main class="page">
       <header class="site-header">
         <a class="site-name" href="index.html">Saahir Vazirani</a>
-        <nav aria-label="Primary navigation">
-          <a href="index.html">Home</a>
-          <a href="research.html">Research</a>
-          <a href="work.html">Work</a>
-          <a href="about.html" aria-current="page">About</a>
-          <a href="blogs.html">Writing</a>
-        </nav>
+        <div class="header-controls"><nav aria-label="Primary navigation">
+          <a href="index.html#research">Research</a>
+          <a href="index.html#work">Work</a>
+          <a href="index.html#about" aria-current="page">About</a>
+          <a href="index.html#writing">Writing</a>
+        </nav><button class="theme-toggle" type="button" aria-label="Switch to light theme">Light</button></div>
       </header>
 
       <section class="page-intro" aria-labelledby="page-title">
@@ -84,6 +84,6 @@
         </p>
       </footer>
     </main>
-    <script src="site.js?v=20261205" defer></script>
+    <script src="site.js?v=20261210" defer></script>
   </body>
 </html>

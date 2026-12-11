@@ -5,8 +5,9 @@ Reviewed December 5, 2026. This is a scoped implementation audit, not legal advi
 ## Data flows
 
 - GitHub Pages serves the static site and may receive normal web-server request data.
-- The site has no analytics, cookies, forms, advertising, local storage, session
-  storage, or browser-side RSS requests.
+- The site has no analytics, cookies, forms, advertising, session storage, or
+  browser-side RSS requests. Local storage holds only the visitor's explicit
+  light/dark theme preference under the key `saahir-theme`.
 - Substack RSS is fetched only in the GitHub Actions publishing workflow. The validated
   snapshot is built into static pages, so visitors do not contact Substack merely by
   reading the site.
@@ -30,14 +31,14 @@ Reviewed December 5, 2026. This is a scoped implementation audit, not legal advi
 
 ## Accessibility and interaction
 
-- Content is readable without JavaScript. The homepage animation is decorative,
-  pausable, suspended offscreen and in background tabs, and disabled by default when
-  reduced motion is requested.
+- Content is readable without JavaScript. The interface uses no continuous
+  animation; smooth scrolling is disabled when reduced motion is requested.
 - Pages provide a skip link, semantic headings, visible keyboard focus, 44-pixel
   navigation and disclosure targets, and independent controls for expanding details
   versus opening publications.
 - Mobile navigation uses equal-width columns to prevent crowding at narrow widths and
   high zoom. Reading content remains a single column with a controlled line length.
+  The theme control is a native button with an accessible action label.
 
 ## Platform limits
 

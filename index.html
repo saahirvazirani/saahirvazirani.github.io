@@ -4,153 +4,154 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Saahir Vazirani</title>
-    <meta
-      name="description"
-      content="Saahir Vazirani works on AI safety, AI safety entrepreneurship, public policy, and research."
-    />
+    <meta name="description" content="Saahir Vazirani works on AI safety, AI safety entrepreneurship, public policy, and research." />
     <meta name="theme-color" content="#080b12" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=20261205" />
+    <script src="theme.js?v=20261210"></script>
+    <link rel="stylesheet" href="styles.css?v=20261210" />
   </head>
   <body>
     <a class="skip-link" href="#page-title">Skip to content</a>
     <main class="page">
       <header class="site-header">
-        <a class="site-name" href="index.html">Saahir Vazirani</a>
-        <nav aria-label="Primary navigation">
-          <a href="index.html" aria-current="page">Home</a>
-          <a href="research.html">Research</a>
-          <a href="work.html">Work</a>
-          <a href="about.html">About</a>
-          <a href="blogs.html">Writing</a>
-        </nav>
+        <a class="site-name" href="#page-title">Saahir Vazirani</a>
+        <div class="header-controls">
+          <nav aria-label="Primary navigation">
+            <a href="#research">Research</a>
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a href="#writing">Writing</a>
+          </nav>
+          <button class="theme-toggle" type="button" aria-label="Switch to light theme">Light</button>
+        </div>
       </header>
 
-      <section class="intro-block" aria-labelledby="page-title">
-        <div class="intro-copy">
-          <p class="page-kicker">AI safety · public policy · entrepreneurship</p>
-          <h1 id="page-title" tabindex="-1"><span>Saahir</span> <span>Vazirani</span></h1>
-          <p class="hero-thesis">
-            I am a Princeton undergraduate working on how increasingly capable AI systems behave,
-            how they should be governed, and how safety work can become useful institutions.
-          </p>
-          <p class="lede">
-            My recent work spans model evaluation at Triage, AI safety research through SPAR,
-            and youth online-safety policy in New Jersey. I am especially interested in AI safety
-            entrepreneurship: turning technical and policy insight into organizations that matter.
-          </p>
-          <p class="intro-links">
-            <a href="mailto:saahir@princeton.edu">saahir@princeton.edu</a>
-            <span aria-hidden="true">/</span>
-            <a href="https://www.linkedin.com/in/saahir-vazirani-5850a9297/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <span aria-hidden="true">/</span>
-            <a href="https://github.com/saahirvazirani" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </p>
+      <section class="one-page-intro" aria-labelledby="page-title">
+        <h1 id="page-title" tabindex="-1">Hey, I’m Saahir.</h1>
+        <p class="hero-thesis">I’m from central New Jersey (it exists) and study computer science, technology policy, and economics at Princeton.</p>
+        <p class="lede">Previously, I worked on alignment and model evaluation at <a href="#triage">Triage</a>, was a <a href="#spar-project">SPAR fellow</a>, and served as a <a href="#ymca">National YMCA Youth Advocate</a>. I’m interested in AI safety entrepreneurship: turning technical and policy insight into useful institutions.</p>
+        <p class="hero-note">I believe we’re approaching the zenith of the rate of innovation, and we need to ensure we do so responsibly.</p>
+        <button class="safety-toggle" type="button" aria-pressed="false" hidden>Explore AI safety mode</button>
+        <div class="safety-field" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-        <div class="signal-scene">
-          <svg class="signal-fallback" viewBox="0 0 600 600" fill="none" aria-hidden="true">
-            <g stroke="#4585ff" stroke-width="1.2">
-              <ellipse cx="300" cy="300" rx="230" ry="105" transform="rotate(-35 300 300)" />
-              <ellipse cx="300" cy="300" rx="230" ry="125" transform="rotate(-25 300 300)" />
-              <ellipse cx="300" cy="300" rx="230" ry="150" transform="rotate(-15 300 300)" />
-              <ellipse cx="300" cy="300" rx="230" ry="175" transform="rotate(-5 300 300)" />
-              <ellipse cx="300" cy="300" rx="230" ry="200" transform="rotate(5 300 300)" />
-              <ellipse cx="300" cy="300" rx="230" ry="220" transform="rotate(15 300 300)" />
-            </g>
-          </svg>
-          <canvas class="signal-canvas" aria-hidden="true"></canvas>
-          <div class="signal-controls">
-            <span>Many paths. A safer future.</span>
-            <button class="motion-toggle" type="button" hidden>Pause animation</button>
-          </div>
-        </div>
-        <a class="explore-link" href="#selected-heading">Selected work <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" /></svg></a>
+        <p class="intro-links">
+          <a href="mailto:saahir@princeton.edu">saahir@princeton.edu</a><span aria-hidden="true">/</span>
+          <a href="https://www.linkedin.com/in/saahir-vazirani-5850a9297/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span aria-hidden="true">/</span>
+          <a href="https://github.com/saahirvazirani" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
       </section>
 
       <section class="section selected-section" aria-labelledby="selected-heading">
-        <div class="section-heading">
-          <h2 id="selected-heading">Selected work</h2>
-        </div>
+        <div class="section-heading"><h2 id="selected-heading">Selected work</h2></div>
         <div class="signal-list">
-          <a href="work.html#triage">
-            <span>Technical evaluation</span>
-            <strong>Triage</strong>
-            <small>Ran 1,200 controlled tasks to study how compute and quantization can change model behavior.</small>
-          </a>
-          <a href="research.html#spar-project">
-            <span>AI safety research</span>
-            <strong>SPAR</strong>
-            <small>Selected from 1,600+ applicants and built a public GDPval capability demonstration.</small>
-          </a>
-          <a href="work.html#a4015">
-            <span>Public policy</span>
-            <strong>New Jersey A4015</strong>
-            <small>Spoke at the Assembly committee and at the Governor's bill signing after passage.</small>
-          </a>
-          <a href="research.html#defensive-agent">
-            <span>AI security</span>
-            <strong>Defensive AI agent</strong>
-            <small>Placed third and won in a hackathon with an agent for LLM-assisted polymorphic malware.</small>
-          </a>
+          <a href="#triage"><span>Technical evaluation</span><strong>Triage</strong><small>Ran 1,200 controlled tasks to study how compute and quantization can change model behavior.</small></a>
+          <a href="#spar-project"><span>AI safety research</span><strong>SPAR</strong><small>Selected from 1,600+ applicants and built a public GDPval capability demonstration.</small></a>
+          <a href="#a4015"><span>Public policy</span><strong>New Jersey A4015</strong><small>Spoke at the Assembly committee and at the Governor's bill signing after passage.</small></a>
+          <a href="#defensive-agent"><span>AI security</span><strong>Defensive AI agent</strong><small>Placed third and won in a hackathon with an agent for LLM-assisted polymorphic malware.</small></a>
         </div>
-        <p class="section-note"><a href="research.html">All research and projects</a> · <a href="work.html">All experience and public work</a></p>
+      </section>
+
+      <section class="section" id="research" aria-labelledby="research-heading">
+        <div class="section-heading"><h2 id="research-heading">Research</h2></div>
+        <div class="section-stack">
+          <div class="subsection">
+            <h3>Papers</h3>
+            <div class="entry-list">
+              <details><summary>Europe’s Defense AI Dilemma: Reconciling Ethics with Strategic Capability</summary><p>Comparative research on defense AI ecosystems and the tension between ethical governance and strategic capability in Europe. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5917022" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details><summary>Autonomy in Conflict: Legal, Technical, and Strategic Challenges of AI-Enabled Autonomous Weapon Systems Under International Humanitarian Law</summary><p>Policy paper on treaty mechanisms for reducing the risks posed by autonomous weapons systems. <a aria-label="View original: Autonomy in Conflict" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5806704" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details><summary>Towards Human-Centric AI Regulation: Balancing Innovation with Societal Resilience</summary><p>Research on regulatory approaches that balance innovation, labor, and societal resilience. <a aria-label="View original: Towards Human-Centric AI Regulation" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5723002" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details><summary>A.I. as a Strategic Trade Asset: Designing Export Controls for the Next Generation of Semiconductors</summary><p>Work examining AI as a geopolitical and economic lever in strategic trade policy. <a aria-label="View original: A.I. as a Strategic Trade Asset" href="https://perrininstitution.org/archive/research/ai-strategic-trade-asset" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details><summary>ResearchGate: Towards Human-Centric AI Regulation</summary><p>Public research page for the human-centric regulation paper. <a aria-label="View original: ResearchGate human-centric AI regulation" href="https://www.researchgate.net/publication/398761280_Towards_Human-Centric_AI_Regulation_Balancing_Innovation_with_Societal_Resilience" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details><summary>ResearchGate: Strengthening AI Treaty Mechanisms</summary><p>Public research page for the autonomous weapons treaty paper. <a aria-label="View original: ResearchGate AI treaty mechanisms" href="https://www.researchgate.net/publication/399600742_Strengthening_AI_Treaty_Mechanisms_for_Mitigating_Risks_in_Autonomous_Weapons_Systems" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+            </div>
+          </div>
+          <div class="subsection">
+            <h3>Projects</h3>
+            <div class="entry-list">
+              <details id="defensive-agent"><summary>A Defensive AI Agent Against LLM-Assisted Polymorphic Malware</summary><p>Hackathon project that placed third and won, focused on detecting and defending against polymorphic malware. <a aria-label="View original: Defensive AI agent" href="https://apartresearch.com/project/a-defensive-ai-agent-against-large-language-model-llmassisted-polymorphic-malware-g2pf" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details id="spar-project"><summary>SPAR: GDPval capability demonstration</summary><p>Built and shipped an interactive demonstration for economically valuable tasks using Flask, React, and model APIs. <a aria-label="View original: SPAR GDPval capability demonstration" href="https://www.lesswrong.com/posts/e2bmJgBS8kHzeBjwh/can-current-ai-match-or-outmatch-professionals-in" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details><summary>Machine Unlearning in Large Language Models</summary><p>Explored methods for removing model knowledge while preserving capabilities and avoiding safety failures. <a aria-label="View original: Machine Unlearning in Large Language Models" href="https://www.lesswrong.com/posts/zmfXZEsiycGLP9YZW/machine-unlearning-in-large-language-models-a-comprehensive-1" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details><summary>Navigating Safety Measures for Nuclear Nonproliferation</summary><p>Policy and technical work on AI-enabled early warning systems and nuclear nonproliferation safeguards. <a aria-label="View original: Nuclear nonproliferation project" href="https://apartresearch.com/project/navigating-safety-measures-for-nuclear-nonproliferation-ai-enabled-early-warning-systems-governance-system-for-detecting-nuclear-enrichment-1z7e" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details><summary>A Call for Green AI in California</summary><p>Research on environmental regulation and policy tradeoffs around greener AI deployment. <a aria-label="View original: Green AI in California" href="https://apartresearch.com/project/a-call-for-green-ai-in-california-evaluation-of-existing-and-alternative-regulations-qs1r" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details><summary>Sleeper Agents Detector</summary><p>Project exploring methods for detecting hidden or deceptive behavior in AI systems. <a aria-label="View original: Sleeper Agents Detector" href="https://apartresearch.com/project/sleeper-agents-detector" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="work" aria-labelledby="work-heading">
+        <div class="section-heading"><h2 id="work-heading">Work</h2></div>
+        <div class="section-stack">
+          <div class="subsection">
+            <h3>Experience</h3>
+            <div class="entry-list">
+              <details id="cardboard"><summary>Cardboard · Student Ambassador</summary><p>Introduce student and creator communities to Cardboard's agentic, AI-assisted video editing workflows while supporting product awareness and adoption. <a aria-label="View original: Cardboard" href="https://www.cardboard.ai/" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details id="triage"><summary>Triage · Member of Technical Staff</summary><p>Built and tested a Python benchmarking pipeline across Modal, RunPod, and OpenAI-compatible vLLM endpoints; ran 1,200-task controlled experiments and investigated how compute constraints and quantization can change model behavior and create sources of misalignment. <a aria-label="View original: Triage" href="https://www.triage-sec.com/" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details><summary>Supervised Program for Alignment Research (SPAR) · Research Fellow</summary><p>Selected from 1,600+ applicants and built an interactive GDPval demonstration to make economically valuable AI capabilities legible to policymakers and civil-society audiences.</p></details>
+              <details><summary>Ballotpedia · Trusted Researcher / Fellows Program Assistant</summary><p>Co-managed seasonal research fellowships spanning 1,000+ fellows and 100,000+ researched candidates; helped expand civic data and student-organization partnerships.</p></details>
+              <details><summary>New Jersey Youth and Government · Youth Lieutenant Governor</summary><p>Led a 28-member officer corps, chaired Senate sessions, and supported civic education and service programming for 500+ student delegates.</p></details>
+              <details id="ymca"><summary>YMCA Youth Advocate Program · New Jersey Delegate</summary><p>Completed a four-month advocacy program and lobbied Congressional offices on public health, rural education, childcare, housing, and nonprofit infrastructure policy.</p></details>
+              <details><summary>Encode · Education Volunteer</summary><p>Supported AI education programming and workshops on AGI, deepfakes, and the future of work for high-school audiences.</p></details>
+            </div>
+          </div>
+          <div class="subsection">
+            <h3>Public work</h3>
+            <div class="entry-list">
+              <details id="a4015"><summary>A4015 / New Jersey Kids Code · Design It For Us</summary><p>Spoke at the Assembly Committee on Science, Innovation, and Technology and later spoke at the Governor's bill signing after passage; advocated for privacy-by-default, youth-safe online design. <a aria-label="View original: A4015 bill advocacy" href="https://www.linkedin.com/posts/saahir-vazirani-5850a9297_yesterday-i-had-the-opportunity-to-step-activity-7331815136397045760-Y7Ye" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details><summary>Morgan Stanley Finance Academy · Scholar</summary><p>Selected for a competitive finance program focused on markets, valuation, and a bond issuance capstone.</p></details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-heading">
+        <div class="section-heading"><h2 id="about-heading">About</h2></div>
+        <div class="section-stack">
+          <div class="subsection plain-list">
+            <h3>Focus</h3>
+            <p>AI alignment and evaluation · AI safety entrepreneurship · AI governance · defense AI · autonomous weapons · UAS/UTM policy · human-centric regulation</p>
+            <p>Alongside research, I care about making policy legible and actionable through advocacy, civic education, and public-facing technical work.</p>
+          </div>
+          <div class="subsection plain-list">
+            <h3>Education &amp; honors</h3>
+            <p><strong>Princeton University</strong> · Bachelor of Arts (A.B.) · expected May 2030</p>
+            <p><strong>Saint Joseph High School</strong> · Co-Valedictorian · Class of 2026</p>
+            <p>United States Senate Youth Program · New Jersey primary alternate</p>
+            <p>National Merit Commended Scholar</p>
+            <p>Certificate of Special Congressional Recognition</p>
+            <p>New Jersey Scholars Program · interdisciplinary paper on regulating AI-enabled autonomous weapons systems</p>
+          </div>
+          <div class="subsection plain-list">
+            <h3>Training &amp; tools</h3>
+            <p><a href="https://bluedot.org/certification?id=recznk2lRLCeYgogX" target="_blank" rel="noopener noreferrer">BlueDot Impact · Future of AI Course</a></p>
+            <p><a href="https://bluedot.org/certification?id=recvJpJFWLLQ0b8xn" target="_blank" rel="noopener noreferrer">BlueDot Impact · AI Safety Fundamentals: Alignment</a></p>
+            <p><a href="https://www.kaggle.com/learn/intro-to-ai-ethics/course" target="_blank" rel="noopener noreferrer">Kaggle · Intro to AI Ethics</a> · <a href="https://www.kaggle.com/learn/intro-to-machine-learning" target="_blank" rel="noopener noreferrer">Intro to Machine Learning</a></p>
+            <p>Python · Java · Flask · React · PyTorch · Hugging Face · vLLM · Modal · RunPod · Google Sheets</p>
+            <p>Machine learning evaluation · AI alignment · AI governance · policy research · public speaking</p>
+          </div>
+        </div>
       </section>
 
       <section class="section" id="writing" aria-labelledby="writing-heading">
-        <div class="section-heading">
-          <h2 id="writing-heading">Writing</h2>
-        </div>
-        <div id="latest-writing" class="latest-writing" aria-live="polite">
-          <p><a href="blogs.html">Read the blog</a></p>
-        </div>
-        <p class="section-note">
-          <a href="blogs.html">Browse all posts</a>
-          <span aria-hidden="true"> · </span>
-          <a href="https://substack.com/@saahirvazirani" target="_blank" rel="noopener noreferrer">Substack</a>
-          <span aria-hidden="true"> · </span>
-          <a href="BLOG_TEMPLATE.md">Suggest a post</a>
-        </p>
-        <div id="latest-substack" class="latest-substack" aria-live="polite">
-          <p class="substack-loading">Loading recent Substack posts...</p>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="pathways-heading">
-        <div class="section-heading">
-          <h2 id="pathways-heading">Full record</h2>
-        </div>
-        <div class="pathway-list">
-          <a class="pathway-link" href="research.html">
-            <strong>Research</strong><small>Every paper and technical project</small>
-          </a>
-          <a class="pathway-link" href="work.html">
-            <strong>Work</strong><small>Experience, advocacy, and public service</small>
-          </a>
-          <a class="pathway-link" href="about.html">
-            <strong>About</strong><small>Education, honors, training, and contact</small>
-          </a>
+        <div class="section-heading"><h2 id="writing-heading">Writing</h2></div>
+        <div class="section-stack">
+          <div id="latest-writing" class="latest-writing" aria-live="polite"><p><a href="blogs.html">Read the blog</a></p></div>
+          <p class="section-note"><a href="blogs.html">Browse all posts</a><span aria-hidden="true"> · </span><a href="https://substack.com/@saahirvazirani" target="_blank" rel="noopener noreferrer">Substack</a><span aria-hidden="true"> · </span><a href="BLOG_TEMPLATE.md">Suggest a post</a></p>
+          <div id="latest-substack" class="latest-substack" aria-live="polite"></div>
         </div>
       </section>
 
       <footer class="site-footer" id="contact">
         <h2>Contact</h2>
         <p>Open to conversations about AI safety, AI safety entrepreneurship, public policy, research, and public-interest technology.</p>
-        <p>
-          <a href="mailto:saahir@princeton.edu">saahir@princeton.edu</a>
-          <span aria-hidden="true"> · </span>
-          <a href="https://www.linkedin.com/in/saahir-vazirani-5850a9297/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <span aria-hidden="true"> · </span>
-          <a href="https://github.com/saahirvazirani" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <span aria-hidden="true"> · </span>
-          <a href="https://saahirvazirani.github.io" target="_blank" rel="noopener noreferrer">Website</a>
-          <span aria-hidden="true"> · </span>
-          <a href="https://substack.com/@saahirvazirani" target="_blank" rel="noopener noreferrer">Substack</a>
-        </p>
+        <p><a href="mailto:saahir@princeton.edu">saahir@princeton.edu</a><span aria-hidden="true"> · </span><a href="https://www.linkedin.com/in/saahir-vazirani-5850a9297/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span aria-hidden="true"> · </span><a href="https://github.com/saahirvazirani" target="_blank" rel="noopener noreferrer">GitHub</a><span aria-hidden="true"> · </span><a href="https://saahirvazirani.github.io" target="_blank" rel="noopener noreferrer">Website</a><span aria-hidden="true"> · </span><a href="https://substack.com/@saahirvazirani" target="_blank" rel="noopener noreferrer">Substack</a></p>
       </footer>
+      <blockquote class="closing-quote">“A robot may not harm humanity, or, by inaction, allow humanity to come to harm.” <cite>— Isaac Asimov, the Zeroth Law of Robotics</cite><p>Taking precedence over all other laws.</p></blockquote>
     </main>
-
-    <script src="site.js?v=20261205" defer></script>
+    <script src="site.js?v=20261210" defer></script>
   </body>
 </html>

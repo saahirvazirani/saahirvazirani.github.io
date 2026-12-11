@@ -39,6 +39,7 @@ jobs:
           for attempt in 1 2 3; do
             npm ci
             npm test
+            npm run test:content
             npm run sync:substack
             npm run build
             git add blogs/substack-snapshot.json

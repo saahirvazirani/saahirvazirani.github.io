@@ -5,7 +5,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "sync:substack": "node scripts/sync-substack.mjs",
-    "test": "node --test tests/writing-pipeline.test.mjs tests/motion.test.mjs"
+    "test": "node --test tests/writing-pipeline.test.mjs tests/motion.test.mjs",
+    "test:content": "python3 -m unittest tests/content_test.py"
   },
   "dependencies": {
     "fast-xml-parser": "5.12.1",
