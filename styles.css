@@ -86,11 +86,7 @@ summary:hover{color:var(--accent)}
 .article-intro h1{font-size:clamp(2.2rem,5vw,3.5rem);max-width:23ch}
 .section:has(.substack-list:empty){display:none}
 .agent-canvas{position:fixed;inset:0;z-index:30;pointer-events:none}
-.agent-controls{position:fixed;right:16px;bottom:16px;z-index:40;max-width:min(260px,calc(100vw - 32px));padding:8px 14px;background:var(--paper);border:1px solid var(--rule);border-radius:8px;color:var(--ink);font-size:.78rem}
-.agent-controls summary{font-size:.78rem;min-height:44px;padding:10px 22px 10px 0}
-.agent-controls summary::after{top:18px}
-.agent-controls:not(:has(details[open])){display:flex;align-items:center;gap:18px}
-.agent-controls:has(.agent-status:not([hidden])){display:block}
+.agent-controls{position:fixed;right:16px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:4px;max-width:min(260px,calc(100vw - 32px));padding:4px;background:color-mix(in srgb,var(--paper) 94%,transparent);border:1px solid var(--rule);border-radius:999px;color:var(--ink);font-size:.78rem;box-shadow:0 6px 24px rgb(0 0 0 / 12%);backdrop-filter:blur(12px)}
 .view-toggle{min-height:44px;border:0;background:none;color:var(--accent);font-size:.78rem;cursor:pointer;white-space:nowrap}
 .compact-links{font-size:.84rem;margin:22px 0 0;color:var(--muted)}
 html[data-view=compact] .page{max-width:1000px}
@@ -132,7 +128,11 @@ html[data-view=compact] .closing-quote{display:block;grid-column:1/-1;max-width:
  html[data-view=compact] .one-page-intro{padding:24px 0 12px}
  html[data-view=compact] .selected-section{padding-top:20px}
 }
-.agent-controls button{min-height:44px;background:none;border:0;color:var(--accent);cursor:pointer}
+.agent-controls button{min-height:44px;padding:0 12px;background:none;border:0;border-radius:999px;color:var(--muted);cursor:pointer;font:inherit;transition:background-color 160ms ease,color 160ms ease}
+.agent-controls button:first-of-type{background:var(--accent);color:var(--paper)}
+.agent-controls button:hover{color:var(--accent)}
+.agent-controls button:first-of-type:hover{background:var(--focus);color:var(--paper)}
+.agent-controls button:focus-visible,.helper-note button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .agent-status{color:var(--muted);font-size:.78rem}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:700px){

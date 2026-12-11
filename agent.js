@@ -4,37 +4,32 @@
   const scriptUrl = document.currentScript.src;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let active = false, generation = 0, canvas, ctx, panel, bubble, motion, grab, note;
-  let dragging = false, dragStart, dragOffset, reactionUntil = 0, noteTimer, dismissTimer, noteIndex = 0;
+  let dragging = false, dragStart, dragOffset, reactionUntil = 0, dismissTimer, noteIndex = 0;
   let delivery = null;
   let state = { x: 26, y: 130, vx: 0, vy: 0 };
   let target = { x: 26, y: 130 }, pointer = { x: 0, y: 0 };
-  let frame = 0, last = 0, nextWander = 0, typed = "", typeTimer;
-  let blue, paper, idle = 0;
+  let frame = 0, last = 0, typed = "", typeTimer;
+  let blue, idle = 0;
 
   function colors() {
     const css = getComputedStyle(document.documentElement);
     blue = css.getPropertyValue("--accent").trim();
-    paper = css.getPropertyValue("--paper").trim();
   }
-  function marginTarget() {
+  function pointerTarget() {
     const page = document.querySelector(".page").getBoundingClientRect();
-    const left = page.left >= 45;
-    const right = innerWidth - page.right >= 45;
-    const x = left && right ? (state.x > innerWidth / 2 ? (page.right + innerWidth) / 2 : page.left / 2)
-      : left ? page.left / 2 : right ? (page.right + innerWidth) / 2 : 28;
-    return { x, y: 100 + Math.random() * Math.max(10, innerHeight - 210) };
+    return motion.targetForPointer(pointer, page, { width: innerWidth, height: innerHeight });
   }
   function resize() {
     if (!active) return;
     const dpr = Math.min(devicePixelRatio || 1, 2);
     canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    state = motion.clampState(state, { width: innerWidth, height: innerHeight });
     if(note) {
       if(document.querySelector(".page").getBoundingClientRect().left>=210)note.dataset.docked="true";
       else delete note.dataset.docked;
     }
-    target = delivery ? deliveryTarget() : marginTarget();
-    // Current position is never reset on scroll, pointer movement, or replanning.
+    target = delivery ? deliveryTarget() : pointerTarget();
     draw();
   }
   function draw() {
@@ -44,10 +39,11 @@
     const moving = Math.hypot(state.vx, state.vy) > 8;
     const bob = reduced.matches || !moving ? 0 : Math.sin(idle * .012) * 1.5;
     const x = state.x, y = state.y + bob;
-    const playful = dragging || performance.now() < reactionUntil;
+    const attentive = Math.hypot(pointer.x - x, pointer.y - y) < 180;
+    const playful = dragging || performance.now() < reactionUntil || attentive;
     ctx.save(); ctx.translate(x, y); ctx.scale(1.6, 1.6);
-    if (playful && !reduced.matches) ctx.rotate(Math.sin(performance.now() * .015) * .1);
-    // Rounded silver armor, cheek fins and expressive red eyes.
+    if (dragging && !reduced.matches) ctx.rotate(Math.sin(performance.now() * .015) * .04);
+    // Keep the robot's details aligned with the active site theme.
     const metal = ctx.createLinearGradient(-14, -16, 14, 16);
     metal.addColorStop(0, "#e6edf7"); metal.addColorStop(.5, "#94a4bb"); metal.addColorStop(1, "#53647e");
     ctx.fillStyle = metal; ctx.strokeStyle = "#60718b";
@@ -58,13 +54,13 @@
     ctx.beginPath();ctx.moveTo(-5,-15);ctx.lineTo(0,-9);ctx.lineTo(5,-15);ctx.stroke();
     const lookX = Math.max(-1.5, Math.min(1.5, (pointer.x - x) / 100));
     const lookY = Math.max(-1, Math.min(1, (pointer.y - y) / 100));
-    ctx.fillStyle = playful ? "#ff8a9c" : "#e74766";
-    const blink = !playful && Math.sin(idle*.001)> .997;
+    ctx.fillStyle = blue;
+    const blink = !playful && idle % 5200 > 5050;
     ctx.beginPath();ctx.ellipse(-6+lookX,-3+lookY,4.5,blink?.6:playful?4.5:3.5, .2,0,Math.PI*2);ctx.fill();
     ctx.beginPath();ctx.ellipse(6+lookX,-3+lookY,4.5,blink?.6:playful?4.5:3.5,-.2,0,Math.PI*2);ctx.fill();
-    ctx.strokeStyle = "#a52c47";
+    ctx.strokeStyle = blue;
     ctx.beginPath();ctx.moveTo(-5,5);ctx.quadraticCurveTo(0,playful?12:9,5,5);ctx.stroke();
-    ctx.fillStyle = "#e74766";ctx.beginPath();ctx.arc(0,17,2.5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle = blue;ctx.beginPath();ctx.arc(0,17,2.5,0,Math.PI*2);ctx.fill();
     ctx.strokeStyle = "#94a4bb";
     ctx.beginPath();
     ctx.moveTo(-5,25);ctx.lineTo(-7,29);ctx.moveTo(5,25);ctx.lineTo(7,29);
@@ -83,16 +79,13 @@
     }
     if (grab) grab.style.transform = `translate(${state.x-36}px,${state.y-32}px)`;
     canvas.dataset.position = JSON.stringify({ x: state.x, y: state.y });
-    canvas.dataset.behavior = dragging ? "dragging" : delivery ? (delivery.dropStart?"dropping":"carrying") : playful ? "waving" : moving ? "strolling" : "watching";
+    canvas.dataset.behavior = dragging ? "dragging" : delivery ? (delivery.dropStart?"dropping":"carrying") : moving ? "following" : attentive ? "noticing" : "waiting";
   }
   function tick(time) {
     frame = 0;
     if (!active || document.hidden || reduced.matches) return;
     const dt = Math.min((time - last) / 1000, .05);
     last = time; idle = time;
-    if (!delivery && !dragging && time > nextWander) {
-      target = marginTarget(); nextWander = time + 7000;
-    }
     if (!dragging) state = motion.advance(state, target, dt);
     if(delivery && !dragging) {
       if(!delivery.dropStart && Math.hypot(state.x-target.x,state.y-target.y)<5 && Math.hypot(state.vx,state.vy)<18)delivery.dropStart=time;
@@ -110,7 +103,7 @@
   }
   function stop() {
     generation++; active = false; cancelAnimationFrame(frame); frame = 0;
-    clearTimeout(noteTimer); clearTimeout(dismissTimer); dragging = false; delivery=null;
+    clearTimeout(dismissTimer); dragging = false; delivery=null;
     canvas?.remove(); panel?.remove(); grab?.remove(); note?.remove();
     delete document.documentElement.dataset.safety;
     trigger.textContent = "Meet the little helper"; trigger.setAttribute("aria-pressed", "false");
@@ -141,16 +134,16 @@
     });
     const release = e => {
       if (!dragging) return;
-      dragging=false; target=delivery?deliveryTarget():{x:state.x,y:state.y}; nextWander=performance.now()+3500;
+      dragging=false; target=delivery?deliveryTarget():{x:state.x,y:state.y};
       reactionUntil=performance.now()+1600;
       if (Math.hypot(e.clientX-dragStart.x,e.clientY-dragStart.y)<5) deliverNote();
       draw();
     };
     grab.addEventListener("pointerup",release);
-    grab.addEventListener("pointercancel",()=>{dragging=false;target=delivery?deliveryTarget():{x:state.x,y:state.y};nextWander=performance.now()+3500;});
+    grab.addEventListener("pointercancel",()=>{dragging=false;target=delivery?deliveryTarget():{x:state.x,y:state.y};});
     grab.addEventListener("keydown",e=>{
       const delta={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];
-      if(delta){e.preventDefault();if(delivery){delivery=null;note?.remove();}target={x:Math.max(36,Math.min(innerWidth-36,state.x+delta[0])),y:Math.max(32,Math.min(innerHeight-52,state.y+delta[1]))};nextWander=performance.now()+8000;if(reduced.matches){state={...target,vx:0,vy:0};draw();}}
+      if(delta){e.preventDefault();if(delivery){delivery=null;note?.remove();}target={x:Math.max(36,Math.min(innerWidth-36,state.x+delta[0])),y:Math.max(54,Math.min(innerHeight-60,state.y+delta[1]))};if(reduced.matches){state={...target,vx:0,vy:0};draw();}}
       if(e.key==="Enter"||e.key===" "){e.preventDefault();reactionUntil=performance.now()+1600;deliverNote();draw();}
     });
     panel = document.createElement("aside"); panel.className = "agent-controls";
@@ -162,9 +155,8 @@
     const home = document.createElement("button"); home.textContent = "Send home"; home.type = "button";
     home.addEventListener("click", () => { stop(); trigger.focus({ preventScroll: true }); });
     panel.append(bubble, hint, home); document.body.append(canvas, grab, panel);
-    target = marginTarget(); state = { ...target, vx: 0, vy: 0 };
-    pointer = { ...target }; nextWander = performance.now() + 1000;
-    resize(); resume(); scheduleNote();
+    target = pointerTarget(); state = { ...target, vx: 0, vy: 0 };
+    resize(); resume();
   }
   function deliverNote() {
     if (!active || document.hidden || delivery) return;
@@ -181,7 +173,7 @@
       const anchor=[...document.querySelectorAll(".signal-item,.subsection,.latest-post,.intro-links")].find(el=>{const r=el.getBoundingClientRect();return r.top>110&&r.top<innerHeight-190&&r.height>0;});
       if(anchor)anchor.before(note);else document.querySelector(".safety-toggle").after(note);
     }
-    delivery={dropStart:0};target=deliveryTarget();nextWander=Infinity;
+    delivery={dropStart:0};target=deliveryTarget();
     if(reduced.matches)finishDelivery();
     draw();
   }
@@ -191,26 +183,23 @@
   }
   function finishDelivery(){
     note?.classList.remove("awaiting-delivery");delivery=null;reactionUntil=performance.now()+1200;
-    nextWander=performance.now()+4500;dismissTimer=setTimeout(()=>note?.remove(),14000);
-  }
-  function scheduleNote(){
-    clearTimeout(noteTimer);
-    noteTimer=setTimeout(()=>{if(active){deliverNote();scheduleNote();}},25000+Math.random()*15000);
+    target=pointerTarget();dismissTimer=setTimeout(()=>note?.remove(),14000);
   }
   trigger.textContent = "Meet the little helper"; trigger.hidden = false;
   trigger.addEventListener("click", () => active ? stop() : activate());
-  window.addEventListener("pointermove", e => {
+  function trackPointer(e) {
+    if (e.pointerType === "touch" && e.type !== "pointerdown") return;
     pointer = { x: e.clientX, y: e.clientY };
-    if (active && reduced.matches) draw();
-  }, { passive: true });
-  window.addEventListener("pointerdown", e => {
-    if (!active || delivery || e.target.closest("a,button,summary,input,textarea,select")) return;
-    const page = document.querySelector(".page").getBoundingClientRect();
-    if (e.clientX < page.left - 14 || e.clientX > page.right + 14) {
-      target = { x: Math.max(16, Math.min(innerWidth - 16, e.clientX)), y: Math.max(30, Math.min(innerHeight - 30, e.clientY)) };
-      nextWander = performance.now() + 8000;
+    if (active && !dragging && !delivery) {
+      target = pointerTarget();
+      if (reduced.matches) {
+        state = { ...target, vx: 0, vy: 0 };
+        draw();
+      }
     }
-  }, { passive: true });
+  }
+  window.addEventListener("pointermove", trackPointer, { passive: true });
+  window.addEventListener("pointerdown", trackPointer, { passive: true });
   window.addEventListener("keydown", e => {
     if (e.key === "Escape") { typed = ""; stop(); return; }
     if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.target.isContentEditable || e.target.closest("input,textarea,select") || e.key.length !== 1) return;
@@ -220,7 +209,7 @@
   });
   window.addEventListener("resize", resize);
   document.addEventListener("visibilitychange", resume);
-  document.addEventListener("portfolio-view-change", () => { if (active) target = delivery ? deliveryTarget() : marginTarget(); });
+  document.addEventListener("portfolio-view-change", () => { if (active) target = delivery ? deliveryTarget() : pointerTarget(); });
   window.addEventListener("scroll",()=>{if(active&&delivery){target=deliveryTarget();delivery.dropStart=0;}},{passive:true});
   reduced.addEventListener("change", resume);
   new MutationObserver(resume).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });

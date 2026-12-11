@@ -82,7 +82,7 @@ test('build renders source templates and nested post pages without browser feed'
     assert.match(home, new RegExp(`id="${id}"`));
   }
   assert.match(home, /zenith/i);
-  assert.match(home, /agent\.js\?v=courier-v5/);
+  assert.match(home, /agent\.js\?v=courier-v6/);
   assert.match(home, /embodied AI/);
   assert.ok((await readFile(join(root, 'dist/assets/fonts/bricolage-grotesque.ttf'))).length > 0);
   assert.match(index, /Coming soon/);
