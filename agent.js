@@ -3,7 +3,8 @@
   if (!trigger) return;
   const scriptUrl = document.currentScript.src;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let active = false, generation = 0, canvas, ctx, panel, bubble, motion;
+  let active = false, generation = 0, canvas, ctx, panel, bubble, motion, grab, note;
+  let dragging = false, dragStart, dragOffset, reactionUntil = 0, noteTimer, dismissTimer, noteIndex = 0;
   let state = { x: 26, y: 130, vx: 0, vy: 0 };
   let target = { x: 26, y: 130 }, pointer = { x: 0, y: 0 };
   let frame = 0, last = 0, nextWander = 0, typed = "", typeTimer;
@@ -28,6 +29,10 @@
     canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     target = marginTarget();
+    if(note) {
+      if(document.querySelector(".page").getBoundingClientRect().left>=210)note.dataset.docked="true";
+      else delete note.dataset.docked;
+    }
     // Current position is never reset on scroll, pointer movement, or replanning.
     draw();
   }
@@ -38,21 +43,35 @@
     const moving = Math.hypot(state.vx, state.vy) > 8;
     const bob = reduced.matches || !moving ? 0 : Math.sin(idle * .012) * 1.5;
     const x = state.x, y = state.y + bob;
-    ctx.beginPath(); ctx.roundRect(x - 10, y - 9, 20, 18, 6); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(x, y - 9); ctx.lineTo(x + 3, y - 15); ctx.stroke();
-    ctx.beginPath(); ctx.arc(x + 3, y - 16, 2, 0, Math.PI * 2); ctx.fill();
+    const playful = dragging || performance.now() < reactionUntil;
+    ctx.save(); ctx.translate(x, y);
+    if (playful && !reduced.matches) ctx.rotate(Math.sin(performance.now() * .015) * .1);
+    // Rounded silver armor, cheek fins and expressive red eyes.
+    const metal = ctx.createLinearGradient(-14, -16, 14, 16);
+    metal.addColorStop(0, "#e6edf7"); metal.addColorStop(.5, "#94a4bb"); metal.addColorStop(1, "#53647e");
+    ctx.fillStyle = metal; ctx.strokeStyle = "#60718b";
+    ctx.beginPath(); ctx.roundRect(-9, 11, 18, 14, 5); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-14, -15, 28, 29, 10); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-14,-7);ctx.lineTo(-18,-14);ctx.lineTo(-17,6);ctx.lineTo(-13,10);
+    ctx.moveTo(14,-7);ctx.lineTo(18,-14);ctx.lineTo(17,6);ctx.lineTo(13,10);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-5,-15);ctx.lineTo(0,-9);ctx.lineTo(5,-15);ctx.stroke();
     const lookX = Math.max(-1.5, Math.min(1.5, (pointer.x - x) / 100));
     const lookY = Math.max(-1, Math.min(1, (pointer.y - y) / 100));
-    ctx.fillStyle = paper;
-    ctx.fillRect(x - 5 + lookX, y - 4 + lookY, 3, 5);
-    ctx.fillRect(x + 2 + lookX, y - 4 + lookY, 3, 5);
-    ctx.strokeStyle = blue;
+    ctx.fillStyle = playful ? "#ff8a9c" : "#e74766";
+    ctx.beginPath();ctx.ellipse(-6+lookX,-3+lookY,4,playful?4:2.5, .2,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.ellipse(6+lookX,-3+lookY,4,playful?4:2.5,-.2,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle = "#a52c47";
+    ctx.beginPath();ctx.moveTo(-5,5);ctx.quadraticCurveTo(0,playful?12:9,5,5);ctx.stroke();
+    ctx.fillStyle = "#e74766";ctx.beginPath();ctx.arc(0,17,2.5,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle = "#94a4bb";
     ctx.beginPath();
-    ctx.moveTo(x - 5, y + 9); ctx.lineTo(x - 6, y + 12);
-    ctx.moveTo(x + 5, y + 9); ctx.lineTo(x + 6, y + 12);
+    ctx.moveTo(-5,25);ctx.lineTo(-7,29);ctx.moveTo(5,25);ctx.lineTo(7,29);
+    ctx.moveTo(-9,15);ctx.lineTo(-15,playful?3:22);ctx.moveTo(9,15);ctx.lineTo(15,playful?3:22);
     ctx.stroke();
+    ctx.restore();
+    if (grab) grab.style.transform = `translate(${state.x-22}px,${state.y-20}px)`;
     canvas.dataset.position = JSON.stringify({ x: state.x, y: state.y });
-    canvas.dataset.behavior = moving ? "strolling" : "watching";
+    canvas.dataset.behavior = dragging ? "dragging" : playful ? "waving" : moving ? "strolling" : "watching";
   }
   function tick(time) {
     frame = 0;
@@ -62,7 +81,7 @@
     if (time > nextWander) {
       target = marginTarget(); nextWander = time + 7000;
     }
-    state = motion.advance(state, target, dt);
+    if (!dragging) state = motion.advance(state, target, dt);
     draw();
     frame = requestAnimationFrame(tick);
   }
@@ -74,7 +93,8 @@
   }
   function stop() {
     generation++; active = false; cancelAnimationFrame(frame); frame = 0;
-    canvas?.remove(); panel?.remove();
+    clearTimeout(noteTimer); clearTimeout(dismissTimer); dragging = false;
+    canvas?.remove(); panel?.remove(); grab?.remove(); note?.remove();
     delete document.documentElement.dataset.safety;
     trigger.textContent = "Meet the little helper"; trigger.setAttribute("aria-pressed", "false");
   }
@@ -89,6 +109,32 @@
     canvas = document.createElement("canvas"); canvas.className = "agent-canvas"; canvas.setAttribute("aria-hidden", "true");
     ctx = canvas.getContext("2d");
     if (!ctx) { stop(); return; }
+    grab = document.createElement("button"); grab.type = "button"; grab.className = "helper-grab";
+    grab.setAttribute("aria-label", "Little robot: drag to move, click to wave, or use arrow keys");
+    grab.addEventListener("pointerdown", e => {
+      e.preventDefault(); dragging = true; dragStart = { x:e.clientX, y:e.clientY };
+      dragOffset = { x:state.x-e.clientX,y:state.y-e.clientY };
+      grab.setPointerCapture(e.pointerId); state.vx=state.vy=0; reactionUntil=performance.now()+1200;
+      draw();
+    });
+    grab.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      state.x=Math.max(22,Math.min(innerWidth-22,e.clientX+dragOffset.x));
+      state.y=Math.max(24,Math.min(innerHeight-35,e.clientY+dragOffset.y)); draw();
+    });
+    const release = e => {
+      if (!dragging) return;
+      dragging=false; target={x:state.x,y:state.y}; nextWander=performance.now()+3500;
+      reactionUntil=performance.now()+1600;
+      if (Math.hypot(e.clientX-dragStart.x,e.clientY-dragStart.y)<5) deliverNote();
+      draw();
+    };
+    grab.addEventListener("pointerup",release); grab.addEventListener("pointercancel",release);
+    grab.addEventListener("keydown",e=>{
+      const delta={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];
+      if(delta){e.preventDefault();target={x:Math.max(22,Math.min(innerWidth-22,state.x+delta[0])),y:Math.max(24,Math.min(innerHeight-35,state.y+delta[1]))};nextWander=performance.now()+8000;if(reduced.matches){state={...target,vx:0,vy:0};draw();}}
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();reactionUntil=performance.now()+1600;deliverNote();draw();}
+    });
     panel = document.createElement("aside"); panel.className = "agent-controls";
     panel.setAttribute("aria-label", "Little helper");
     bubble = document.createElement("p"); bubble.className = "agent-status"; bubble.setAttribute("role", "status");
@@ -99,10 +145,27 @@
     hint.addEventListener("click", () => { bubble.hidden = false; bubble.textContent = hints[hintIndex++ % hints.length]; });
     const home = document.createElement("button"); home.textContent = "Send home"; home.type = "button";
     home.addEventListener("click", () => { stop(); trigger.focus({ preventScroll: true }); });
-    panel.append(bubble, hint, home); document.body.append(canvas, panel);
+    panel.append(bubble, hint, home); document.body.append(canvas, grab, panel);
     target = marginTarget(); state = { ...target, vx: 0, vy: 0 };
     pointer = { ...target }; nextWander = performance.now() + 1000;
-    resize(); resume();
+    resize(); resume(); scheduleNote();
+  }
+  function deliverNote() {
+    if (!active || document.hidden) return;
+    note?.remove(); clearTimeout(dismissTimer);
+    const messages=["No world domination today. Just a little light reading.","Psst. Extended mode has the rest of Saahir’s research.","Central New Jersey exists. I checked.","A reminder from your tiny robot: take a stretch break."];
+    note=document.createElement("aside");note.className="helper-note";note.setAttribute("aria-label","A note from the helper");
+    const text=document.createElement("p");text.textContent=messages[noteIndex++%messages.length];
+    const close=document.createElement("button");close.type="button";close.textContent="Dismiss";close.addEventListener("click",()=>note?.remove());
+    note.append(text,close);
+    const margin=document.querySelector(".page").getBoundingClientRect().left;
+    if(margin>=210)note.dataset.docked="true";
+    document.querySelector(".page").append(note);
+    dismissTimer=setTimeout(()=>note?.remove(),9000);
+  }
+  function scheduleNote(){
+    clearTimeout(noteTimer);
+    noteTimer=setTimeout(()=>{if(active){deliverNote();scheduleNote();}},25000+Math.random()*15000);
   }
   trigger.textContent = "Meet the little helper"; trigger.hidden = false;
   trigger.addEventListener("click", () => active ? stop() : activate());

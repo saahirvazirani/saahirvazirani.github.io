@@ -29,6 +29,10 @@ and writing. Permanent article pages and legacy routes remain available.
 - Compact mode is the default desktop overview; Extended mode reveals the complete
   record. Hash links reveal Extended mode before opening their detail. Mobile reflows
   naturally without clipping or forcing a screen-height layout.
+- The compact overview includes the zenith statement and Asimov’s Zeroth Law as
+  quiet italic passages. The helper has rounded silver armor and red eyes inspired
+  by the supplied cartoon reference, with pointer-captured dragging and click waves.
+  Occasional dismissible notes dock in an empty margin or enter normal document flow.
 - Preserve every existing substantive statement and destination; do not add claims.
 
 ## Review inputs

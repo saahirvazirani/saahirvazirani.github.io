@@ -22,6 +22,9 @@ Reviewed December 5, 2026. This is a scoped implementation audit, not legal advi
 - The optional helper uses local spring motion and a pointer-transparent canvas.
   It sends no pointer or keyboard data, pauses in hidden tabs, and stays still under
   reduced motion. Escape and a persistent send-home control remove it.
+- A 44-pixel helper hit target supports mouse/touch dragging and keyboard arrows.
+  Only that small target accepts pointer input; the canvas remains transparent to
+  page interactions. Notes dismiss automatically and do not overlay the reading column.
 - A restrictive Content Security Policy blocks inline scripts, frames, plugins,
   forms, and browser network requests. Images are limited to local files, data URLs,
   and HTTPS sources needed for imported articles.

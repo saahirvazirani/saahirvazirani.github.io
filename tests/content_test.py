@@ -141,7 +141,7 @@ class ContentTests(unittest.TestCase):
         for file in ("research.html", "work.html", "about.html", "blogs.html"):
             source = (ROOT / file).read_text()
             self.assertEqual(source.count('aria-current="page"'), 1, file)
-            self.assertIn("theme.js?v=compact-v3", source)
+            self.assertIn("theme.js?v=helper-v4a", source)
 
     def test_github_profile_is_linked_on_every_primary_page(self):
         github = "https://github.com/saahirvazirani"
