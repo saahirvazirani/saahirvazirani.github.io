@@ -1,4 +1,21 @@
 (() => {
+  const viewButton = document.querySelector(".view-toggle");
+  function setView(extended) {
+    if (!viewButton) return;
+    document.documentElement.dataset.view = extended ? "extended" : "compact";
+    viewButton.textContent = extended ? "Compact mode" : "Extended mode";
+    viewButton.setAttribute("aria-expanded", String(extended));
+    document.dispatchEvent(new Event("portfolio-view-change"));
+  }
+  if (viewButton) {
+    viewButton.hidden = false;
+    setView(!!window.location.hash && window.location.hash !== "#page-title");
+    viewButton.addEventListener("click", () => {
+      const extended = document.documentElement.dataset.view !== "extended";
+      setView(extended);
+      if (!extended) { history.replaceState(null, "", location.pathname); window.scrollTo(0, 0); }
+    });
+  }
   function openHashTarget() {
     if (!window.location.hash) return;
     let id;
@@ -8,6 +25,7 @@
       return;
     }
     const target = document.getElementById(id);
+    if (target && id !== "page-title") setView(true);
     if (target?.tagName === "DETAILS") target.open = true;
   }
 

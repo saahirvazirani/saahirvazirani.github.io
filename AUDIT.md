@@ -19,9 +19,9 @@ Reviewed December 5, 2026. This is a scoped implementation audit, not legal advi
 
 - Self-hosted Manrope removes the prior need for a third-party font request.
 - Bricolage Grotesque is also self-hosted with its Open Font License.
-- The optional embodied agent uses local pathfinding and a pointer-transparent canvas.
-  It sends no pointer or keyboard data, pauses in hidden tabs, and provides static
-  path previews under reduced motion. Escape and a persistent stop control remove it.
+- The optional helper uses local spring motion and a pointer-transparent canvas.
+  It sends no pointer or keyboard data, pauses in hidden tabs, and stays still under
+  reduced motion. Escape and a persistent send-home control remove it.
 - A restrictive Content Security Policy blocks inline scripts, frames, plugins,
   forms, and browser network requests. Images are limited to local files, data URLs,
   and HTTPS sources needed for imported articles.

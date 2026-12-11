@@ -4,9 +4,10 @@ The December 10, 2026 refinement uses Bricolage Grotesque headings, compact list
 conversational introductory copy, and the existing blue light/dark palettes.
 The complete portfolio remains on one page; article URLs and legacy routes remain.
 
-AI Safety mode is an illustrative local pathfinding agent, not a trained model.
+The current helper uses continuous spring motion and stays in the page margins.
+The earlier pathfinding implementation is recoverable in Git history.
 It must leave text selectable and controls clickable. Escape and a persistent stop
-control reset it. Reduced motion uses a static path preview. Pointer and keyboard
+control reset it. Reduced motion keeps the helper still. Pointer and keyboard
 input stays in the visitor's browser.
 
 ## Recovery

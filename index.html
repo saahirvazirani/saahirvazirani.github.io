@@ -10,8 +10,8 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="assets/fonts/bricolage-grotesque.ttf" as="font" type="font/ttf" crossorigin />
-    <script src="theme.js?v=notebook-v2"></script>
-    <link rel="stylesheet" href="styles.css?v=notebook-v2" />
+    <script src="theme.js?v=compact-v3"></script>
+    <link rel="stylesheet" href="styles.css?v=compact-v3" />
   </head>
   <body>
     <a class="skip-link" href="#page-title">Skip to content</a>
@@ -19,6 +19,7 @@
       <header class="site-header">
         <a class="site-name" href="#page-title">Saahir Vazirani</a>
         <div class="header-controls">
+          <button class="view-toggle" type="button" aria-expanded="false" hidden>Extended mode</button>
           <nav aria-label="Primary navigation">
             <a href="#research">Research</a>
             <a href="#work">Work</a>
@@ -46,11 +47,12 @@
       <section class="section selected-section" aria-labelledby="selected-heading">
         <div class="section-heading"><h2 id="selected-heading">Selected work</h2></div>
         <div class="signal-list">
-          <a href="#triage"><span>Technical evaluation</span><strong>Triage</strong><small>Ran <strong>1,200 controlled tasks</strong> to study how compute and quantization can change model behavior.</small></a>
-          <a href="#spar-project"><span>AI safety research</span><strong>SPAR</strong><small>Selected from <strong>1,600+ applicants</strong> and built a public GDPval capability demonstration.</small></a>
-          <a href="#a4015"><span>Public policy</span><strong>New Jersey A4015</strong><small>Spoke at the Assembly committee and at the Governor's bill signing after passage.</small></a>
-          <a href="#defensive-agent"><span>AI security</span><strong>Defensive AI agent</strong><small><strong>Placed third</strong> and won in a hackathon with an agent for LLM-assisted polymorphic malware.</small></a>
+          <div class="signal-item"><a href="#triage"><strong>Triage</strong></a><small>Ran <strong>1,200 controlled tasks</strong> to study how compute and quantization can change model behavior.</small></div>
+          <div class="signal-item"><a href="#spar-project"><strong>SPAR</strong></a><small>Selected from <strong>1,600+ applicants</strong> and built a public GDPval capability demonstration.</small></div>
+          <div class="signal-item"><a href="#a4015"><strong>New Jersey A4015</strong></a><small>Spoke at the Assembly committee and at the Governor's bill signing after passage.</small></div>
+          <div class="signal-item"><a href="#defensive-agent"><strong>Defensive AI agent</strong></a><small><strong>Placed third</strong> and won in a hackathon with an agent for LLM-assisted polymorphic malware.</small></div>
         </div>
+        <p class="compact-links"><a href="blogs.html">Writing</a> · <a href="https://substack.com/@saahirvazirani">Substack</a> · <a href="#research">All research &amp; experience</a></p>
       </section>
 
       <section class="section" id="research" aria-labelledby="research-heading">
@@ -150,7 +152,7 @@
       </footer>
       <blockquote class="closing-quote">“A robot may not harm humanity, or, by inaction, allow humanity to come to harm.” <cite>— Isaac Asimov, the Zeroth Law of Robotics</cite><p>Taking precedence over all other laws.</p></blockquote>
     </main>
-    <script src="site.js?v=notebook-v2" defer></script>
-    <script src="agent.js?v=notebook-v2" defer></script>
+    <script src="site.js?v=compact-v3" defer></script>
+    <script src="agent.js?v=compact-v3" defer></script>
   </body>
 </html>

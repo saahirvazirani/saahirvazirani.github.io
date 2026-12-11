@@ -23,9 +23,12 @@ and writing. Permanent article pages and legacy routes remain available.
   remain for compatibility; article permalinks remain separate for readable URLs.
 - All biography and article content works without JavaScript. JavaScript only manages
   theme preference, section highlighting, hash-linked disclosures, and an optional
-  embodied agent activated by its button or typing "ai safety". It finds paths around
-  visible text and controls. Escape resets it; reduced-motion users see a static route
-  preview. No keystrokes or pointer positions are transmitted.
+  little helper activated by its button or typing "ai safety". It strolls in the
+  margins using a continuous damped spring, looks toward the pointer, and offers hints.
+  Escape sends it home; reduced motion keeps it still. No input data is transmitted.
+- Compact mode is the default desktop overview; Extended mode reveals the complete
+  record. Hash links reveal Extended mode before opening their detail. Mobile reflows
+  naturally without clipping or forcing a screen-height layout.
 - Preserve every existing substantive statement and destination; do not add claims.
 
 ## Review inputs

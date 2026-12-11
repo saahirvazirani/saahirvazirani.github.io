@@ -1,203 +1,133 @@
 (() => {
   const trigger = document.querySelector(".safety-toggle");
   if (!trigger) return;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let active = false, canvas, ctx, controls, status, grid, planner;
-  let position = { x: 24, y: 120 }, destination = { x: 100, y: 120 };
-  let route = [], trail = [], frame = 0, last = 0, timer = 0, typed = "";
-  let rebuildTimer = 0, planTimer = 0, generation = 0;
   const scriptUrl = document.currentScript.src;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let active = false, generation = 0, canvas, ctx, panel, bubble, motion;
+  let state = { x: 26, y: 130, vx: 0, vy: 0 };
+  let target = { x: 26, y: 130 }, pointer = { x: 0, y: 0 };
+  let frame = 0, last = 0, nextWander = 0, typed = "", typeTimer;
+  let blue, paper, idle = 0;
 
-  function measure() {
-    if (!active) return;
-    const ratio = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(innerWidth * ratio);
-    canvas.height = Math.round(innerHeight * ratio);
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const rects = [];
-    const walker = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT);
-    let node;
-    while ((node = walker.nextNode())) {
-      if (!node.textContent.trim() || !node.parentElement.getClientRects().length) continue;
-      const range = document.createRange();
-      range.selectNodeContents(node);
-      for (const r of range.getClientRects()) {
-        if (r.bottom > 0 && r.top < innerHeight) rects.push(r);
-      }
-    }
-    for (const el of document.querySelectorAll("button,summary,nav,.agent-controls")) {
-      for (const r of el.getClientRects()) if (r.bottom > 0 && r.top < innerHeight) rects.push(r);
-    }
-    grid = planner.makeGrid(rects, innerWidth, innerHeight, 16, 14000, 10);
-    trail = [];
-    plan();
+  function colors() {
+    const css = getComputedStyle(document.documentElement);
+    blue = css.getPropertyValue("--accent").trim();
+    paper = css.getPropertyValue("--paper").trim();
   }
-
-  function plan() {
-    if (!active || !grid) return;
-    route = planner.findPath(grid, position, destination);
-    if (route.length) position = { ...route.shift() };
+  function marginTarget() {
+    const page = document.querySelector(".page").getBoundingClientRect();
+    const left = page.left >= 45;
+    const right = innerWidth - page.right >= 45;
+    const x = left && right ? (state.x > innerWidth / 2 ? (page.right + innerWidth) / 2 : page.left / 2)
+      : left ? page.left / 2 : right ? (page.right + innerWidth) / 2 : 16;
+    return { x, y: 100 + Math.random() * Math.max(10, innerHeight - 210) };
+  }
+  function resize() {
+    if (!active) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    target = marginTarget();
+    // Current position is never reset on scroll, pointer movement, or replanning.
     draw();
-    start();
   }
-
-  function scheduleMeasure() {
-    if (!active) return;
-    clearTimeout(rebuildTimer);
-    cancelAnimationFrame(frame);
-    frame = 0;
-    rebuildTimer = setTimeout(measure, 100);
-  }
-
   function draw() {
     if (!active) return;
-    const colors = getComputedStyle(document.documentElement);
-    const blue = colors.getPropertyValue("--accent").trim();
-    const paper = colors.getPropertyValue("--paper").trim();
     ctx.clearRect(0, 0, innerWidth, innerHeight);
-    ctx.strokeStyle = blue;
-    ctx.lineWidth = 1.4;
-    ctx.globalAlpha = .35;
-    ctx.setLineDash([3, 6]);
-    ctx.beginPath();
-    ctx.moveTo(position.x, position.y);
-    for (const p of route) ctx.lineTo(p.x, p.y);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.globalAlpha = .55;
-    ctx.beginPath();
-    trail.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-    // A small creature with a rounded body, antenna, and two eyes.
-    ctx.fillStyle = blue;
-    ctx.beginPath();
-    ctx.roundRect(position.x - 8, position.y - 7, 16, 14, 5);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(position.x, position.y - 7);
-    ctx.lineTo(position.x + 2, position.y - 12);
-    ctx.stroke();
+    ctx.fillStyle = blue; ctx.strokeStyle = blue; ctx.lineWidth = 1.5;
+    const moving = Math.hypot(state.vx, state.vy) > 8;
+    const bob = reduced.matches || !moving ? 0 : Math.sin(idle * .012) * 1.5;
+    const x = state.x, y = state.y + bob;
+    ctx.beginPath(); ctx.roundRect(x - 10, y - 9, 20, 18, 6); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x, y - 9); ctx.lineTo(x + 3, y - 15); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x + 3, y - 16, 2, 0, Math.PI * 2); ctx.fill();
+    const lookX = Math.max(-1.5, Math.min(1.5, (pointer.x - x) / 100));
+    const lookY = Math.max(-1, Math.min(1, (pointer.y - y) / 100));
     ctx.fillStyle = paper;
-    ctx.fillRect(position.x - 4, position.y - 3, 2, 4);
-    ctx.fillRect(position.x + 2, position.y - 3, 2, 4);
-    canvas.dataset.position = JSON.stringify({ x: Math.round(position.x), y: Math.round(position.y) });
-    canvas.dataset.routeLength = String(route.length);
+    ctx.fillRect(x - 5 + lookX, y - 4 + lookY, 3, 5);
+    ctx.fillRect(x + 2 + lookX, y - 4 + lookY, 3, 5);
+    ctx.strokeStyle = blue;
+    ctx.beginPath();
+    ctx.moveTo(x - 5, y + 9); ctx.lineTo(x - 6, y + 12);
+    ctx.moveTo(x + 5, y + 9); ctx.lineTo(x + 6, y + 12);
+    ctx.stroke();
+    canvas.dataset.position = JSON.stringify({ x: state.x, y: state.y });
+    canvas.dataset.behavior = moving ? "strolling" : "watching";
   }
-
   function tick(time) {
     frame = 0;
-    if (!active || reduced.matches || document.hidden) return;
-    if (time - last >= 32) {
-      const distance = Math.min(time - last, 60) * .11;
-      last = time;
-      let remaining = distance;
-      while (route.length && remaining > 0) {
-        const p = route[0], dx = p.x - position.x, dy = p.y - position.y;
-        const length = Math.hypot(dx, dy);
-        if (length <= remaining) { position = { ...p }; route.shift(); remaining -= length; }
-        else { position.x += dx / length * remaining; position.y += dy / length * remaining; remaining = 0; }
-      }
-      trail.push({ ...position });
-      if (trail.length > 100) trail.shift();
-      draw();
+    if (!active || document.hidden || reduced.matches) return;
+    const dt = Math.min((time - last) / 1000, .05);
+    last = time; idle = time;
+    if (time > nextWander) {
+      target = marginTarget(); nextWander = time + 7000;
     }
-    if (route.length) frame = requestAnimationFrame(tick);
+    state = motion.advance(state, target, dt);
+    draw();
+    frame = requestAnimationFrame(tick);
   }
-
-  function start() {
-    if (!frame && active && !reduced.matches && !document.hidden && route.length) {
-      last = performance.now();
-      frame = requestAnimationFrame(tick);
-    }
+  function resume() {
+    cancelAnimationFrame(frame); frame = 0;
+    if (!active) return;
+    colors(); draw();
+    if (!document.hidden && !reduced.matches) { last = performance.now(); frame = requestAnimationFrame(tick); }
   }
-
   function stop() {
-    active = false;
-    generation++;
-    cancelAnimationFrame(frame);
-    clearTimeout(rebuildTimer);
-    clearTimeout(planTimer);
-    frame = 0;
-    canvas?.remove();
-    controls?.remove();
+    generation++; active = false; cancelAnimationFrame(frame); frame = 0;
+    canvas?.remove(); panel?.remove();
     delete document.documentElement.dataset.safety;
-    trigger.textContent = "Explore AI safety mode";
-    trigger.setAttribute("aria-pressed", "false");
+    trigger.textContent = "Meet the little helper"; trigger.setAttribute("aria-pressed", "false");
   }
-
   async function activate() {
     const ticket = ++generation;
-    try { planner = await import(new URL("./agent-path.mjs", scriptUrl)); }
-    catch { trigger.textContent = "Agent unavailable — try again"; return; }
+    try { motion = await import(new URL("./helper-motion.mjs", scriptUrl)); }
+    catch { trigger.textContent = "Helper unavailable — try again"; return; }
     if (ticket !== generation) return;
     active = true;
     document.documentElement.dataset.safety = "active";
-    trigger.textContent = "Stop exploring";
-    trigger.setAttribute("aria-pressed", "true");
-    canvas = document.createElement("canvas");
-    canvas.className = "agent-canvas";
-    canvas.setAttribute("aria-hidden", "true");
+    trigger.textContent = "Send helper home"; trigger.setAttribute("aria-pressed", "true");
+    canvas = document.createElement("canvas"); canvas.className = "agent-canvas"; canvas.setAttribute("aria-hidden", "true");
     ctx = canvas.getContext("2d");
     if (!ctx) { stop(); return; }
-    controls = document.createElement("aside");
-    controls.className = "agent-controls";
-    controls.setAttribute("aria-label", "Page explorer controls");
-    status = document.createElement("p");
-    status.className = "agent-status";
-    status.setAttribute("role", "status");
-    status.textContent = "A little page explorer. Move your cursor or tap empty space. Focus Stop and use arrow keys to guide it. Escape to exit.";
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = "Stop explorer";
-    button.addEventListener("click", () => { stop(); trigger.focus({ preventScroll: true }); });
-    const help = document.createElement("details");
-    const summary = document.createElement("summary");
-    summary.textContent = "Guide explorer";
-    help.append(summary, status);
-    controls.append(help, button);
-    document.body.append(canvas, controls);
-    position = { x: 24, y: Math.min(120, innerHeight / 2) };
-    destination = { x: innerWidth - 24, y: Math.min(innerHeight - 40, 250) };
-    measure();
+    panel = document.createElement("aside"); panel.className = "agent-controls";
+    panel.setAttribute("aria-label", "Little helper");
+    bubble = document.createElement("p"); bubble.className = "agent-status"; bubble.setAttribute("role", "status");
+    bubble.hidden = true;
+    const hint = document.createElement("button"); hint.textContent = "A hint?"; hint.type = "button";
+    const hints = ["Extended mode has the full research and experience record.", "The project titles open their detailed entries.", "You can switch between light and dark at the top."];
+    let hintIndex = 0;
+    hint.addEventListener("click", () => { bubble.hidden = false; bubble.textContent = hints[hintIndex++ % hints.length]; });
+    const home = document.createElement("button"); home.textContent = "Send home"; home.type = "button";
+    home.addEventListener("click", () => { stop(); trigger.focus({ preventScroll: true }); });
+    panel.append(bubble, hint, home); document.body.append(canvas, panel);
+    target = marginTarget(); state = { ...target, vx: 0, vy: 0 };
+    pointer = { ...target }; nextWander = performance.now() + 1000;
+    resize(); resume();
   }
-
-  trigger.hidden = false;
+  trigger.textContent = "Meet the little helper"; trigger.hidden = false;
   trigger.addEventListener("click", () => active ? stop() : activate());
-  window.addEventListener("pointermove", event => {
-    if (!active || event.pointerType === "touch") return;
-    destination = { x: event.clientX, y: event.clientY };
-    if (!planTimer) planTimer = setTimeout(() => { planTimer = 0; plan(); }, 100);
+  window.addEventListener("pointermove", e => {
+    pointer = { x: e.clientX, y: e.clientY };
+    if (active && reduced.matches) draw();
   }, { passive: true });
-  window.addEventListener("pointerdown", event => {
-    if (!active || event.target.closest("a,button,summary,input,textarea,select")) return;
-    destination = { x: event.clientX, y: event.clientY };
-    plan();
-  }, { passive: true });
-  window.addEventListener("keydown", event => {
-    if (event.key === "Escape") { typed = ""; clearTimeout(timer); stop(); return; }
-    if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing || event.target.isContentEditable || event.target.closest("input,textarea,select")) return;
-    const shifts = { ArrowLeft: [-80, 0], ArrowRight: [80, 0], ArrowUp: [0, -80], ArrowDown: [0, 80] };
-    if (active && shifts[event.key] && (event.target === document.body || event.target === trigger || controls.contains(event.target))) {
-      event.preventDefault();
-      const [dx, dy] = shifts[event.key];
-      destination = { x: Math.max(0, Math.min(innerWidth, position.x + dx)), y: Math.max(0, Math.min(innerHeight, position.y + dy)) };
-      plan();
+  window.addEventListener("pointerdown", e => {
+    if (!active || e.target.closest("a,button,summary,input,textarea,select")) return;
+    const page = document.querySelector(".page").getBoundingClientRect();
+    if (e.clientX < page.left - 14 || e.clientX > page.right + 14) {
+      target = { x: Math.max(16, Math.min(innerWidth - 16, e.clientX)), y: Math.max(30, Math.min(innerHeight - 30, e.clientY)) };
+      nextWander = performance.now() + 8000;
     }
-    if (event.key.length !== 1) return;
-    typed = (typed + event.key.toLowerCase()).slice(-9);
-    clearTimeout(timer);
-    timer = setTimeout(() => { typed = ""; }, 2000);
+  }, { passive: true });
+  window.addEventListener("keydown", e => {
+    if (e.key === "Escape") { typed = ""; stop(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.target.isContentEditable || e.target.closest("input,textarea,select") || e.key.length !== 1) return;
+    typed = (typed + e.key.toLowerCase()).slice(-9);
+    clearTimeout(typeTimer); typeTimer = setTimeout(() => { typed = ""; }, 2000);
     if (typed === "ai safety") { typed = ""; if (!active) activate(); }
   });
-  window.addEventListener("resize", scheduleMeasure);
-  window.addEventListener("scroll", scheduleMeasure, { passive: true });
-  document.addEventListener("toggle", scheduleMeasure, true);
-  document.addEventListener("visibilitychange", () => {
-    cancelAnimationFrame(frame); frame = 0;
-    if (!document.hidden) start();
-  });
-  reduced.addEventListener("change", () => { cancelAnimationFrame(frame); frame = 0; draw(); start(); });
-  new MutationObserver(() => { if (active) draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  document.fonts.ready.then(scheduleMeasure);
+  window.addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", resume);
+  document.addEventListener("portfolio-view-change", () => { if (active) target = marginTarget(); });
+  reduced.addEventListener("change", resume);
+  new MutationObserver(resume).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 })();
