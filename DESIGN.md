@@ -33,6 +33,10 @@ and writing. Permanent article pages and legacy routes remain available.
   quiet italic passages. The helper has rounded silver armor and red eyes inspired
   by the supplied cartoon reference, with pointer-captured dragging and click waves.
   Occasional dismissible notes dock in an empty margin or enter normal document flow.
+- The courier revision enlarges the robot and matching drag target to 72×88 pixels.
+  A visible paper travels with it; notes reveal only after arrival and a short
+  lowering motion. Dragging interrupts delivery safely, then resumes it on release.
+  Reduced motion reveals the note directly without autonomous travel.
 - Preserve every existing substantive statement and destination; do not add claims.
 
 ## Review inputs
