@@ -1,10 +1,11 @@
 (() => {
   const trigger = document.querySelector(".safety-toggle");
   if (!trigger) return;
+  const secretHint = document.querySelector(".helper-secret-hint");
   const scriptUrl = document.currentScript.src;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let active = false, generation = 0, canvas, ctx, panel, bubble, motion, grab, note;
-  let dragging = false, dragStart, dragOffset, reactionUntil = 0, dismissTimer, noteIndex = 0;
+  let dragging = false, overclock = false, dragStart, dragOffset, reactionUntil = 0, dismissTimer, modeTimer, noteIndex = 0;
   let delivery = null;
   let state = { x: 26, y: 130, vx: 0, vy: 0 };
   let target = { x: 26, y: 130 }, pointer = { x: 0, y: 0 };
@@ -41,12 +42,24 @@
     const x = state.x, y = state.y + bob;
     const attentive = Math.hypot(pointer.x - x, pointer.y - y) < 180;
     const playful = dragging || performance.now() < reactionUntil || attentive;
+    const modeColor = overclock ? "#ff5868" : blue;
+    if (overclock) {
+      ctx.save(); ctx.translate(x, y);
+      if (!reduced.matches) ctx.rotate(idle * .0007);
+      ctx.strokeStyle = modeColor; ctx.globalAlpha = .68; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.ellipse(0, 0, 35, 48, Math.PI / 5, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = 1; ctx.fillStyle = modeColor;
+      ctx.beginPath(); ctx.arc(0, -48, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
     ctx.save(); ctx.translate(x, y); ctx.scale(1.6, 1.6);
     if (dragging && !reduced.matches) ctx.rotate(Math.sin(performance.now() * .015) * .04);
     // Keep the robot's details aligned with the active site theme.
     const metal = ctx.createLinearGradient(-14, -16, 14, 16);
-    metal.addColorStop(0, "#e6edf7"); metal.addColorStop(.5, "#94a4bb"); metal.addColorStop(1, "#53647e");
-    ctx.fillStyle = metal; ctx.strokeStyle = "#60718b";
+    metal.addColorStop(0, overclock ? "#ffd9dc" : "#e6edf7");
+    metal.addColorStop(.5, overclock ? "#9a4650" : "#94a4bb");
+    metal.addColorStop(1, overclock ? "#3d1c24" : "#53647e");
+    ctx.fillStyle = metal; ctx.strokeStyle = overclock ? "#9a4650" : "#60718b";
     ctx.beginPath(); ctx.roundRect(-9, 11, 18, 14, 5); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.roundRect(-14, -15, 28, 29, 10); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(-14,-7);ctx.lineTo(-18,-14);ctx.lineTo(-17,6);ctx.lineTo(-13,10);
@@ -54,17 +67,18 @@
     ctx.beginPath();ctx.moveTo(-5,-15);ctx.lineTo(0,-9);ctx.lineTo(5,-15);ctx.stroke();
     const lookX = Math.max(-1.5, Math.min(1.5, (pointer.x - x) / 100));
     const lookY = Math.max(-1, Math.min(1, (pointer.y - y) / 100));
-    ctx.fillStyle = blue;
-    const blink = !playful && idle % 5200 > 5050;
-    ctx.beginPath();ctx.ellipse(-6+lookX,-3+lookY,4.5,blink?.6:playful?4.5:3.5, .2,0,Math.PI*2);ctx.fill();
-    ctx.beginPath();ctx.ellipse(6+lookX,-3+lookY,4.5,blink?.6:playful?4.5:3.5,-.2,0,Math.PI*2);ctx.fill();
-    ctx.strokeStyle = blue;
-    ctx.beginPath();ctx.moveTo(-5,5);ctx.quadraticCurveTo(0,playful?12:9,5,5);ctx.stroke();
-    ctx.fillStyle = blue;ctx.beginPath();ctx.arc(0,17,2.5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle = modeColor; ctx.shadowColor = modeColor; ctx.shadowBlur = overclock ? 10 : 0;
+    const blink = !overclock && !playful && idle % 5200 > 5050;
+    const eyeHeight = overclock ? 2.2 : blink ? .6 : playful ? 4.5 : 3.5;
+    ctx.beginPath();ctx.ellipse(-6+lookX,-3+lookY,4.5,eyeHeight, .2,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.ellipse(6+lookX,-3+lookY,4.5,eyeHeight,-.2,0,Math.PI*2);ctx.fill();
+    ctx.shadowBlur = 0; ctx.strokeStyle = modeColor;
+    ctx.beginPath();ctx.moveTo(-5,5);ctx.quadraticCurveTo(0,overclock?2.5:playful?12:9,5,5);ctx.stroke();
+    ctx.fillStyle = modeColor;ctx.beginPath();ctx.arc(0,17,2.5,0,Math.PI*2);ctx.fill();
     ctx.strokeStyle = "#94a4bb";
     ctx.beginPath();
     ctx.moveTo(-5,25);ctx.lineTo(-7,29);ctx.moveTo(5,25);ctx.lineTo(7,29);
-    ctx.moveTo(-9,15);ctx.lineTo(-15,playful?3:22);ctx.moveTo(9,15);ctx.lineTo(15,playful?3:22);
+    ctx.moveTo(-9,15);ctx.lineTo(-15,playful||overclock?3:22);ctx.moveTo(9,15);ctx.lineTo(15,playful||overclock?3:22);
     ctx.stroke();
     ctx.restore();
     if(delivery) {
@@ -79,6 +93,7 @@
     }
     if (grab) grab.style.transform = `translate(${state.x-36}px,${state.y-32}px)`;
     canvas.dataset.position = JSON.stringify({ x: state.x, y: state.y });
+    canvas.dataset.mode = overclock ? "ultron" : "helper";
     canvas.dataset.behavior = dragging ? "dragging" : delivery ? (delivery.dropStart?"dropping":"carrying") : moving ? "following" : attentive ? "noticing" : "waiting";
   }
   function tick(time) {
@@ -103,10 +118,31 @@
   }
   function stop() {
     generation++; active = false; cancelAnimationFrame(frame); frame = 0;
-    clearTimeout(dismissTimer); dragging = false; delivery=null;
+    clearTimeout(dismissTimer); clearTimeout(modeTimer); dragging = false; overclock = false; delivery=null;
     canvas?.remove(); panel?.remove(); grab?.remove(); note?.remove();
     delete document.documentElement.dataset.safety;
     trigger.textContent = "Meet the little helper"; trigger.setAttribute("aria-pressed", "false");
+  }
+  function updateModeLabel() {
+    if (grab) grab.setAttribute("aria-label", overclock
+      ? "ULTRON mode active: drag to move, click for a note, or use arrow keys"
+      : "Little robot: drag to move, click for a note, or use arrow keys");
+  }
+  function announceMode() {
+    if (!bubble) return;
+    clearTimeout(modeTimer);
+    bubble.textContent = overclock ? "ULTRON mode on" : "Helper mode";
+    bubble.hidden = false;
+    modeTimer = setTimeout(() => { if (bubble) bubble.hidden = true; }, 2600);
+  }
+  function setOverclock(enabled) {
+    overclock = enabled;
+    reactionUntil = performance.now() + 1500;
+    updateModeLabel();
+    if (active) {
+      announceMode();
+      draw();
+    }
   }
   async function activate() {
     const ticket = ++generation;
@@ -120,7 +156,7 @@
     ctx = canvas.getContext("2d");
     if (!ctx) { stop(); return; }
     grab = document.createElement("button"); grab.type = "button"; grab.className = "helper-grab";
-    grab.setAttribute("aria-label", "Little robot: drag to move, click for a note, or use arrow keys");
+    updateModeLabel();
     grab.addEventListener("pointerdown", e => {
       e.preventDefault(); dragging = true; dragStart = { x:e.clientX, y:e.clientY };
       dragOffset = { x:state.x-e.clientX,y:state.y-e.clientY };
@@ -156,7 +192,9 @@
     home.addEventListener("click", () => { stop(); trigger.focus({ preventScroll: true }); });
     panel.append(bubble, hint, home); document.body.append(canvas, grab, panel);
     target = pointerTarget(); state = { ...target, vx: 0, vy: 0 };
-    resize(); resume();
+    resize();
+    if (overclock) announceMode();
+    resume();
   }
   function deliverNote() {
     if (!active || document.hidden || delivery) return;
@@ -186,6 +224,7 @@
     target=pointerTarget();dismissTimer=setTimeout(()=>note?.remove(),14000);
   }
   trigger.textContent = "Meet the little helper"; trigger.hidden = false;
+  if (secretHint) secretHint.hidden = false;
   trigger.addEventListener("click", () => active ? stop() : activate());
   function trackPointer(e) {
     if (e.pointerType === "touch" && e.type !== "pointerdown") return;
@@ -205,7 +244,14 @@
     if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.target.isContentEditable || e.target.closest("input,textarea,select") || e.key.length !== 1) return;
     typed = (typed + e.key.toLowerCase()).slice(-9);
     clearTimeout(typeTimer); typeTimer = setTimeout(() => { typed = ""; }, 2000);
-    if (typed === "ai safety") { typed = ""; if (!active) activate(); }
+    if (typed === "ultron") {
+      typed = "";
+      if (active) setOverclock(!overclock);
+      else { overclock = true; activate(); }
+    } else if (typed === "ai safety") {
+      typed = "";
+      if (!active) activate();
+    }
   });
   window.addEventListener("resize", resize);
   document.addEventListener("visibilitychange", resume);
