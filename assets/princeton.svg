@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="112" viewBox="0 0 400 56" shape-rendering="crispEdges">
+  <title>Princeton at dusk</title>
+  <defs>
+    <g id="elm">
+      <path fill="#788cca" d="M0 14V8h2V5h3V3h3V1h7V0h4v2h4v3h3v3h2v6Z"/>
+      <path fill="#5066a1" d="M0 14v-4h4V8h4V6h5V4h5v2h5v2h3v2h2v4Z"/>
+      <path fill="#344b80" d="M6 14v-3h6V9h5V8h4v2h4v4Z"/>
+    </g>
+    <g id="lancet">
+      <path fill="#101d39" d="M0 14V4h1V2h1V1h1V0h1v1h1v1h1v2h1v10Z"/>
+      <path fill="#657bb2" d="M1 13V5h1V4h1v9zm3 0V4h1v1h1v8Z"/>
+      <path fill="#263960" d="M1 6h5v1H1zm0 3h5v1H1z"/>
+      <path fill="#b9c8f4" d="M3 2h1v1H3z"/>
+    </g>
+    <g id="light">
+      <path fill="#ffbb69" d="M0 6V1h1V0h1v6zm3 0V0h1v1h1v5Z"/>
+      <path fill="#ffe4a2" d="M0 2h2v1H0zm3 0h2v1H3Z"/>
+      <path fill="#263960" d="M0 3h5v1H0Z"/>
+    </g>
+    <g id="spire">
+      <path fill="#132341" d="M0 23V8h1V5h1V2h1V0h1v5h1v3h1v15Z"/>
+      <path fill="#536da8" d="M1 23V9h1V6h1v17Z"/>
+      <path fill="#88a0df" d="M0 9h5v1H0zm0 9h5v1H0Z"/>
+    </g>
+    <g id="shrub">
+      <path fill="#233965" d="M0 12V8h2V6h2V4h4V2h4V0h5v2h3v3h3v2h3v5Z"/>
+      <path fill="#101d39" d="M0 12v-2h5V7h4V6h4V4h6v2h3v3h4v3Z"/>
+    </g>
+    <g id="dormer">
+      <path fill="#5066a1" d="M0 8V4h1V3h1V2h1V1h1V0h1v1h1v1h1v1h1v1h1v4Z"/>
+      <path fill="#142341" d="M1 8V5h1V4h1V3h1V2h1v1h1v1h1v1h1v3Z"/>
+      <path fill="#ffce84" d="M4 5h1v2H4Z"/>
+    </g>
+  </defs>
+  <!-- The canopy rises behind the roofs. -->
+  <path fill="#5066a1" d="M0 56v-6h145v-2h21v-6h19v-4h19v-3h70v-3h126v24Z"/>
+  <use xlink:href="#elm" x="-14" y="45"/><use xlink:href="#elm" x="9" y="42"/>
+  <use xlink:href="#elm" x="33" y="46"/><use xlink:href="#elm" x="64" y="45"/>
+  <use xlink:href="#elm" x="102" y="47"/><use xlink:href="#elm" x="128" y="44"/>
+  <use xlink:href="#elm" x="147" y="42"/><use xlink:href="#elm" x="166" y="36"/>
+  <use xlink:href="#elm" x="181" y="32"/><use xlink:href="#elm" x="203" y="34"/>
+  <use xlink:href="#elm" x="248" y="25"/><use xlink:href="#elm" x="269" y="29"/>
+  <use xlink:href="#elm" x="310" y="26"/><use xlink:href="#elm" x="328" y="22"/>
+  <use xlink:href="#elm" x="369" y="24"/><use xlink:href="#elm" x="386" y="19"/>
+  <!-- West wing -->
+  <path fill="#233965" d="M32 56v-6h5v-2h4v-2h18v-3h3v3h4v2h4v2h3v6zm51 0v-6h3v-2h3v-2h7v-3h2v3h11v3h4v7Z"/>
+  <path fill="#ffd18a" d="M44 50h2v3h-2zm4 0h2v3h-2zm10 0h2v3h-2zm33 0h2v3h-2zm9 0h2v3h-2z"/>
+  <path fill="#182b50" d="M184 56V44h4v-4h4v-4h5v-4h8v-9h4v9h24v-4h3v4h18v-9h5v9h7v4h4v4h4v4h17v12Z"/>
+  <path fill="#40598f" d="M189 42v-2h4v-4h5v-3h67v3h4v4h4v2Z"/>
+  <use xlink:href="#dormer" x="202" y="33"/><use xlink:href="#dormer" x="220" y="33"/>
+  <use xlink:href="#dormer" x="238" y="33"/><use xlink:href="#dormer" x="256" y="33"/>
+  <path fill="#7087bc" d="M192 42h81v1h-81zm12-19h6v2h-6zm49 0h7v2h-7Z"/>
+  <use xlink:href="#light" x="204" y="46"/><use xlink:href="#light" x="222" y="46"/>
+  <use xlink:href="#light" x="231" y="46"/><use xlink:href="#light" x="249" y="46"/>
+  <use xlink:href="#light" x="258" y="46"/>
+  <!-- Bell tower -->
+  <path fill="#142341" d="M284 56V8h6V6h3v3h4V6h3v3h4V6h3v3h4V6h3v3h4v47Z"/>
+  <path fill="#354d7f" d="M286 11h23v45h-23Z"/>
+  <path fill="#536ca2" d="M289 12h18v16h-18Z"/>
+  <use xlink:href="#lancet" x="290" y="13"/><use xlink:href="#lancet" x="299" y="13"/>
+  <use xlink:href="#spire" x="282"/><use xlink:href="#spire" x="306"/><use xlink:href="#spire" x="314" y="2"/>
+  <path fill="#1a2e54" d="M282 22h6v34h-6zm24 0h6v34h-6zm8 2h6v32h-6Z"/>
+  <path fill="#627db5" d="M283 21h2v34h-2zm24 0h2v34h-2zm8 3h1v31h-1Z"/>
+  <path fill="#101d39" d="M281 29h40v2h-40zm0 10h40v2h-40zm8 17v-6h1v-3h2v-2h2v-1h2v-2h3v2h2v1h2v2h2v3h1v6Z"/>
+  <path fill="#91a6d6" d="M281 28h30v1h-30zm0 10h30v1h-30zm7-28h18v1h-18Z"/>
+  <use xlink:href="#light" x="291" y="32"/><use xlink:href="#light" x="300" y="32"/>
+  <path fill="#ffc97b" d="M294 56v-6h1v-2h2v8zm4 0v-8h2v2h1v6Z"/>
+  <!-- East hall -->
+  <path fill="#17294b" d="M320 56V42h4v-3h4v-3h4v-4h5v-3h9v-5h3v5h24v-7h3v7h24v27Z"/>
+  <path fill="#40598f" d="M328 39v-2h5v-4h5v-3h62v9Z"/>
+  <path fill="#22375e" stroke="#101d39" stroke-width="2" d="M334 55V37l17-17 17 17v18Z"/>
+  <use xlink:href="#lancet" x="343" y="34"/><use xlink:href="#lancet" x="352" y="34"/>
+  <use xlink:href="#light" x="344" y="40"/><use xlink:href="#light" x="353" y="40"/>
+  <use xlink:href="#light" x="374" y="43"/><use xlink:href="#light" x="383" y="43"/>
+  <path fill="#101d39" d="M0 54h400v2H0zm349-29v-6h1v-4h2v4h1v6Z"/>
+  <use xlink:href="#shrub" x="-6" y="44"/><use xlink:href="#shrub" x="13" y="47"/>
+  <use xlink:href="#shrub" x="54" y="50"/><use xlink:href="#shrub" x="65" y="46"/>
+  <use xlink:href="#shrub" x="103" y="46"/><use xlink:href="#shrub" x="125" y="48"/>
+  <use xlink:href="#shrub" x="144" y="44"/><use xlink:href="#shrub" x="160" y="40"/>
+  <use xlink:href="#shrub" x="176" y="43"/><use xlink:href="#shrub" x="191" y="49"/>
+  <use xlink:href="#shrub" x="229" y="50"/><use xlink:href="#shrub" x="260" y="43"/>
+  <use xlink:href="#shrub" x="308" y="45"/><use xlink:href="#shrub" x="322" y="41"/>
+  <use xlink:href="#shrub" x="355" y="47"/><use xlink:href="#shrub" x="380" y="44"/>
+  <use xlink:href="#shrub" x="392" y="39"/>
+  <path fill="#101d39" d="M160 51h27v5h-27zm165 0h23v5h-23zm64-1h11v6h-11Z"/>
+</svg>

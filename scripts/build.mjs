@@ -180,7 +180,7 @@ export async function build() {
   const pages = entries.map(post => ({ slug: post.slug, html: article(post) }));
   await rm(dist, { recursive: true, force: true });
   await mkdir(dist, { recursive: true });
-  for (const file of ['styles.css', 'site.js', 'theme.js', 'agent.js', 'helper-motion.mjs', 'BLOG_TEMPLATE.md', 'assets']) await cp(join(root, file), join(dist, file), { recursive: true });
+  for (const file of ['styles.css', 'site.js', 'theme.js', 'agent.js', 'BLOG_TEMPLATE.md', 'assets']) await cp(join(root, file), join(dist, file), { recursive: true });
   await writeFile(join(dist, 'index.html'), homeHtml);
   await writeFile(join(dist, 'blogs.html'), blogHtml);
   for (const [file, html] of sectionPages) await writeFile(join(dist, file), html);

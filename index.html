@@ -12,13 +12,13 @@
     <link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="assets/fonts/bricolage-grotesque.ttf" as="font" type="font/ttf" crossorigin />
     <script src="theme.js?v=courier-v5"></script>
-    <link rel="stylesheet" href="styles.css?v=courier-v7" />
+    <link rel="stylesheet" href="styles.css?v=courier-v7-campus1" />
   </head>
   <body>
     <a class="skip-link" href="#page-title">Skip to content</a>
-    <main class="page">
+    <main class="page portfolio">
       <header class="site-header">
-        <a class="site-name" href="#page-title">Saahir Vazirani</a>
+        <h1 id="page-title" tabindex="-1">Saahir Vazirani</h1>
         <div class="header-controls">
           <button class="view-toggle" type="button" aria-expanded="false" hidden>Extended mode</button>
           <nav aria-label="Primary navigation">
@@ -32,13 +32,24 @@
       </header>
 
       <section class="one-page-intro" aria-labelledby="page-title">
-        <h1 id="page-title" tabindex="-1">Hey, I’m Saahir.</h1>
-        <p class="hero-thesis">I’m from <strong>central New Jersey</strong> (it exists) and study computer science, technology policy, and economics at <strong>Princeton</strong>.</p>
+        <div class="campus">
+          <button class="guide" type="button" aria-haspopup="dialog" aria-controls="directory" hidden>
+            <svg viewBox="0 0 32 32" width="56" height="56" aria-hidden="true" shape-rendering="crispEdges">
+              <path fill="#121e40" d="M15 4h2v4h9v2h2v4h2v6h-2v3h-3v2h-2v5h-6v-3h-2v3H9v-5H7v-2H4v-3H2v-6h2v-4h2V8h9z"/>
+              <path fill="#89a4dd" d="M4 15h24v4H4zm3-5h18v2h2v10h-3v2H8v-2H5V12h2zm4 15h10v3H11z"/>
+              <path fill="#f1f6ff" d="M7 9h17v2h2v10h-3v1H8v-2H6v-9h1z"/>
+              <rect x="8" y="12" width="16" height="9" rx="3" fill="#111d3c"/>
+              <path class="eyes" fill="currentColor" d="M11 14h3v5h-3zm7 0h3v5h-3z"/>
+              <path fill="#ffad52" d="M14 2h4v4h-4zM9 23h14v2H9zm11 2h3v4h-3z"/>
+              <path fill="#fff" d="M14 2h2v2h-2z"/>
+            </svg>
+            <span>Explore with Byte</span>
+          </button>
+        </div>
+        <p class="hero-thesis">Hey, I’m Saahir. I’m from <strong>central New Jersey</strong> (it exists) and study computer science, technology policy, and economics at <strong>Princeton University</strong>.</p>
         <p class="lede">Previously, I worked on alignment and model evaluation at <a href="#triage"><strong>Triage</strong></a>, was a <a href="#spar-project"><strong>SPAR fellow</strong></a>, and served as a <a href="#ymca"><strong>National YMCA Youth Advocate</strong></a>.</p>
-        <p class="lede">I have a <strong>technical and policy background</strong>, and I’m exploring <strong>embodied AI</strong>.</p>
+        <p class="lede">I have a <strong>technical and policy background</strong>, and I’m exploring <strong>embodied AI</strong>. I’m also interested in startups, especially those working on AI safety.</p>
         <p class="hero-note">I believe we’re approaching the zenith of the rate of innovation, and we need to ensure we do so responsibly.</p>
-        <button class="safety-toggle" type="button" aria-pressed="false" hidden>Explore AI safety mode</button>
-        <p class="helper-secret-hint" hidden>Hint: type ULTRON to wake the helper’s overclock mode.</p>
         <p class="intro-links">
           <a href="mailto:saahir@princeton.edu">saahir@princeton.edu</a><span aria-hidden="true">/</span>
           <a href="https://www.linkedin.com/in/saahir-vazirani-5850a9297/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span aria-hidden="true">/</span>
@@ -64,12 +75,12 @@
           <div class="subsection">
             <h3>Papers</h3>
             <div class="entry-list">
-              <details><summary>Europe’s Defense AI Dilemma: Reconciling Ethics with Strategic Capability</summary><p>Comparative research on defense AI ecosystems and the tension between ethical governance and strategic capability in Europe. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5917022" target="_blank" rel="noopener noreferrer">View original</a></p></details>
-              <details><summary>Autonomy in Conflict: Legal, Technical, and Strategic Challenges of AI-Enabled Autonomous Weapon Systems Under International Humanitarian Law</summary><p>Policy paper on treaty mechanisms for reducing the risks posed by autonomous weapons systems. <a aria-label="View original: Autonomy in Conflict" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5806704" target="_blank" rel="noopener noreferrer">View original</a></p></details>
-              <details><summary>Towards Human-Centric AI Regulation: Balancing Innovation with Societal Resilience</summary><p>Research on regulatory approaches that balance innovation, labor, and societal resilience. <a aria-label="View original: Towards Human-Centric AI Regulation" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5723002" target="_blank" rel="noopener noreferrer">View original</a></p></details>
-              <details><summary>A.I. as a Strategic Trade Asset: Designing Export Controls for the Next Generation of Semiconductors</summary><p>Work examining AI as a geopolitical and economic lever in strategic trade policy. <a aria-label="View original: A.I. as a Strategic Trade Asset" href="https://perrininstitution.org/archive/research/ai-strategic-trade-asset" target="_blank" rel="noopener noreferrer">View original</a></p></details>
-              <details><summary>ResearchGate: Towards Human-Centric AI Regulation</summary><p>Public research page for the human-centric regulation paper. <a aria-label="View original: ResearchGate human-centric AI regulation" href="https://www.researchgate.net/publication/398761280_Towards_Human-Centric_AI_Regulation_Balancing_Innovation_with_Societal_Resilience" target="_blank" rel="noopener noreferrer">View original</a></p></details>
-              <details><summary>ResearchGate: Strengthening AI Treaty Mechanisms</summary><p>Public research page for the autonomous weapons treaty paper. <a aria-label="View original: ResearchGate AI treaty mechanisms" href="https://www.researchgate.net/publication/399600742_Strengthening_AI_Treaty_Mechanisms_for_Mitigating_Risks_in_Autonomous_Weapons_Systems" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details id="europe-defense"><summary>Europe’s Defense AI Dilemma: Reconciling Ethics with Strategic Capability</summary><p>Comparative research on defense AI ecosystems and the tension between ethical governance and strategic capability in Europe. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5917022" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details id="autonomy"><summary>Autonomy in Conflict: Legal, Technical, and Strategic Challenges of AI-Enabled Autonomous Weapon Systems Under International Humanitarian Law</summary><p>Policy paper on treaty mechanisms for reducing the risks posed by autonomous weapons systems. <a aria-label="View original: Autonomy in Conflict" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5806704" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details id="regulation"><summary>Towards Human-Centric AI Regulation: Balancing Innovation with Societal Resilience</summary><p>Research on regulatory approaches that balance innovation, labor, and societal resilience. <a aria-label="View original: Towards Human-Centric AI Regulation" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5723002" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details id="trade"><summary>A.I. as a Strategic Trade Asset: Designing Export Controls for the Next Generation of Semiconductors</summary><p>Work examining AI as a geopolitical and economic lever in strategic trade policy. <a aria-label="View original: A.I. as a Strategic Trade Asset" href="https://perrininstitution.org/archive/research/ai-strategic-trade-asset" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details id="researchgate-regulation"><summary>ResearchGate: Towards Human-Centric AI Regulation</summary><p>Public research page for the human-centric regulation paper. <a aria-label="View original: ResearchGate human-centric AI regulation" href="https://www.researchgate.net/publication/398761280_Towards_Human-Centric_AI_Regulation_Balancing_Innovation_with_Societal_Resilience" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details id="treaties"><summary>ResearchGate: Strengthening AI Treaty Mechanisms</summary><p>Public research page for the autonomous weapons treaty paper. <a aria-label="View original: ResearchGate AI treaty mechanisms" href="https://www.researchgate.net/publication/399600742_Strengthening_AI_Treaty_Mechanisms_for_Mitigating_Risks_in_Autonomous_Weapons_Systems" target="_blank" rel="noopener noreferrer">View original</a></p></details>
             </div>
           </div>
           <div class="subsection">
@@ -77,10 +88,10 @@
             <div class="entry-list">
               <details id="defensive-agent"><summary>A Defensive AI Agent Against LLM-Assisted Polymorphic Malware</summary><p>Hackathon project that placed third and won, focused on detecting and defending against polymorphic malware. <a aria-label="View original: Defensive AI agent" href="https://apartresearch.com/project/a-defensive-ai-agent-against-large-language-model-llmassisted-polymorphic-malware-g2pf" target="_blank" rel="noopener noreferrer">View original</a></p></details>
               <details id="spar-project"><summary>SPAR: GDPval capability demonstration</summary><p>Built and shipped an interactive demonstration for economically valuable tasks using Flask, React, and model APIs. <a aria-label="View original: SPAR GDPval capability demonstration" href="https://www.lesswrong.com/posts/e2bmJgBS8kHzeBjwh/can-current-ai-match-or-outmatch-professionals-in" target="_blank" rel="noopener noreferrer">View original</a></p></details>
-              <details><summary>Machine Unlearning in Large Language Models</summary><p>Explored methods for removing model knowledge while preserving capabilities and avoiding safety failures. <a aria-label="View original: Machine Unlearning in Large Language Models" href="https://www.lesswrong.com/posts/zmfXZEsiycGLP9YZW/machine-unlearning-in-large-language-models-a-comprehensive-1" target="_blank" rel="noopener noreferrer">View original</a></p></details>
-              <details><summary>Navigating Safety Measures for Nuclear Nonproliferation</summary><p>Policy and technical work on AI-enabled early warning systems and nuclear nonproliferation safeguards. <a aria-label="View original: Nuclear nonproliferation project" href="https://apartresearch.com/project/navigating-safety-measures-for-nuclear-nonproliferation-ai-enabled-early-warning-systems-governance-system-for-detecting-nuclear-enrichment-1z7e" target="_blank" rel="noopener noreferrer">View original</a></p></details>
-              <details><summary>A Call for Green AI in California</summary><p>Research on environmental regulation and policy tradeoffs around greener AI deployment. <a aria-label="View original: Green AI in California" href="https://apartresearch.com/project/a-call-for-green-ai-in-california-evaluation-of-existing-and-alternative-regulations-qs1r" target="_blank" rel="noopener noreferrer">View original</a></p></details>
-              <details><summary>Sleeper Agents Detector</summary><p>Project exploring methods for detecting hidden or deceptive behavior in AI systems. <a aria-label="View original: Sleeper Agents Detector" href="https://apartresearch.com/project/sleeper-agents-detector" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details id="unlearning"><summary>Machine Unlearning in Large Language Models</summary><p>Explored methods for removing model knowledge while preserving capabilities and avoiding safety failures. <a aria-label="View original: Machine Unlearning in Large Language Models" href="https://www.lesswrong.com/posts/zmfXZEsiycGLP9YZW/machine-unlearning-in-large-language-models-a-comprehensive-1" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details id="nonproliferation"><summary>Navigating Safety Measures for Nuclear Nonproliferation</summary><p>Policy and technical work on AI-enabled early warning systems and nuclear nonproliferation safeguards. <a aria-label="View original: Nuclear nonproliferation project" href="https://apartresearch.com/project/navigating-safety-measures-for-nuclear-nonproliferation-ai-enabled-early-warning-systems-governance-system-for-detecting-nuclear-enrichment-1z7e" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details id="green-ai"><summary>A Call for Green AI in California</summary><p>Research on environmental regulation and policy tradeoffs around greener AI deployment. <a aria-label="View original: Green AI in California" href="https://apartresearch.com/project/a-call-for-green-ai-in-california-evaluation-of-existing-and-alternative-regulations-qs1r" target="_blank" rel="noopener noreferrer">View original</a></p></details>
+              <details id="sleeper-agents"><summary>Sleeper Agents Detector</summary><p>Project exploring methods for detecting hidden or deceptive behavior in AI systems. <a aria-label="View original: Sleeper Agents Detector" href="https://apartresearch.com/project/sleeper-agents-detector" target="_blank" rel="noopener noreferrer">View original</a></p></details>
             </div>
           </div>
         </div>
@@ -94,18 +105,18 @@
             <div class="entry-list">
               <details id="cardboard"><summary>Cardboard · Student Ambassador</summary><p>Introduce student and creator communities to Cardboard's agentic, AI-assisted video editing workflows while supporting product awareness and adoption. <a aria-label="View original: Cardboard" href="https://www.cardboard.ai/" target="_blank" rel="noopener noreferrer">View original</a></p></details>
               <details id="triage"><summary>Triage · Member of Technical Staff</summary><p>Built and tested a Python benchmarking pipeline across Modal, RunPod, and OpenAI-compatible vLLM endpoints; ran 1,200-task controlled experiments and investigated how compute constraints and quantization can change model behavior and create sources of misalignment. <a aria-label="View original: Triage" href="https://www.triage-sec.com/" target="_blank" rel="noopener noreferrer">View original</a></p></details>
-              <details><summary>Supervised Program for Alignment Research (SPAR) · Research Fellow</summary><p>Selected from 1,600+ applicants and built an interactive GDPval demonstration to make economically valuable AI capabilities legible to policymakers and civil-society audiences.</p></details>
-              <details><summary>Ballotpedia · Trusted Researcher / Fellows Program Assistant</summary><p>Co-managed seasonal research fellowships spanning 1,000+ fellows and 100,000+ researched candidates; helped expand civic data and student-organization partnerships.</p></details>
-              <details><summary>New Jersey Youth and Government · Youth Lieutenant Governor</summary><p>Led a 28-member officer corps, chaired Senate sessions, and supported civic education and service programming for 500+ student delegates.</p></details>
+              <details id="spar-fellow"><summary>Supervised Program for Alignment Research (SPAR) · Research Fellow</summary><p>Selected from 1,600+ applicants and built an interactive GDPval demonstration to make economically valuable AI capabilities legible to policymakers and civil-society audiences.</p></details>
+              <details id="ballotpedia"><summary>Ballotpedia · Trusted Researcher / Fellows Program Assistant</summary><p>Co-managed seasonal research fellowships spanning 1,000+ fellows and 100,000+ researched candidates; helped expand civic data and student-organization partnerships.</p></details>
+              <details id="youth-government"><summary>New Jersey Youth and Government · Youth Lieutenant Governor</summary><p>Led a 28-member officer corps, chaired Senate sessions, and supported civic education and service programming for 500+ student delegates.</p></details>
               <details id="ymca"><summary>YMCA Youth Advocate Program · New Jersey Delegate</summary><p>Completed a four-month advocacy program and lobbied Congressional offices on public health, rural education, childcare, housing, and nonprofit infrastructure policy.</p></details>
-              <details><summary>Encode · Education Volunteer</summary><p>Supported AI education programming and workshops on AGI, deepfakes, and the future of work for high-school audiences.</p></details>
+              <details id="encode"><summary>Encode · Education Volunteer</summary><p>Supported AI education programming and workshops on AGI, deepfakes, and the future of work for high-school audiences.</p></details>
             </div>
           </div>
           <div class="subsection">
             <h3>Public work</h3>
             <div class="entry-list">
               <details id="a4015"><summary>A4015 / New Jersey Kids Code · Design It For Us</summary><p>Spoke at the Assembly Committee on Science, Innovation, and Technology and later spoke at the Governor's bill signing after passage; advocated for privacy-by-default, youth-safe online design. <a aria-label="View original: A4015 bill advocacy" href="https://www.linkedin.com/posts/saahir-vazirani-5850a9297_yesterday-i-had-the-opportunity-to-step-activity-7331815136397045760-Y7Ye" target="_blank" rel="noopener noreferrer">View original</a></p></details>
-              <details><summary>Morgan Stanley Finance Academy · Scholar</summary><p>Selected for a competitive finance program focused on markets, valuation, and a bond issuance capstone.</p></details>
+              <details id="morgan-stanley"><summary>Morgan Stanley Finance Academy · Scholar</summary><p>Selected for a competitive finance program focused on markets, valuation, and a bond issuance capstone.</p></details>
             </div>
           </div>
         </div>
@@ -155,7 +166,20 @@
       </footer>
       <blockquote class="closing-quote">“A robot may not harm humanity, or, by inaction, allow humanity to come to harm.” <cite>— Isaac Asimov, the Zeroth Law of Robotics</cite><p>Taking precedence over all other laws.</p></blockquote>
     </main>
-    <script src="site.js?v=courier-v5" defer></script>
-    <script src="agent.js?v=courier-v7" defer></script>
+    <dialog id="directory" aria-labelledby="guide-title">
+      <div class="guide-bar">
+        <h2 id="guide-title">Byte’s guide</h2>
+        <button type="button" class="close-guide" aria-label="Close guide">×</button>
+      </div>
+      <input type="search" aria-label="Search Saahir’s site" placeholder="Search projects, papers, writing…" autofocus />
+      <div class="guide-bar">
+        <span role="status"></span>
+        <button type="button" class="shuffle">Surprise me</button>
+      </div>
+      <div class="matches"></div>
+      <p class="helper-secret-hint">Type ULTRON outside search for a different Byte.</p>
+    </dialog>
+    <script src="site.js?v=campus1" defer></script>
+    <script src="agent.js?v=courier-v7-campus1" defer></script>
   </body>
 </html>

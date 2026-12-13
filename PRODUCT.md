@@ -19,8 +19,8 @@ research, public work, education, honors, and writing.
 - Opening positioning: technical and policy background, exploring embodied AI.
 - The default view is a compact desktop overview. Extended mode retains the full
   portfolio; project links open it at the corresponding detail. Mobile scrolls naturally.
-- Optional little helper strolls smoothly in the margins, watches the pointer,
-  and offers hints. Visitors can send it home or press Escape at any time.
+- Byte stays in the illustrated campus header. Click Byte or press / to search
+  the portfolio or discover a project. Escape closes the guide.
 
 ## Evidence
 Existing index.html, blogs.html, blogs/posts.js, and blogs/substack.js are the

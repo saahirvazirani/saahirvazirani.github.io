@@ -5,7 +5,6 @@
     document.documentElement.dataset.view = extended ? "extended" : "compact";
     viewButton.textContent = extended ? "Compact mode" : "Extended mode";
     viewButton.setAttribute("aria-expanded", String(extended));
-    document.dispatchEvent(new Event("portfolio-view-change"));
   }
   if (viewButton) {
     viewButton.hidden = false;
@@ -24,11 +23,20 @@
     } catch {
       return;
     }
+    reveal(id);
+  }
+  function reveal(id) {
     const target = document.getElementById(id);
     if (target && id !== "page-title") setView(true);
     if (target?.tagName === "DETAILS") target.open = true;
   }
 
+  // Reveal compact destinations before the browser performs fragment navigation.
+  document.addEventListener?.("click", event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    reveal(link.hash.slice(1));
+  });
   openHashTarget();
   window.addEventListener("hashchange", openHashTarget);
 

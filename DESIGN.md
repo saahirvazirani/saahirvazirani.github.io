@@ -22,21 +22,15 @@ and writing. Permanent article pages and legacy routes remain available.
 - Research, Work, About, and Writing are sections on the primary page. Legacy routes
   remain for compatibility; article permalinks remain separate for readable URLs.
 - All biography and article content works without JavaScript. JavaScript only manages
-  theme preference, section highlighting, hash-linked disclosures, and an optional
-  little helper activated by its button or typing "ai safety". It strolls in the
-  margins using a continuous damped spring, looks toward the pointer, and offers hints.
-  Escape sends it home; reduced motion keeps it still. No input data is transmitted.
-- Compact mode is the default desktop overview; Extended mode reveals the complete
-  record. Hash links reveal Extended mode before opening their detail. Mobile reflows
-  naturally without clipping or forcing a screen-height layout.
-- The compact overview includes the zenith statement and Asimov’s Zeroth Law as
-  quiet italic passages. The helper has rounded silver armor and red eyes inspired
-  by the supplied cartoon reference, with pointer-captured dragging and click waves.
-  Occasional dismissible notes dock in an empty margin or enter normal document flow.
-- The courier revision enlarges the robot and matching drag target to 72×88 pixels.
-  A visible paper travels with it; notes reveal only after arrival and a short
-  lowering motion. Dragging interrupts delivery safely, then resumes it on release.
-  Reduced motion reveals the note directly without autonomous travel.
+  theme preference, section highlighting, hash-linked disclosures, and Byte’s guide.
+- Compact mode shows a single reading column with selected work, the zenith statement
+  and Asimov’s Zeroth Law. Extended mode opens the complete record.
+- A pixel-art Princeton skyline changes with the theme. Amber highlights echo the
+  lit windows. Byte stays anchored above the roofs. Hover or keyboard focus triggers
+  a short reaction only when the visitor permits motion.
+- Open the guide with Byte or / and close with Escape. The guide searches local
+  content and shuffles questions linked to entries. Typing "ai safety" opens a
+  search and "ultron" toggles the alternate appearance outside input fields.
 - Preserve every existing substantive statement and destination; do not add claims.
 
 ## Review inputs
