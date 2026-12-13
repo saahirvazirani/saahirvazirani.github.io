@@ -44,9 +44,16 @@
     }));
     results.scrollTop = 0;
   }
+  function toggleOverclock() {
+    const active = guide.classList.toggle("overclock");
+    guide.querySelector("span").textContent = active ? "Explore with ULTRON" : "Explore with Byte";
+    guide.setAttribute("aria-label", guide.querySelector("span").textContent);
+    dialog.querySelector("h2").textContent = active ? "ULTRON’s guide" : "Byte’s guide";
+  }
   function search() {
     const query = input.value.trim().toLowerCase();
     if (!query) return render(catalog.slice(0, 5), "Where to?");
+    if (query === "ultron") return render([], "Secret code found. Press Enter to switch modes.");
     const words = query.split(/\s+/);
     const matches = catalog.filter(item => words.every(word => item.keywords.includes(word)));
     render(matches, matches.length ? matches.length + (matches.length === 1 ? " result" : " results") : "No matches. Try “policy” or “SPAR”.");
@@ -70,7 +77,13 @@
   dialog.querySelector(".close-guide").addEventListener("click", () => dialog.close());
   input.addEventListener("input", search);
   input.addEventListener("keydown", event => {
-    if (event.key === "Enter" && !event.isComposing) results.firstElementChild?.click();
+    if (event.key !== "Enter" || event.isComposing) return;
+    if (input.value.trim().toLowerCase() === "ultron") {
+      toggleOverclock();
+      dialog.close();
+    } else {
+      results.firstElementChild?.click();
+    }
   });
   results.addEventListener("click", event => {
     if (event.target.closest("a")) dialog.close();
@@ -89,9 +102,7 @@
     clearTimeout(timer);
     timer = setTimeout(() => { typed = ""; }, 2000);
     if (typed.endsWith("ultron")) {
-      const active = guide.classList.toggle("overclock");
-      guide.querySelector("span").textContent = active ? "Explore with ULTRON" : "Explore with Byte";
-      dialog.querySelector("h2").textContent = active ? "ULTRON’s guide" : "Byte’s guide";
+      toggleOverclock();
       typed = "";
     } else if (typed === "ai safety" && !dialog.open) {
       openGuide();

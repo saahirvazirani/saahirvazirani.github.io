@@ -83,6 +83,8 @@ test('build renders source templates and nested post pages without browser feed'
   }
   assert.match(home, /zenith/i);
   assert.match(home, /agent\.js\?v=courier-v7/);
+  assert.match(home, /src="campus\.js\?v=[^"]+" defer/);
+  assert.deepEqual(await readFile(join(root, 'dist/campus.js')), await readFile(join(root, 'campus.js')));
   assert.match(home, /helper-secret-hint/);
   assert.match(home, /type ULTRON/i);
   assert.match(home, /embodied AI/);

@@ -12,7 +12,7 @@
     <link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="assets/fonts/bricolage-grotesque.ttf" as="font" type="font/ttf" crossorigin />
     <script src="theme.js?v=courier-v5"></script>
-    <link rel="stylesheet" href="styles.css?v=courier-v7-campus1" />
+    <link rel="stylesheet" href="styles.css?v=courier-v7-campus2" />
   </head>
   <body>
     <a class="skip-link" href="#page-title">Skip to content</a>
@@ -33,7 +33,7 @@
 
       <section class="one-page-intro" aria-labelledby="page-title">
         <div class="campus">
-          <button class="guide" type="button" aria-haspopup="dialog" aria-controls="directory" hidden>
+          <button class="guide" aria-label="Explore with Byte" type="button" aria-haspopup="dialog" aria-controls="directory" hidden>
             <svg viewBox="0 0 32 32" width="56" height="56" aria-hidden="true" shape-rendering="crispEdges">
               <path fill="#121e40" d="M15 4h2v4h9v2h2v4h2v6h-2v3h-3v2h-2v5h-6v-3h-2v3H9v-5H7v-2H4v-3H2v-6h2v-4h2V8h9z"/>
               <path fill="#89a4dd" d="M4 15h24v4H4zm3-5h18v2h2v10h-3v2H8v-2H5V12h2zm4 15h10v3H11z"/>
@@ -42,11 +42,19 @@
               <path class="eyes" fill="currentColor" d="M11 14h3v5h-3zm7 0h3v5h-3z"/>
               <path fill="#ffad52" d="M14 2h4v4h-4zM9 23h14v2H9zm11 2h3v4h-3z"/>
               <path fill="#fff" d="M14 2h2v2h-2z"/>
+              <g class="tiger" fill="#ff982e">
+                <path d="M5 12V5h7v4h8V5h7v8h-3v-1H8v1H5zM6 12h2v9H6zm18 0h2v9h-2z"/>
+                <path fill="#211a31" d="M7 7h3v2H7zm15 0h3v2h-3zM11 9h2v2h-2zm4 0h2v3h-2zm4 0h2v2h-2zM6 15h2v2H6zm18 0h2v2h-2z"/>
+              </g>
             </svg>
-            <span>Explore with Byte</span>
+            <span aria-hidden="true">Explore with Byte</span>
           </button>
+          <button class="sky" type="button" hidden></button>
+          <button class="bells" type="button" aria-label="Play a tower bell" title="Play a tower bell" hidden></button>
+          <span class="chime" aria-hidden="true"></span>
         </div>
-        <p class="hero-thesis">Hey, I’m Saahir. I’m from <strong>central New Jersey</strong> (it exists) and study computer science, technology policy, and economics at <strong>Princeton University</strong>.</p>
+        <span class="sr-only discovery" role="status"></span>
+        <p class="hero-thesis">Hey, I’m Saahir. I’m from <strong>central New Jersey</strong> (<span class="jersey">it exists</span>) and study computer science, technology policy, and economics at <strong>Princeton University</strong>.</p>
         <p class="lede">Previously, I worked on alignment and model evaluation at <a href="#triage"><strong>Triage</strong></a>, was a <a href="#spar-project"><strong>SPAR fellow</strong></a>, and served as a <a href="#ymca"><strong>National YMCA Youth Advocate</strong></a>.</p>
         <p class="lede">I have a <strong>technical and policy background</strong>, and I’m exploring <strong>embodied AI</strong>. I’m also interested in startups, especially those working on AI safety.</p>
         <p class="hero-note">I believe we’re approaching the zenith of the rate of innovation, and we need to ensure we do so responsibly.</p>
@@ -177,9 +185,15 @@
         <button type="button" class="shuffle">Surprise me</button>
       </div>
       <div class="matches"></div>
-      <p class="helper-secret-hint">Type ULTRON outside search for a different Byte.</p>
+      <div class="hunt" hidden>
+        <span class="progress"></span>
+        <button class="clue" type="button">Get a hint</button>
+        <button class="costume" type="button" aria-pressed="false" hidden>Tiger suit</button>
+      </div>
+      <p class="helper-secret-hint">Type ULTRON in search and press Enter to change Byte.</p>
     </dialog>
     <script src="site.js?v=campus1" defer></script>
-    <script src="agent.js?v=courier-v7-campus1" defer></script>
+    <script src="agent.js?v=courier-v7-campus2" defer></script>
+    <script src="campus.js?v=1" defer></script>
   </body>
 </html>

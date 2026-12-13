@@ -124,9 +124,9 @@ summary:hover{color:var(--accent)}
 .campus::before{
  background:radial-gradient(circle at 2px 2px,#fff 1px,transparent 1.3px) 8px 12px/137px 49px,
  radial-gradient(circle at 2px 2px,#9ec5ff 1px,transparent 1.3px) 30px 4px/91px 71px,
- radial-gradient(circle at 64% 32%,#fff3cc 13px,transparent 14px);
+ radial-gradient(circle at var(--sky-x) var(--sky-y),#fff3cc 13px,transparent 14px);
 }
-[data-theme=light] .campus::before{background:radial-gradient(circle at 64% 32%,#ffb24f 15px,transparent 16px)}
+[data-theme=light] .campus::before{background:radial-gradient(circle at var(--sky-x) var(--sky-y),#ffb24f 15px,transparent 16px)}
 .campus::after{background:url("assets/princeton.svg") center bottom/100% auto no-repeat}
 .guide{
  display:flex;align-items:center;gap:6px;position:absolute;left:3%;bottom:16%;
@@ -206,4 +206,32 @@ html[data-view=compact] :is(.site-header nav,.page>.section:not(.selected-sectio
  .portfolio .intro-links{column-gap:8px;font-size:.8rem;justify-content:space-between}
  .campus::after{background-position:70% bottom}
  .guide{bottom:25%}
+}
+
+/* Align the hit areas with the same scaled and cropped skyline as the artwork. */
+.campus{--tower-x:75%;--sky-x:64%;--sky-y:32%}
+.sky,.bells{position:absolute;border:0;padding:0;background:none;cursor:pointer;transform:translateX(-50%);width:44px;height:44px;outline-offset:-3px}
+.sky{left:var(--sky-x);top:calc(var(--sky-y) - 22px);border-radius:50%}
+.bells{left:var(--tower-x);bottom:0;width:max(44px,10%);height:max(64px,64%)}
+.sky:hover,.sky:focus-visible{box-shadow:inset 0 0 0 2px var(--sun)}
+.bells:hover,.bells:focus-visible{background:rgb(255 207 115 / 18%)}
+.chime{position:absolute;left:calc(var(--tower-x) - 10%);bottom:50%;font-size:1.6rem;color:#ffdf90;text-shadow:0 1px 3px #101d39;pointer-events:none}
+.guide .tiger{display:none}
+.guide.suited .tiger{display:inline}
+.guide span[data-message]{font-size:0}
+.guide span[data-message]::before{top:40%}
+.guide span[data-message]::after{content:attr(data-message);font-size:.8rem;line-height:2}
+.jersey-proof{border:0;padding:0;color:inherit;background:none;text-decoration:underline dotted var(--faint);text-underline-offset:4px;cursor:pointer}
+.jersey-proof:hover{color:var(--accent)}
+.hunt{padding-top:8px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);font-size:.84rem;color:var(--muted)}
+.hunt button{min-height:44px;background:none;color:var(--accent);cursor:pointer;border:0;padding:0}
+.costume[aria-pressed=true]::before{content:"✓ "}
+.hunt+.helper-secret-hint{margin-top:0}
+@media(max-width:580px){
+ .campus{--tower-x:calc(86% - 59.4px);--sky-x:90%;--sky-y:24%}
+ .guide span[data-message]::after{font-size:.74rem}
+}
+@media(max-width:380px){
+ .campus{--tower-x:calc(70% + 27px);--sky-y:20%}
+ .guide span{max-width:137px}
 }
