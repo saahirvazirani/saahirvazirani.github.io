@@ -118,6 +118,13 @@ test('build renders source templates and nested post pages without browser feed'
   const substack = (await readSnapshot()).find(entry => entry.link.endsWith('/coming-soon'));
   const substackPage = await readFile(join(root, 'dist/blog/substack-coming-soon/index.html'), 'utf8');
   assert.ok(substackPage.includes(substack.body));
+  assert.ok(!substackPage.includes(substack.link));
+  assert.ok(substackPage.includes('href="https://saahirvazirani.substack.com/"'));
+  for (const page of [home, sectionPages[0]]) {
+    assert.ok(!page.includes('nuclear-enrichment-1z7e'));
+    assert.ok(page.includes('href="https://apartresearch.com/sprints/cbrn-ai-risks-sprint-2025-09-12-to-2025-09-14"'));
+    assert.ok(page.includes('href="https://www.linkedin.com/in/saahir-vazirani-5850a9297/details/projects/"'));
+  }
   if (substack.contentType === 'excerpt') assert.match(substackPage, /Excerpt from Substack/);
   assert.ok((await readFile(join(root, 'dist/assets/fonts/manrope.ttf'))).length > 0);
   assert.match(await readFile(join(root, 'dist/theme.js'), 'utf8'), /saahir-theme/);

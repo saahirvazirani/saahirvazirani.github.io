@@ -37,7 +37,7 @@ class ContentParser(HTMLParser):
             name, chunks = self.current
             if name != "section-index":
                 block = " ".join("".join(chunks).split())
-                self.blocks.append(block.removesuffix(" View original"))
+                self.blocks.append(block.removesuffix(" View original").removesuffix(" View research sprint · Projects on LinkedIn"))
             self.current = None
 
 
@@ -86,6 +86,7 @@ class ContentTests(unittest.TestCase):
         before = ContentParser("".join((BACKUP / file).read_text() for file in ("index.html", "blogs.html")))
         after = ContentParser("".join((ROOT / file).read_text() for file in SITE_PAGES))
         canonical = {
+            "https://apartresearch.com/project/navigating-safety-measures-for-nuclear-nonproliferation-ai-enabled-early-warning-systems-governance-system-for-detecting-nuclear-enrichment-1z7e": "https://apartresearch.com/sprints/cbrn-ai-risks-sprint-2025-09-12-to-2025-09-14",
             "https://www.linkedin.com/posts/saahir-vazirani-5850a9297_yesterday-i-had-the-opportunity-to-step-activity-7331815136397045760-Y7Ye": "https://www.linkedin.com/posts/saahir-vazirani-5850a9297_back-in-february-i-had-the-extreme-honor-activity-7493053243980304385-3nXA",
             "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5917022": "https://perrininstitution.org/archive/research/ai-strategic-trade-asset",
             "http://triage-sec.com": "https://www.triage-sec.com/",
