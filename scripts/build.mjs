@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { parse, parseFragment, serialize } from 'parse5';
-import { root, readSnapshot } from './substack.mjs';
+import { root, readSnapshot, publicationFor, publications } from './substack.mjs';
 import sanitizeHtml from 'sanitize-html';
 
 const dist = join(root, 'dist');
@@ -49,7 +49,7 @@ export function postCard(post, { full = false, latest = false } = {}) {
 }
 
 function substackSlug(post) {
-  return `substack-${slugify(new URL(post.link).pathname.slice(3))}`;
+  return `${publicationFor(post.link).prefix}${slugify(new URL(post.link).pathname.slice(3))}`;
 }
 
 function plain(html) {
@@ -61,7 +61,7 @@ function displayDate(value) {
   return Number.isNaN(date.getTime()) ? value || '' : new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(date);
 }
 
-function allPosts(local, substack) {
+export function allPosts(local, substack) {
   const known = new Set(local.map(post => post.originalUrl).filter(Boolean).map(url => new URL(url).href.replace(/\/$/, '')));
   const entries = local.map(post => {
     if (post.originalUrl && new URL(post.originalUrl).protocol !== 'https:') throw new Error('Original publication URLs must use HTTPS');
@@ -73,8 +73,9 @@ function allPosts(local, substack) {
     return { ...post, text: post.body.join(' '), html: post.body.map(p => `<p>${escapeHtml(p)}</p>`).join('') + (links.length ? `<p>${links.join(' · ')}</p>` : ''), source: post.originalUrl || '', sourceType: 'local' };
   });
   for (const post of substack) {
-    if (known.has(post.link)) continue;
-    entries.push({ ...post, slug: substackSlug(post), text: plain(post.body), html: post.body, source: post.link, sourceType: 'substack' });
+    // Retain every published permalink, including the old launch notice and cross-posts.
+    const unlisted = known.has(post.link) || post.link === 'https://saahirvazirani.substack.com/p/coming-soon';
+    entries.push({ ...post, unlisted, slug: substackSlug(post), text: plain(post.body), html: post.body, source: post.link, sourceType: 'substack' });
   }
   const slugs = new Set();
   for (const entry of entries) {
@@ -94,8 +95,10 @@ function listing(post, latest = false) {
   const url = `blog/${post.slug}/`;
   const body = latest ? `<p>${escapeHtml(post.summary || excerpt(post.text, 45))}</p>` : short ? post.html : `<p>${escapeHtml(excerpt(post.text, 160))}</p>`;
   const label = post.contentType === 'excerpt' ? '<p>Excerpt from Substack</p>' : '';
+  const publication = post.source && publicationFor(post.source);
+  const byline = publication ? ` · <a href="${escapeHtml(post.source)}">${escapeHtml(publication.name)}</a>` : '';
   const read = !latest && !short ? `<p><a href="${url}">Read on this site</a></p>` : '';
-  return `<article class="${latest ? 'latest-post' : 'blog-post'}"><p class="post-date">${escapeHtml(displayDate(post.date))}</p><h3><a href="${url}">${escapeHtml(post.title)}</a></h3>${label}${body}${read}</article>`;
+  return `<article class="${latest ? 'latest-post' : 'blog-post'}"><p class="post-date">${escapeHtml(displayDate(post.date))}${byline}</p><h3><a href="${url}">${escapeHtml(post.title)}</a></h3>${label}${body}${read}</article>`;
 }
 
 function article(post) {
@@ -107,11 +110,9 @@ function article(post) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | Saahir Vazirani</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:type" content="article"><meta property="og:url" content="${canonical}"><meta name="twitter:card" content="summary"><meta name="theme-color" content="#080b12"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="preload" href="/assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin><script src="/theme.js?v=courier-v5"></script><link rel="stylesheet" href="/styles.css?v=courier-v5"></head><body><a class="skip-link" href="#page-title">Skip to content</a><main class="page blog-page"><header class="site-header"><a class="site-name" href="/">Saahir Vazirani</a><div class="header-controls"><nav aria-label="Primary navigation"><a href="/#research">Research</a><a href="/#work">Work</a><a href="/#about">About</a><a href="/#writing" aria-current="page">Writing</a></nav><button class="theme-toggle" type="button" aria-label="Switch to light theme">Light</button></div></header><section class="intro-block blog-intro article-intro"><p class="back-link"><a href="/blogs.html">Back to writing</a></p><h1 id="page-title" tabindex="-1">${title}</h1><p class="post-date">${escapeHtml(displayDate(post.date))}</p></section><article class="blog-post article-body">${label}${post.html}${source}</article><footer class="site-footer"><p><a href="/blogs.html">Back to writing</a> · <a href="mailto:saahir@princeton.edu">Email</a> · <a href="https://github.com/saahirvazirani" rel="noopener noreferrer">GitHub</a> · <a href="https://x.com/SaahirVazirani" rel="noopener noreferrer">X</a> · <a href="https://substack.com/@saahirvazirani" rel="noopener noreferrer">Substack</a></p></footer></main></body></html>`;
 }
 
-function substackCards(posts) {
-  return posts.map(post => {
-    const date = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(post.date));
-    return `<article class="substack-post"><p class="post-date">${escapeHtml(date)}</p><h3><a href="blog/${substackSlug(post)}/">${escapeHtml(post.title)}</a></h3><p>${escapeHtml(post.excerpt)}</p>${post.contentType === 'excerpt' ? '<p>Excerpt</p>' : ''}</article>`;
-  }).join('');
+function publicationLinks() {
+  const links = publications.map(({ host, name }) => `<a href="https://${host}/">${escapeHtml(name)}</a>`);
+  return `<p class="section-note">On Substack · ${links.join(' · ')}</p>`;
 }
 
 function attr(node, name) { return node.attrs?.find(a => a.name === name)?.value; }
@@ -174,8 +175,9 @@ export async function build() {
   const sectionFiles = ['research.html', 'work.html', 'about.html'];
   const sectionPages = await Promise.all(sectionFiles.map(async file => [file, render(await readFile(join(root, file), 'utf8'), {})]));
   const entries = allPosts(posts, substack);
-  const homeHtml = render(home, { 'latest-writing': entries.slice(0, 3).map(post => listing(post, true)).join('') || '<p>No posts yet.</p>', 'latest-substack': '' });
-  const replacements = { 'blog-list': entries.map(post => listing(post)).join('') || '<p>No posts yet.</p>', 'substack-list': '' };
+  const visible = entries.filter(post => !post.unlisted);
+  const homeHtml = render(home, { 'latest-writing': visible.slice(0, 3).map(post => listing(post, true)).join('') || '<p>No posts yet.</p>', 'latest-substack': publicationLinks() });
+  const replacements = { 'blog-list': visible.map(post => listing(post)).join('') || '<p>No posts yet.</p>', 'substack-list': publicationLinks() };
   const blogHtml = render(blog, replacements);
   const pages = entries.map(post => ({ slug: post.slug, html: article(post) }));
   await rm(dist, { recursive: true, force: true });

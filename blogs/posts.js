@@ -2,6 +2,7 @@
 window.BLOG_POSTS = [
   {
     slug: "how-getting-rejected-from-nearly-every-college-club-was-a-good-thing-pt-1",
+    originalUrl: "https://saahirvazirani.substack.com/p/how-getting-rejected-from-nearly",
     title: "How Getting Rejected from (nearly) Every College Club Was A Good Thing Pt. 1",
     date: "09/24/2026",
     summary: "What I learned from a difficult college club recruiting process about focus, community, and making an impact.",

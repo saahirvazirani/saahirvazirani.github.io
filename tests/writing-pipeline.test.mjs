@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { build, localPosts, postCard, render } from '../scripts/build.mjs';
-import { merge, parseFeed, readSnapshot, root, sync } from '../scripts/substack.mjs';
+import { allPosts, build, localPosts, postCard, render } from '../scripts/build.mjs';
+import { publications, merge, parseFeed, readSnapshot, root, sync } from '../scripts/substack.mjs';
 
 const old = { title: 'Old', link: 'https://saahirvazirani.substack.com/p/old', date: '2020-01-01T00:00:00.000Z', excerpt: 'old' };
 
@@ -59,7 +59,9 @@ test('output is escaped and script links are removed', () => {
 
 test('build renders source templates and nested post pages without browser feed', async () => {
   await build();
-  const post = (await localPosts())[0];
+  const local = await localPosts();
+  const post = local[0];
+  const essay = local.find(entry => entry.originalUrl?.endsWith('/how-getting-rejected-from-nearly'));
   const home = await readFile(join(root, 'dist/index.html'), 'utf8');
   const index = await readFile(join(root, 'dist/blogs.html'), 'utf8');
   const sectionPages = await Promise.all(['research.html', 'work.html', 'about.html'].map(file => readFile(join(root, 'dist', file), 'utf8')));
@@ -77,7 +79,12 @@ test('build renders source templates and nested post pages without browser feed'
       assert.match(tag[0], /rel="[^"]*noopener[^"]*noreferrer[^"]*"/i);
     }
   }
-  assert.match(home, /Coming soon/);
+  for (const page of [home, index]) {
+    assert.doesNotMatch(page, /Coming soon/);
+    for (const { host, name } of publications) assert.ok(page.includes(`href="https://${host}/">${name}</a>`));
+    assert.ok(page.split(essay.title).length <= 2, 'cross-posts appear at most once');
+    if (page.includes(essay.title)) assert.ok(page.includes(essay.originalUrl));
+  }
   for (const id of ['research', 'work', 'about', 'writing', 'triage', 'spar-project', 'a4015', 'defensive-agent']) {
     assert.match(home, new RegExp(`id="${id}"`));
   }
@@ -89,8 +96,10 @@ test('build renders source templates and nested post pages without browser feed'
   assert.match(home, /type ULTRON/i);
   assert.match(home, /embodied AI/);
   assert.ok((await readFile(join(root, 'dist/assets/fonts/bricolage-grotesque.ttf'))).length > 0);
-  assert.match(index, /Coming soon/);
-  assert.ok(home.includes(`blog/${post.slug}/`));
+  if (post.originalUrl) assert.ok(article.includes(post.originalUrl));
+  assert.ok(index.includes(essay.title));
+  const recent = allPosts(local, await readSnapshot()).filter(entry => !entry.unlisted).slice(0, 3);
+  for (const entry of recent) assert.ok(home.includes(`blog/${entry.slug}/`));
   assert.ok(index.includes(`blog/${post.slug}/`));
   assert.ok(article.includes('href="/styles.css?'));
   assert.ok(article.includes('href="#page-title"'));
@@ -112,4 +121,28 @@ test('build renders source templates and nested post pages without browser feed'
   if (substack.contentType === 'excerpt') assert.match(substackPage, /Excerpt from Substack/);
   assert.ok((await readFile(join(root, 'dist/assets/fonts/manrope.ttf'))).length > 0);
   assert.match(await readFile(join(root, 'dist/theme.js'), 'utf8'), /saahir-theme/);
+});
+
+test('both feeds refresh independently and identical slugs keep distinct permalinks', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'publications-'));
+  const path = join(dir, 'snapshot.json');
+  try {
+    await writeFile(path, JSON.stringify([old]));
+    const calls = [];
+    const posts = await sync({ path, fetchFeed: async url => {
+      calls.push(url);
+      if (url.includes('saahirvazirani')) return { ok: false, status: 403 };
+      return { ok: true, text: async () => `<rss><channel><item><title>New AI post</title><link>https://abundantintelligencesowhat.substack.com/p/old</link><pubDate>2026-01-01</pubDate><description>First issue</description></item></channel></rss>` };
+    } });
+    assert.deepEqual(calls, publications.map(pub => 'https://' + pub.host + '/feed'));
+    assert.deepEqual(posts, await readSnapshot(path));
+    assert.deepEqual(allPosts([], posts).map(post => post.slug), ['abundant-intelligence-old', 'substack-old']);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('accept only the expected publication, including a new empty channel', () => {
+  const xml = '<rss><channel><title>AI</title><link>https://abundantintelligencesowhat.substack.com</link></channel></rss>';
+  assert.deepEqual(parseFeed(xml, publications[1]), []);
+  assert.throws(() => parseFeed(xml, publications[0]));
+  assert.throws(() => parseFeed(`<rss><channel><item><title>Wrong source</title><link>${old.link}</link><pubDate>2026-01-01</pubDate></item></channel></rss>`, publications[1]));
 });

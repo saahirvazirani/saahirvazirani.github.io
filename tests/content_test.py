@@ -86,6 +86,7 @@ class ContentTests(unittest.TestCase):
         before = ContentParser("".join((BACKUP / file).read_text() for file in ("index.html", "blogs.html")))
         after = ContentParser("".join((ROOT / file).read_text() for file in SITE_PAGES))
         canonical = {
+            "https://www.linkedin.com/posts/saahir-vazirani-5850a9297_yesterday-i-had-the-opportunity-to-step-activity-7331815136397045760-Y7Ye": "https://www.linkedin.com/posts/saahir-vazirani-5850a9297_back-in-february-i-had-the-extreme-honor-activity-7493053243980304385-3nXA",
             "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5917022": "https://perrininstitution.org/archive/research/ai-strategic-trade-asset",
             "http://triage-sec.com": "https://www.triage-sec.com/",
             "mailto:vaziranisaahir@gmail.com": "mailto:saahir@princeton.edu",
@@ -93,10 +94,17 @@ class ContentTests(unittest.TestCase):
         external = lambda links: [canonical.get(link, link) for link in links if link and ("://" in link or link.startswith("mailto:"))]
         self.assertFalse(Counter(external(before.links)) - Counter(external(after.links)))
 
+    def test_a4015_post(self):
+        for page in ("index.html", "work.html"):
+            source = (ROOT / page).read_text()
+            detail = source.split('<details id="a4015">')[1].split('</details>')[0]
+            self.assertIn("https://www.linkedin.com/posts/saahir-vazirani-5850a9297_back-in-february-i-had-the-extreme-honor-activity-7493053243980304385-3nXA", detail)
+            self.assertNotIn("7331815136397045760", detail)
+
     def test_existing_blog_content_unchanged(self):
         file = "blogs/posts.js"
         current = (ROOT / file).read_text().replace('    slug: "how-getting-rejected-from-nearly-every-college-club-was-a-good-thing-pt-1",\n', '')
-        self.assertEqual(current, (BACKUP / file).read_text())
+        self.assertEqual(current.replace('    originalUrl: "https://saahirvazirani.substack.com/p/how-getting-rejected-from-nearly",\n', ''), (BACKUP / file).read_text())
 
     def test_no_duplicate_ids_and_valid_local_anchors(self):
         for file in SITE_PAGES:
