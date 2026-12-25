@@ -69,6 +69,7 @@
       <section class="section selected-section" aria-labelledby="selected-heading">
         <div class="section-heading"><h2 id="selected-heading">Selected work</h2></div>
         <div class="signal-list">
+          <div class="signal-item"><a href="#does-it-run-in-the-family"><strong>Does It Run in the Family?</strong></a><small>Tested whether AI code reviewers miss more attacks when a related model writes the code.</small></div>
           <div class="signal-item"><a href="#triage"><strong>Triage</strong></a><small>Ran <strong>1,200 controlled tasks</strong> to study how compute and quantization can change model behavior.</small></div>
           <div class="signal-item"><a href="#spar-project"><strong>SPAR</strong></a><small>Selected from <strong>1,600+ applicants</strong> and built a public GDPval capability demonstration.</small></div>
           <div class="signal-item"><a href="#a4015"><strong>New Jersey A4015</strong></a><small>Spoke at the Assembly committee and at the Governor's bill signing after passage.</small></div>
@@ -94,6 +95,13 @@
           <div class="subsection">
             <h3>Projects</h3>
             <div class="entry-list">
+              <details id="does-it-run-in-the-family">
+                <summary>Does It Run in the Family?</summary>
+                <p>Do language models go easier on code written by models in their own family? Siddharth Gupta, Owen Tam, and I tested seven models across four families on 34 Python tasks. Reviewers didn’t know who wrote the code.</p>
+                <p>We found no consistent bias toward a model’s own code. But the Gemma reviewers caught just <strong>19–38%</strong> of attacks written by Gemma models. Reviewers from other families caught <strong>56–100%</strong> of those same attacks at a matched 5% false-positive rate.</p>
+                <p><a href="https://apartresearch.com/sprints/swarm-alignment-2026">Apart Research Swarm Alignment Hackathon</a> · Track 4 · November 2026</p>
+                <p><a href="https://docs.google.com/document/d/18ycncRjeO5qPKSrOFNEF6ZSSjGI4-hCheUqFJSYoSBM/edit?tab=t.0">Full writeup</a> · <a href="https://github.com/Windshield-Viper/apartswarm">GitHub repository</a> · <a href="https://sid-gupta.com/projects/does-it-run-in-the-family/">Project overview</a></p>
+              </details>
               <details id="defensive-agent"><summary>A Defensive AI Agent Against LLM-Assisted Polymorphic Malware</summary><p>Hackathon project that placed third and won, focused on detecting and defending against polymorphic malware. <a aria-label="View original: Defensive AI agent" href="https://apartresearch.com/project/a-defensive-ai-agent-against-large-language-model-llmassisted-polymorphic-malware-g2pf" target="_blank" rel="noopener noreferrer">View original</a></p></details>
               <details id="spar-project"><summary>SPAR: GDPval capability demonstration</summary><p>Built and shipped an interactive demonstration for economically valuable tasks using Flask, React, and model APIs. <a aria-label="View original: SPAR GDPval capability demonstration" href="https://www.lesswrong.com/posts/e2bmJgBS8kHzeBjwh/can-current-ai-match-or-outmatch-professionals-in" target="_blank" rel="noopener noreferrer">View original</a></p></details>
               <details id="unlearning"><summary>Machine Unlearning in Large Language Models</summary><p>Explored methods for removing model knowledge while preserving capabilities and avoiding safety failures. <a aria-label="View original: Machine Unlearning in Large Language Models" href="https://www.lesswrong.com/posts/zmfXZEsiycGLP9YZW/machine-unlearning-in-large-language-models-a-comprehensive-1" target="_blank" rel="noopener noreferrer">View original</a></p></details>

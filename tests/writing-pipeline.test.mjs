@@ -153,3 +153,17 @@ test('accept only the expected publication, including a new empty channel', () =
   assert.throws(() => parseFeed(xml, publications[0]));
   assert.throws(() => parseFeed(`<rss><channel><item><title>Wrong source</title><link>${old.link}</link><pubDate>2026-01-01</pubDate></item></channel></rss>`, publications[1]));
 });
+
+test('selected work opens the same family-monitoring project on both research views', async () => {
+  const home = await readFile(join(root, 'index.html'), 'utf8');
+  const research = await readFile(join(root, 'research.html'), 'utf8');
+  assert.match(home, /href="#does-it-run-in-the-family"/);
+  const project = page => page.match(/<details id="does-it-run-in-the-family">([\s\S]*?)<\/details>/)[1].replace(/\s+/g, ' ');
+  assert.equal(project(home), project(research));
+  for (const url of [
+    'https://github.com/Windshield-Viper/apartswarm',
+    'https://docs.google.com/document/d/18ycncRjeO5qPKSrOFNEF6ZSSjGI4-hCheUqFJSYoSBM/edit?tab=t.0',
+    'https://sid-gupta.com/projects/does-it-run-in-the-family/',
+    'https://apartresearch.com/sprints/swarm-alignment-2026',
+  ]) assert.ok(project(home).includes('href="' + url + '"'));
+});
