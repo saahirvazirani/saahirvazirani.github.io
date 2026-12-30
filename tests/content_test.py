@@ -55,6 +55,8 @@ class ContentTests(unittest.TestCase):
             "AI safety and alignment, AI safety entrepreneurship, AI governance, defense AI, autonomous weapons, UAS/UTM policy, human-centric regulation, and the public-interest institutions needed for advanced AI.",
             "vaziranisaahir@gmail.com · LinkedIn · Website · Substack",
             "Loading recent Substack posts...",
+            # Corrected Dec 29, 2026: the run was 100 tasks across 1,200 executions.
+            "Built and tested a Python benchmarking pipeline across Modal, RunPod, and OpenAI-compatible vLLM endpoints; ran 1,200-task controlled experiments and investigated how compute constraints and quantization can change model behavior and create sources of misalignment.",
         }
         before.blocks = [block for block in before.blocks if block not in refined_homepage_blocks]
         additive_link_variants = [
