@@ -25,7 +25,7 @@
   }
 
   const picks = [
-    ["How do you test a model 1,200 times?", "#triage"],
+    ["Does a model behave the same on another provider?", "#triage"],
     ["Can a model forget what it learned?", "#unlearning"],
     ["What took Saahir to a bill signing?", "#a4015"],
     ["Can AI keep up with professionals?", "#spar-project"],
