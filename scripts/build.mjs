@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { parse, parseFragment, serialize } from 'parse5';
-import { root, readSnapshot, publicationFor, publications } from './substack.mjs';
+import { root, readSnapshot, publicationFor, publications, syncStatusPath } from './substack.mjs';
 import sanitizeHtml from 'sanitize-html';
 import { personalSections } from './personal-sections.mjs';
 
@@ -189,6 +189,12 @@ export async function build() {
   for (const file of ['styles.css', 'site.js', 'theme.js', 'agent.js', 'campus.js', 'personal.js', 'BLOG_TEMPLATE.md', 'assets']) await cp(join(root, file), join(dist, file), { recursive: true });
   await writeFile(join(dist, 'index.html'), homeHtml);
   await writeFile(join(dist, 'blogs.html'), blogHtml);
+  // Only a real sync produces this report. An offline build never invents a check time.
+  try {
+    await cp(syncStatusPath, join(dist, 'substack-status.json'));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
   for (const [file, html] of sectionPages) await writeFile(join(dist, file), html);
   for (const page of pages) {
     const directory = join(dist, 'blog', page.slug);
