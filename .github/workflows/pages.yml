@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:
+    inputs:
+      diagnose_feeds:
+        type: boolean
+        default: false
+        description: Compare RSS clients without publishing
 
 permissions:
   contents: write
@@ -17,7 +22,36 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  diagnose:
+    if: inputs.diagnose_feeds
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare public RSS responses
+        shell: bash
+        run: |
+          for host in saahirvazirani.substack.com abundantintelligencesowhat.substack.com; do
+            curl --silent --show-error --location --max-time 20 --user-agent 'SaahirVaziraniRSS/1.0 (+https://saahirvazirani.github.io/)' --header 'Accept: application/rss+xml, application/xml, text/xml' --output /tmp/rss.xml --write-out "$host curl %{http_code} %{content_type}\n" "https://$host/feed"
+            python3 -c 'import re; s=open("/tmp/rss.xml").read(); print("RSS:", "<rss" in s, "Title:", re.findall(r"<title[^>]*>(.*?)</title>",s)[:1])'
+          done
+          node --input-type=module <<'JS'
+          for (const host of ['saahirvazirani.substack.com','abundantintelligencesowhat.substack.com']) {
+            try {
+              const r = await fetch('https://' + host + '/feed', {
+                signal: AbortSignal.timeout(20000),
+                headers: {Accept:'application/rss+xml, application/xml, text/xml','User-Agent':'SaahirVaziraniRSS/1.0 (+https://saahirvazirani.github.io/)'}
+              });
+              const text = await r.text();
+              console.log(host, 'node', r.status, r.headers.get('content-type'), 'RSS:', text.includes('<rss'), 'Title:', text.match(/<title[^>]*>(.*?)<\/title>/)?.[1] || '', 'Mitigation:',r.headers.get('cf-mitigated'));
+            } catch(e) { console.log(host, 'node', e.message); }
+          }
+          JS
   publish:
+    if: ${{ !inputs.diagnose_feeds }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
