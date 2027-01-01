@@ -4,9 +4,11 @@ import { fileURLToPath } from 'node:url';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import sanitizeHtml from 'sanitize-html';
 import { parseFragment } from 'parse5';
+import { curlFeed } from './rss-client.mjs';
 
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const snapshotPath = join(root, 'blogs/substack-snapshot.json');
+export const syncStatusPath = join(root, 'blogs/substack-sync-status.json');
 export const publications = [
   { host: 'saahirvazirani.substack.com', name: 'Salvages by Saahir', prefix: 'substack-' },
   { host: 'abundantintelligencesowhat.substack.com', name: 'Abundant Intelligence, So What?', prefix: 'abundant-intelligence-' },
@@ -100,34 +102,61 @@ export function parseFeed(xml, publication) {
   return merge(posts);
 }
 
-export async function writeSnapshot(posts, path = snapshotPath) {
+async function writeJson(posts, path) {
   await mkdir(dirname(path), { recursive: true });
   const temp = `${path}.${process.pid}.tmp`;
   await writeFile(temp, JSON.stringify(posts, null, 2) + '\n');
   await rename(temp, path);
 }
 
-export async function sync({ path = snapshotPath, fetchFeed = fetch } = {}) {
+export async function writeSnapshot(posts, path = snapshotPath) {
+  await writeJson(posts, path);
+}
+
+export async function sync({
+  path = snapshotPath,
+  fetchFeed = curlFeed,
+  fallbackFeed = fetchFeed === curlFeed ? fetch : null,
+  statusPath = path === snapshotPath ? syncStatusPath : null,
+  strict = false,
+} = {}) {
   const baseline = await readSnapshot(path);
-  const updates = await Promise.all(publications.map(async publication => {
-    const { host } = publication;
-    try {
-      const response = await fetchFeed(`https://${host}/feed`, {
-        signal: AbortSignal.timeout(15000),
-        headers: { Accept: 'application/rss+xml, application/xml, text/xml', 'User-Agent': 'SaahirVaziraniRSS/1.0 (+https://saahirvazirani.github.io/)' }
-      });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const posts = parseFeed(await response.text(), publication);
-      console.log(`Substack ${host}: ${posts.length} public posts in feed`);
-      return posts;
-    } catch (error) {
-      const reason = error.message.replace(/[\r\n]+/g, ' ').slice(0, 150);
-      const prefix = process.env.GITHUB_ACTIONS && path === snapshotPath ? '::warning title=Substack refresh failed::' : 'Substack refresh failed: ';
-      console.warn(`${prefix}${host} retained saved posts. ${reason}`);
-      return [];
+  const outcomes = await Promise.all(publications.map(async publication => {
+    const { host, name } = publication;
+    const url = `https://${host}/feed`;
+    const attempts = [{ request: fetchFeed, transport: fetchFeed === curlFeed ? 'curl' : 'primary' }];
+    if (fallbackFeed) attempts.push({ request: fallbackFeed, transport: 'node-fetch' });
+    const errors = [];
+    for (const { request, transport } of attempts) {
+      try {
+        const response = await request(url, {
+          signal: AbortSignal.timeout(20000),
+          headers: { Accept: 'application/rss+xml, application/xml, text/xml', 'User-Agent': 'SaahirVaziraniRSS/1.0 (+https://saahirvazirani.github.io/)' }
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const posts = parseFeed(await response.text(), publication);
+        const status = { host, name, url, ok: true, checkedAt: new Date().toISOString(), postCount: posts.length, transport };
+        console.log(`Substack ${host}: ${posts.length} public posts verified via ${transport}`);
+        return { posts, status };
+      } catch (error) {
+        errors.push(`${transport}: ${error.message.replace(/[\r\n]+/g, ' ').slice(0, 150)}`);
+      }
     }
+    const reason = errors.join('; ');
+    const prefix = process.env.GITHUB_ACTIONS && path === snapshotPath ? '::warning title=Substack refresh failed::' : 'Substack refresh failed: ';
+    console.warn(`${prefix}${host} retained saved posts. ${reason}`);
+    return { posts: [], status: { host, name, url, ok: false, checkedAt: new Date().toISOString(), error: reason } };
   }));
-  const posts = merge(baseline, ...updates);
-  if (updates.some(group => group.length)) await writeSnapshot(posts, path);
+  const posts = merge(baseline, ...outcomes.map(outcome => outcome.posts));
+  if (outcomes.some(outcome => outcome.posts.length)) await writeSnapshot(posts, path);
+  const healthy = outcomes.every(outcome => outcome.status.ok);
+  if (statusPath) {
+    await writeJson({
+      ok: healthy,
+      checkedAt: new Date().toISOString(),
+      publications: outcomes.map(outcome => outcome.status),
+    }, statusPath);
+  }
+  if (strict && !healthy) throw new Error('Substack refresh incomplete. Saved posts are intact; refusing to report a successful sync.');
   return posts;
 }
