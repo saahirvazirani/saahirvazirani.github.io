@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:
+    inputs:
+      diagnose_feeds:
+        type: boolean
+        default: false
+        description: Verify both RSS feeds without publishing
 
 permissions:
   contents: write
@@ -17,7 +22,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  diagnose:
+    if: inputs.diagnose_feeds
+    runs-on: macos-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify both publications on macOS
+        run: |
+          npm ci
+          npm test
+          npm run test:content
+          npm run sync:substack
+          npm run build
+          cat dist/substack-status.json
   publish:
+    if: ${{ !inputs.diagnose_feeds }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
