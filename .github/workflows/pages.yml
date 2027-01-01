@@ -24,7 +24,7 @@ concurrency:
 jobs:
   diagnose:
     if: inputs.diagnose_feeds
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
@@ -32,14 +32,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify both publications on macOS
+      - name: Inspect public endpoint responses
+        shell: bash
         run: |
-          npm ci
-          npm test
-          npm run test:content
-          npm run sync:substack
-          npm run build
-          cat dist/substack-status.json
+          for host in saahirvazirani.substack.com abundantintelligencesowhat.substack.com; do
+            for resource in feed 'api/v1/archive?sort=new&limit=20'; do
+              curl --silent --show-error --location --max-time 15 --dump-header /tmp/headers --output /tmp/body --write-out "$host/$resource default-curl %{http_code} %{content_type}\n" "https://$host/$resource"
+              grep -iE '^HTTP|^server:|^cf-mitigated:|^content-type:|^retry-after:' /tmp/headers
+              python3 -c 's=open("/tmp/body").read();print("Response prefix:",s[:180])'
+            done
+          done
   publish:
     if: ${{ !inputs.diagnose_feeds }}
     runs-on: ubuntu-latest
