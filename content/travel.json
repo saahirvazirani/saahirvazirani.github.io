@@ -1,0 +1,130 @@
+[
+  {
+    "name": "Switzerland",
+    "flag": "🇨🇭",
+    "region": "Europe",
+    "longitude": 8.2,
+    "latitude": 46.8,
+    "code": "CHE"
+  },
+  {
+    "name": "India",
+    "flag": "🇮🇳",
+    "region": "Asia",
+    "longitude": 78.9,
+    "latitude": 22.6,
+    "code": "IND"
+  },
+  {
+    "name": "United Kingdom",
+    "flag": "🇬🇧",
+    "region": "Europe",
+    "longitude": -2.8,
+    "latitude": 54.5,
+    "code": "GBR"
+  },
+  {
+    "name": "Costa Rica",
+    "flag": "🇨🇷",
+    "region": "Americas",
+    "longitude": -84.2,
+    "latitude": 9.7,
+    "code": "CRI"
+  },
+  {
+    "name": "Greece",
+    "flag": "🇬🇷",
+    "region": "Europe",
+    "longitude": 23.7,
+    "latitude": 38.5,
+    "code": "GRC"
+  },
+  {
+    "name": "Spain",
+    "flag": "🇪🇸",
+    "region": "Europe",
+    "longitude": -3.7,
+    "latitude": 40.3,
+    "code": "ESP"
+  },
+  {
+    "name": "Saint Lucia",
+    "flag": "🇱🇨",
+    "region": "Caribbean",
+    "longitude": -60.98,
+    "latitude": 13.9,
+    "code": "LCA"
+  },
+  {
+    "name": "France",
+    "flag": "🇫🇷",
+    "region": "Europe",
+    "longitude": 2.4,
+    "latitude": 46.6,
+    "code": "FRA"
+  },
+  {
+    "name": "Hungary",
+    "flag": "🇭🇺",
+    "region": "Europe",
+    "longitude": 19.5,
+    "latitude": 47.1,
+    "code": "HUN"
+  },
+  {
+    "name": "Barbados",
+    "flag": "🇧🇧",
+    "region": "Caribbean",
+    "longitude": -59.55,
+    "latitude": 13.17,
+    "code": "BRB"
+  },
+  {
+    "name": "Japan",
+    "flag": "🇯🇵",
+    "region": "Asia",
+    "longitude": 138,
+    "latitude": 36,
+    "code": "JPN"
+  },
+  {
+    "name": "The Bahamas",
+    "flag": "🇧🇸",
+    "region": "Caribbean",
+    "longitude": -77.4,
+    "latitude": 24.6,
+    "code": "BHS"
+  },
+  {
+    "name": "Italy",
+    "flag": "🇮🇹",
+    "region": "Europe",
+    "longitude": 12.5,
+    "latitude": 42.5,
+    "code": "ITA"
+  },
+  {
+    "name": "Austria",
+    "flag": "🇦🇹",
+    "region": "Europe",
+    "longitude": 14.3,
+    "latitude": 47.6,
+    "code": "AUT"
+  },
+  {
+    "name": "United States",
+    "flag": "🇺🇸",
+    "region": "Americas",
+    "longitude": -98,
+    "latitude": 39,
+    "code": "USA"
+  },
+  {
+    "name": "Netherlands",
+    "flag": "🇳🇱",
+    "region": "Europe",
+    "longitude": 5.3,
+    "latitude": 52.1,
+    "code": "NLD"
+  }
+]

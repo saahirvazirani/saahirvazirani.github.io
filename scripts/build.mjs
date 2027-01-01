@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import { parse, parseFragment, serialize } from 'parse5';
 import { root, readSnapshot, publicationFor, publications } from './substack.mjs';
 import sanitizeHtml from 'sanitize-html';
+import { personalSections } from './personal-sections.mjs';
 
 const dist = join(root, 'dist');
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -179,13 +180,13 @@ export async function build() {
   const sectionPages = await Promise.all(sectionFiles.map(async file => [file, render(await readFile(join(root, file), 'utf8'), {})]));
   const entries = allPosts(posts, substack);
   const visible = entries.filter(post => !post.unlisted);
-  const homeHtml = render(home, { 'latest-writing': visible.slice(0, 3).map(post => listing(post, true)).join('') || '<p>No posts yet.</p>', 'latest-substack': publicationLinks() });
+  const homeHtml = render(home, { ...await personalSections(), 'latest-writing': visible.slice(0, 3).map(post => listing(post, true)).join('') || '<p>No posts yet.</p>', 'latest-substack': publicationLinks() });
   const replacements = { 'blog-list': visible.map(post => listing(post)).join('') || '<p>No posts yet.</p>', 'substack-list': publicationLinks() };
   const blogHtml = render(blog, replacements);
   const pages = entries.map(post => ({ slug: post.slug, html: article(post) }));
   await rm(dist, { recursive: true, force: true });
   await mkdir(dist, { recursive: true });
-  for (const file of ['styles.css', 'site.js', 'theme.js', 'agent.js', 'campus.js', 'BLOG_TEMPLATE.md', 'assets']) await cp(join(root, file), join(dist, file), { recursive: true });
+  for (const file of ['styles.css', 'site.js', 'theme.js', 'agent.js', 'campus.js', 'personal.js', 'BLOG_TEMPLATE.md', 'assets']) await cp(join(root, file), join(dist, file), { recursive: true });
   await writeFile(join(dist, 'index.html'), homeHtml);
   await writeFile(join(dist, 'blogs.html'), blogHtml);
   for (const [file, html] of sectionPages) await writeFile(join(dist, file), html);

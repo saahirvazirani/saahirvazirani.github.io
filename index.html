@@ -13,7 +13,7 @@
     <link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="assets/fonts/bricolage-grotesque.ttf" as="font" type="font/ttf" crossorigin />
     <script src="theme.js?v=courier-v5"></script>
-    <link rel="stylesheet" href="styles.css?v=courier-v7-campus2" />
+    <link rel="stylesheet" href="styles.css?v=courier-v7-personal1" />
   </head>
   <body>
     <a class="skip-link" href="#page-title">Skip to content</a>
@@ -27,6 +27,7 @@
             <a href="#work">Work</a>
             <a href="#about">About</a>
             <a href="#writing">Writing</a>
+            <a href="#personal">Personal</a>
           </nav>
           <button class="theme-toggle" type="button" aria-label="Switch to light theme">Light</button>
         </div>
@@ -76,6 +77,7 @@
           <div class="signal-item"><a href="#a4015"><strong>New Jersey A4015</strong></a><small>Spoke at the Assembly committee and at the Governor's bill signing after passage.</small></div>
           <div class="signal-item"><a href="#defensive-agent"><strong>Defensive AI agent</strong></a><small><strong>Placed third</strong> and won in a hackathon with an agent for LLM-assisted polymorphic malware.</small></div>
         </div>
+        <p class="personal-shortcuts"><a href="#travel">Places I’ve been <span aria-hidden="true">↗</span></a><a href="#media">My media shelf <span aria-hidden="true">↗</span></a></p>
         <p class="compact-links"><a href="blogs.html">Writing</a> · <a href="blogs.html#substack-list">Substacks</a> · <a href="#research">All research &amp; experience</a></p>
       </section>
 
@@ -176,6 +178,13 @@
         </div>
       </section>
 
+      <section class="section personal-section" id="personal" aria-labelledby="personal-heading">
+        <div class="personal-top"><h2 id="personal-heading">Beyond the work.</h2><a href="#page-title">Back to top ↑</a></div>
+        <nav class="personal-nav" aria-label="Personal sections"><a href="#travel">Travel</a><a href="#media">Media</a></nav>
+        <section id="travel" aria-labelledby="travel-heading"><div id="travel-content"></div></section>
+        <section id="media" aria-labelledby="media-heading"><div id="media-content"></div></section>
+      </section>
+
       <footer class="site-footer" id="contact">
         <h2>Contact</h2>
         <p>Open to conversations about AI safety, AI safety entrepreneurship, public policy, research, and public-interest technology.</p>
@@ -203,6 +212,7 @@
     </dialog>
     <script src="site.js?v=campus1" defer></script>
     <script src="agent.js?v=courier-v7-campus2" defer></script>
+    <script src="personal.js?v=1" defer></script>
     <script src="campus.js?v=1" defer></script>
   </body>
 </html>

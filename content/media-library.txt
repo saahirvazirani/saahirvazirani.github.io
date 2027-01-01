@@ -1,0 +1,64 @@
+My media shelf
+Books, essays, podcasts, newsletters, and shows I keep track of.
+Adding to this list
+Add one item per line under the right heading. Use the same format each time. Move an item when its status changes.
+Title — creator (optional) — note or link (optional).
+Keep question marks and “to confirm” notes until the exact title, format, or link is known. For series, add individual volumes as you remember them.
+Currently reading
+The 7 Habits of Highly Effective People
+Empire of AI: Dreams and Nightmares in Sam Altman’s OpenAI
+Reading next
+The Paper Menagerie — Ken Liu — Short story.
+The Alignment Problem — Brian Christian
+Read — books and drama
+If Anyone Builds It, Everyone Dies
+The Psychology of Money
+Darwinian Trap — Exact title to confirm.
+How to Become a Straight-A Student — Cal Newport
+Zero to One — Peter Thiel
+The Coming Wave: Technology, Power, and the Twenty-first Century’s Greatest Dilemma — Michael Bhaskar and Mustafa Suleyman
+The 48 Laws of Power — Robert Greene
+The Bible — Selections read in Catholic school.
+Introduction to AI Safety, Ethics, and Society Notes — Notes.
+Wonder
+Hatchet
+Mind over Water — Rowing book; exact title to confirm.
+Lord of the Flies
+12 Angry Men — Listed with my reading; format to confirm.
+To Kill a Mockingbird
+The Great Gatsby
+The Adventures of Huckleberry Finn
+Lost in Yonkers
+Fences — August Wilson
+Moby-Dick
+As I Lay Dying
+Ranger’s Apprentice — Exact volume to confirm. Original note: “ruins of gorlon?”
+Mythology: Timeless Tales of Gods and Heroes — 75th Anniversary Illustrated Edition.
+Walden — Thoreau
+The Black Stallion — Title to confirm.
+Captain Underpants — Series; individual volumes to add.
+Dog Man — Series; individual volumes to add.
+Read — essays and stories
+The Devil and Tom Walker
+Self-Reliance — Ralph Waldo Emerson
+Nature — Ralph Waldo Emerson
+Podcasts, newsletters, and communities
+8020 AI — Name and format to confirm. Original note: “8020 AI??”
+AI Frontiers — Specific feed to confirm.
+AI Alignment and Safety Initiative at Princeton — Format and link to confirm.
+Dwarkesh Podcast
+Shows
+Power Rangers — Assorted series, from Mighty Morphin through Super Ninja Steel.
+Ben 10 — Original series, Alien Force, Ultimate Alien, and Omniverse.
+Pantheon
+Pokémon
+The Good Place
+Attack on Titan
+Sword Art Online
+Naruto
+To confirm
+Darwinian Trap; Mind over Water; Ranger’s Apprentice volume (“ruins of gorlon?”); The Black Stallion; the format of 12 Angry Men; individual Captain Underpants and Dog Man volumes; “8020 AI??”; the specific AI Frontiers feed; the format and link for the Princeton initiative.
+Future additions
+Title — creator — format — status — note — link
+Suggested formats: book, essay, short story, podcast, newsletter, community, show, film, other.
+Suggested statuses: reading, read, up next, following, on my list. Add dates or ratings only if useful.

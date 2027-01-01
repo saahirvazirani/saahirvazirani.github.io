@@ -13,7 +13,7 @@
   for (const [id, title] of [
     ["research", "Research and projects"], ["work", "Experience and advocacy"],
     ["about", "Interests, education and honors"], ["writing", "Recent writing"],
-    ["contact", "Get in touch"],
+    ["contact", "Get in touch"], ["travel", "Places I’ve been"], ["media", "My media shelf"],
   ]) {
     add(title, "#" + id, ["about", "contact"].includes(id) ? document.getElementById(id).textContent : "");
   }

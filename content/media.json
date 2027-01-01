@@ -1,0 +1,370 @@
+[
+  {
+    "id": "media-01",
+    "title": "The 7 Habits of Highly Effective People",
+    "kind": "Books",
+    "status": "Reading",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-02",
+    "title": "Empire of AI: Dreams and Nightmares in Sam Altman’s OpenAI",
+    "kind": "Books",
+    "status": "Reading",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-03",
+    "title": "The Paper Menagerie",
+    "kind": "Essays & stories",
+    "status": "Up next",
+    "creator": "Ken Liu",
+    "note": "Short story."
+  },
+  {
+    "id": "media-04",
+    "title": "The Alignment Problem",
+    "kind": "Books",
+    "status": "Up next",
+    "creator": "Brian Christian",
+    "note": ""
+  },
+  {
+    "id": "media-05",
+    "title": "If Anyone Builds It, Everyone Dies",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-06",
+    "title": "The Psychology of Money",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-07",
+    "title": "Darwinian Trap",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": "Exact title to confirm."
+  },
+  {
+    "id": "media-08",
+    "title": "How to Become a Straight-A Student",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "Cal Newport",
+    "note": ""
+  },
+  {
+    "id": "media-09",
+    "title": "Zero to One",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "Peter Thiel",
+    "note": ""
+  },
+  {
+    "id": "media-10",
+    "title": "The Coming Wave: Technology, Power, and the Twenty-first Century’s Greatest Dilemma",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "Michael Bhaskar and Mustafa Suleyman",
+    "note": ""
+  },
+  {
+    "id": "media-11",
+    "title": "The 48 Laws of Power",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "Robert Greene",
+    "note": ""
+  },
+  {
+    "id": "media-12",
+    "title": "The Bible",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": "Selections read in Catholic school."
+  },
+  {
+    "id": "media-13",
+    "title": "Introduction to AI Safety, Ethics, and Society Notes",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": "Notes."
+  },
+  {
+    "id": "media-14",
+    "title": "Wonder",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-15",
+    "title": "Hatchet",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-16",
+    "title": "Mind over Water",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": "Rowing book; exact title to confirm."
+  },
+  {
+    "id": "media-17",
+    "title": "Lord of the Flies",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-18",
+    "title": "12 Angry Men",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": "Listed with my reading; format to confirm."
+  },
+  {
+    "id": "media-19",
+    "title": "To Kill a Mockingbird",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-20",
+    "title": "The Great Gatsby",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-21",
+    "title": "The Adventures of Huckleberry Finn",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-22",
+    "title": "Lost in Yonkers",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-23",
+    "title": "Fences",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "August Wilson",
+    "note": ""
+  },
+  {
+    "id": "media-24",
+    "title": "Moby-Dick",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-25",
+    "title": "As I Lay Dying",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-26",
+    "title": "Ranger’s Apprentice",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": "Exact volume to confirm. Original note: “ruins of gorlon?”"
+  },
+  {
+    "id": "media-27",
+    "title": "Mythology: Timeless Tales of Gods and Heroes",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": "75th Anniversary Illustrated Edition."
+  },
+  {
+    "id": "media-28",
+    "title": "The Devil and Tom Walker",
+    "kind": "Essays & stories",
+    "status": "Read",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-29",
+    "title": "Self-Reliance",
+    "kind": "Essays & stories",
+    "status": "Read",
+    "creator": "Ralph Waldo Emerson",
+    "note": ""
+  },
+  {
+    "id": "media-30",
+    "title": "Nature",
+    "kind": "Essays & stories",
+    "status": "Read",
+    "creator": "Ralph Waldo Emerson",
+    "note": ""
+  },
+  {
+    "id": "media-31",
+    "title": "Walden",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "Thoreau",
+    "note": ""
+  },
+  {
+    "id": "media-32",
+    "title": "The Black Stallion",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": "Title to confirm."
+  },
+  {
+    "id": "media-33",
+    "title": "Captain Underpants",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": "Series; individual volumes to add."
+  },
+  {
+    "id": "media-34",
+    "title": "Dog Man",
+    "kind": "Books",
+    "status": "Read",
+    "creator": "",
+    "note": "Series; individual volumes to add."
+  },
+  {
+    "id": "media-35",
+    "title": "8020 AI",
+    "kind": "Podcasts & newsletters",
+    "status": "Following",
+    "creator": "",
+    "note": "Name and format to confirm. Original note: “8020 AI??”"
+  },
+  {
+    "id": "media-36",
+    "title": "AI Frontiers",
+    "kind": "Podcasts & newsletters",
+    "status": "Following",
+    "creator": "",
+    "note": "Specific feed to confirm."
+  },
+  {
+    "id": "media-37",
+    "title": "AI Alignment and Safety Initiative at Princeton",
+    "kind": "Podcasts & newsletters",
+    "status": "Following",
+    "creator": "",
+    "note": "Format and link to confirm."
+  },
+  {
+    "id": "media-38",
+    "title": "Dwarkesh Podcast",
+    "kind": "Podcasts & newsletters",
+    "status": "Following",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-39",
+    "title": "Power Rangers",
+    "kind": "Shows",
+    "status": "On my list",
+    "creator": "",
+    "note": "Assorted series, from Mighty Morphin through Super Ninja Steel."
+  },
+  {
+    "id": "media-40",
+    "title": "Ben 10",
+    "kind": "Shows",
+    "status": "On my list",
+    "creator": "",
+    "note": "Original series, Alien Force, Ultimate Alien, and Omniverse."
+  },
+  {
+    "id": "media-41",
+    "title": "Pantheon",
+    "kind": "Shows",
+    "status": "On my list",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-42",
+    "title": "Pokémon",
+    "kind": "Shows",
+    "status": "On my list",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-43",
+    "title": "The Good Place",
+    "kind": "Shows",
+    "status": "On my list",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-44",
+    "title": "Attack on Titan",
+    "kind": "Shows",
+    "status": "On my list",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-45",
+    "title": "Sword Art Online",
+    "kind": "Shows",
+    "status": "On my list",
+    "creator": "",
+    "note": ""
+  },
+  {
+    "id": "media-46",
+    "title": "Naruto",
+    "kind": "Shows",
+    "status": "On my list",
+    "creator": "",
+    "note": ""
+  }
+]
