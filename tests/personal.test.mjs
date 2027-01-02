@@ -14,9 +14,18 @@ test('personal sections preserve known travel and media while keeping uncertaint
   assert.equal(media.filter(item => item.title === 'Hatchet').length, 1);
   assert.equal(media.filter(item => item.title === 'The Psychology of Money').length, 1);
   assert.equal(media.filter(item => item.status === 'Reading').length, 2);
-  assert.ok(media.find(item => item.title === '8020 AI').note.includes('confirm'));
+  assert.equal(media.find(item => item.id === 'media-35').url, 'https://www.8020ai.co/subscribe');
+  assert.equal(media.find(item => item.id === 'media-01').creator, 'Stephen R. Covey');
+  assert.ok(media.every(item => item.creator));
+  assert.ok(media.every(item => !/confirm|volumes to add/.test(item.note)));
+  assert.equal(media.length, 48);
   const sections = await personalSections();
   assert.ok(sections['media-content'].includes('Empire of AI'));
+  assert.ok(sections['media-content'].includes('https://alignment.dais.princeton.edu/aias-podcast'));
+  for (const item of media) {
+    assert.ok(sections['media-content'].includes('id="' + item.id + '"'));
+    if (item.url) assert.ok(sections['media-content'].includes('href="' + item.url + '"'));
+  }
   assert.ok(sections['travel-content'].includes('16 countries'));
 });
 

@@ -3,61 +3,63 @@ Books, essays, podcasts, newsletters, and shows I keep track of.
 Adding to this list
 Add one item per line under the right heading. Use the same format each time. Move an item when its status changes.
 Title — creator (optional) — note or link (optional).
-Keep question marks and “to confirm” notes until the exact title, format, or link is known. For series, add individual volumes as you remember them.
+Keep question marks and “to confirm” notes until the exact title, format, or link is known. Book series can stay as a single entry.
 Currently reading
-The 7 Habits of Highly Effective People
-Empire of AI: Dreams and Nightmares in Sam Altman’s OpenAI
+The 7 Habits of Highly Effective People — Stephen R. Covey
+Empire of AI: Dreams and Nightmares in Sam Altman’s OpenAI — Karen Hao
 Reading next
 The Paper Menagerie — Ken Liu — Short story.
 The Alignment Problem — Brian Christian
 Read — books and drama
-If Anyone Builds It, Everyone Dies
-The Psychology of Money
-Darwinian Trap — Exact title to confirm.
+If Anyone Builds It, Everyone Dies — Eliezer Yudkowsky and Nate Soares
+The Psychology of Money — Morgan Housel
+The Darwinian Trap — Kristian Rönn — https://www.penguinrandomhouse.com/books/723275/the-darwinian-trap-by-kristian-ronn/
 How to Become a Straight-A Student — Cal Newport
-Zero to One — Peter Thiel
+Zero to One — Peter Thiel with Blake Masters
 The Coming Wave: Technology, Power, and the Twenty-first Century’s Greatest Dilemma — Michael Bhaskar and Mustafa Suleyman
 The 48 Laws of Power — Robert Greene
-The Bible — Selections read in Catholic school.
-Introduction to AI Safety, Ethics, and Society Notes — Notes.
-Wonder
-Hatchet
-Mind over Water — Rowing book; exact title to confirm.
-Lord of the Flies
-12 Angry Men — Listed with my reading; format to confirm.
-To Kill a Mockingbird
-The Great Gatsby
-The Adventures of Huckleberry Finn
-Lost in Yonkers
+The Bible — Various authors — Selections read in Catholic school.
+Introduction to AI Safety, Ethics, and Society — Dan Hendrycks · Center for AI Safety (CAIS) — Notes on the textbook and course developed by Dan Hendrycks at the Center for AI Safety. — https://www.aisafetybook.com/
+Wonder — R. J. Palacio
+Hatchet — Gary Paulsen
+Mind Over Water: Lessons on Life from the Art of Rowing — Craig Lambert
+Lord of the Flies — William Golding
+12 Angry Men — Reginald Rose — Play.
+To Kill a Mockingbird — Harper Lee
+The Great Gatsby — F. Scott Fitzgerald
+The Adventures of Huckleberry Finn — Mark Twain
+Lost in Yonkers — Neil Simon
 Fences — August Wilson
-Moby-Dick
-As I Lay Dying
-Ranger’s Apprentice — Exact volume to confirm. Original note: “ruins of gorlon?”
-Mythology: Timeless Tales of Gods and Heroes — 75th Anniversary Illustrated Edition.
-Walden — Thoreau
-The Black Stallion — Title to confirm.
-Captain Underpants — Series; individual volumes to add.
-Dog Man — Series; individual volumes to add.
+Moby-Dick — Herman Melville
+As I Lay Dying — William Faulkner
+The Ruins of Gorlan (Ranger’s Apprentice, Book 1) — John Flanagan — https://www.amazon.com/dp/B001QNVPKY
+Mythology: Timeless Tales of Gods and Heroes — Edith Hamilton; illustrated by Jim Tierney — 75th Anniversary Illustrated Edition.
+Walden — Henry David Thoreau
+The Black Stallion — Walter Farley — https://www.amazon.com/dp/0679813438
+Captain Underpants — Dav Pilkey — Book series.
+Dog Man — Dav Pilkey — Book series.
 Read — essays and stories
-The Devil and Tom Walker
+The Devil and Tom Walker — Washington Irving
 Self-Reliance — Ralph Waldo Emerson
 Nature — Ralph Waldo Emerson
 Podcasts, newsletters, and communities
-8020 AI — Name and format to confirm. Original note: “8020 AI??”
-AI Frontiers — Specific feed to confirm.
-AI Alignment and Safety Initiative at Princeton — Format and link to confirm.
-Dwarkesh Podcast
+80/20 AI — Alamin and Hossein · 80/20 AI — Daily AI newsletter. — https://www.8020ai.co/subscribe
+AI Frontiers — AI Frontiers contributors · supported by the Center for AI Safety — Email newsletter and website. — https://www.ai-frontiers.org/
+AIAS Seminar Podcast — Princeton AI Alignment and Safety — Podcast from Princeton AI Alignment and Safety. — https://alignment.dais.princeton.edu/aias-podcast
+Dwarkesh Podcast — Dwarkesh Patel — https://www.dwarkesh.com/
+The Wall Street Journal — The Wall Street Journal newsroom — Newspaper and website. — https://www.wsj.com/
+The New York Times — The New York Times newsroom — Newspaper and website. — https://www.nytimes.com/
 Shows
-Power Rangers — Assorted series, from Mighty Morphin through Super Ninja Steel.
-Ben 10 — Original series, Alien Force, Ultimate Alien, and Omniverse.
-Pantheon
-Pokémon
-The Good Place
-Attack on Titan
-Sword Art Online
-Naruto
+Power Rangers — Haim Saban and Shuki Levy — Assorted series, from Mighty Morphin through Super Ninja Steel.
+Ben 10 — Man of Action — Original series, Alien Force, Ultimate Alien, and Omniverse.
+Pantheon — Craig Silverstein; based on stories by Ken Liu
+Pokémon — The Pokémon Company · OLM — Animated series. Credited to its production organizations.
+The Good Place — Michael Schur
+Attack on Titan — Hajime Isayama (original manga)
+Sword Art Online — Reki Kawahara (original novels)
+Naruto — Masashi Kishimoto (original manga)
 To confirm
-Darwinian Trap; Mind over Water; Ranger’s Apprentice volume (“ruins of gorlon?”); The Black Stallion; the format of 12 Angry Men; individual Captain Underpants and Dog Man volumes; “8020 AI??”; the specific AI Frontiers feed; the format and link for the Princeton initiative.
+All previously flagged titles, formats, and publication links are confirmed.
 Future additions
 Title — creator — format — status — note — link
 Suggested formats: book, essay, short story, podcast, newsletter, community, show, film, other.

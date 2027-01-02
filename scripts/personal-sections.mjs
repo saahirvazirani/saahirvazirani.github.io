@@ -30,7 +30,7 @@ export async function personalSections() {
     <p class="shelf-empty" hidden>No matches. Try another title or reset the filters.</p>
     <div class="media-list">${media.map(i=>`<details class="media-item" id="${i.id}" data-kind="${escape(i.kind)}" data-status="${i.status}">
       <summary><span class="book-tab" aria-hidden="true"></span><span class="media-title">${escape(i.title)}${i.creator ? `<small>${escape(i.creator)}</small>` : ''}</span><span class="media-state">${i.status}</span></summary>
-      <div class="media-detail"><p class="media-format">${escape(i.kind)} · ${i.status}</p>${i.note ? `<p>${escape(i.note)}</p>` : ''}<a href="#${i.id}" class="media-permalink">Link to this item</a></div>
+      <div class="media-detail"><p class="media-format">${escape(i.kind)} · ${i.status}</p>${i.note ? `<p>${escape(i.note)}</p>` : ''}${i.url ? `<a href="${escape(i.url)}" class="media-source">Visit source</a> · ` : ''}<a href="#${i.id}" class="media-permalink">Link to this item</a></div>
     </details>`).join('')}</div>`;
   return { 'travel-content': travel, 'media-content': shelf };
 }

@@ -4,7 +4,7 @@
     "title": "The 7 Habits of Highly Effective People",
     "kind": "Books",
     "status": "Reading",
-    "creator": "",
+    "creator": "Stephen R. Covey",
     "note": ""
   },
   {
@@ -12,7 +12,7 @@
     "title": "Empire of AI: Dreams and Nightmares in Sam Altman’s OpenAI",
     "kind": "Books",
     "status": "Reading",
-    "creator": "",
+    "creator": "Karen Hao",
     "note": ""
   },
   {
@@ -36,7 +36,7 @@
     "title": "If Anyone Builds It, Everyone Dies",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
+    "creator": "Eliezer Yudkowsky and Nate Soares",
     "note": ""
   },
   {
@@ -44,16 +44,17 @@
     "title": "The Psychology of Money",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
+    "creator": "Morgan Housel",
     "note": ""
   },
   {
     "id": "media-07",
-    "title": "Darwinian Trap",
+    "title": "The Darwinian Trap",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
-    "note": "Exact title to confirm."
+    "creator": "Kristian Rönn",
+    "note": "",
+    "url": "https://www.penguinrandomhouse.com/books/723275/the-darwinian-trap-by-kristian-ronn/"
   },
   {
     "id": "media-08",
@@ -68,7 +69,7 @@
     "title": "Zero to One",
     "kind": "Books",
     "status": "Read",
-    "creator": "Peter Thiel",
+    "creator": "Peter Thiel with Blake Masters",
     "note": ""
   },
   {
@@ -92,23 +93,24 @@
     "title": "The Bible",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
+    "creator": "Various authors",
     "note": "Selections read in Catholic school."
   },
   {
     "id": "media-13",
-    "title": "Introduction to AI Safety, Ethics, and Society Notes",
+    "title": "Introduction to AI Safety, Ethics, and Society",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
-    "note": "Notes."
+    "creator": "Dan Hendrycks · Center for AI Safety (CAIS)",
+    "note": "Notes on the textbook and course developed by Dan Hendrycks at the Center for AI Safety.",
+    "url": "https://www.aisafetybook.com/"
   },
   {
     "id": "media-14",
     "title": "Wonder",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
+    "creator": "R. J. Palacio",
     "note": ""
   },
   {
@@ -116,23 +118,23 @@
     "title": "Hatchet",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
+    "creator": "Gary Paulsen",
     "note": ""
   },
   {
     "id": "media-16",
-    "title": "Mind over Water",
+    "title": "Mind Over Water: Lessons on Life from the Art of Rowing",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
-    "note": "Rowing book; exact title to confirm."
+    "creator": "Craig Lambert",
+    "note": ""
   },
   {
     "id": "media-17",
     "title": "Lord of the Flies",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
+    "creator": "William Golding",
     "note": ""
   },
   {
@@ -140,15 +142,15 @@
     "title": "12 Angry Men",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
-    "note": "Listed with my reading; format to confirm."
+    "creator": "Reginald Rose",
+    "note": "Play."
   },
   {
     "id": "media-19",
     "title": "To Kill a Mockingbird",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
+    "creator": "Harper Lee",
     "note": ""
   },
   {
@@ -156,7 +158,7 @@
     "title": "The Great Gatsby",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
+    "creator": "F. Scott Fitzgerald",
     "note": ""
   },
   {
@@ -164,7 +166,7 @@
     "title": "The Adventures of Huckleberry Finn",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
+    "creator": "Mark Twain",
     "note": ""
   },
   {
@@ -172,7 +174,7 @@
     "title": "Lost in Yonkers",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
+    "creator": "Neil Simon",
     "note": ""
   },
   {
@@ -188,7 +190,7 @@
     "title": "Moby-Dick",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
+    "creator": "Herman Melville",
     "note": ""
   },
   {
@@ -196,23 +198,24 @@
     "title": "As I Lay Dying",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
+    "creator": "William Faulkner",
     "note": ""
   },
   {
     "id": "media-26",
-    "title": "Ranger’s Apprentice",
+    "title": "The Ruins of Gorlan (Ranger’s Apprentice, Book 1)",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
-    "note": "Exact volume to confirm. Original note: “ruins of gorlon?”"
+    "creator": "John Flanagan",
+    "note": "",
+    "url": "https://www.amazon.com/dp/B001QNVPKY"
   },
   {
     "id": "media-27",
     "title": "Mythology: Timeless Tales of Gods and Heroes",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
+    "creator": "Edith Hamilton; illustrated by Jim Tierney",
     "note": "75th Anniversary Illustrated Edition."
   },
   {
@@ -220,7 +223,7 @@
     "title": "The Devil and Tom Walker",
     "kind": "Essays & stories",
     "status": "Read",
-    "creator": "",
+    "creator": "Washington Irving",
     "note": ""
   },
   {
@@ -244,7 +247,7 @@
     "title": "Walden",
     "kind": "Books",
     "status": "Read",
-    "creator": "Thoreau",
+    "creator": "Henry David Thoreau",
     "note": ""
   },
   {
@@ -252,63 +255,68 @@
     "title": "The Black Stallion",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
-    "note": "Title to confirm."
+    "creator": "Walter Farley",
+    "note": "",
+    "url": "https://www.amazon.com/dp/0679813438"
   },
   {
     "id": "media-33",
     "title": "Captain Underpants",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
-    "note": "Series; individual volumes to add."
+    "creator": "Dav Pilkey",
+    "note": "Book series."
   },
   {
     "id": "media-34",
     "title": "Dog Man",
     "kind": "Books",
     "status": "Read",
-    "creator": "",
-    "note": "Series; individual volumes to add."
+    "creator": "Dav Pilkey",
+    "note": "Book series."
   },
   {
     "id": "media-35",
-    "title": "8020 AI",
+    "title": "80/20 AI",
     "kind": "Podcasts & newsletters",
     "status": "Following",
-    "creator": "",
-    "note": "Name and format to confirm. Original note: “8020 AI??”"
+    "creator": "Alamin and Hossein · 80/20 AI",
+    "note": "Daily AI newsletter.",
+    "url": "https://www.8020ai.co/subscribe"
   },
   {
     "id": "media-36",
     "title": "AI Frontiers",
     "kind": "Podcasts & newsletters",
     "status": "Following",
-    "creator": "",
-    "note": "Specific feed to confirm."
+    "creator": "AI Frontiers contributors · supported by the Center for AI Safety",
+    "note": "Email newsletter and website.",
+    "url": "https://www.ai-frontiers.org/"
   },
   {
     "id": "media-37",
-    "title": "AI Alignment and Safety Initiative at Princeton",
+    "title": "AIAS Seminar Podcast",
     "kind": "Podcasts & newsletters",
     "status": "Following",
-    "creator": "",
-    "note": "Format and link to confirm."
+    "creator": "Princeton AI Alignment and Safety",
+    "note": "Podcast from Princeton AI Alignment and Safety.",
+    "url": "https://alignment.dais.princeton.edu/aias-podcast"
   },
   {
     "id": "media-38",
     "title": "Dwarkesh Podcast",
     "kind": "Podcasts & newsletters",
     "status": "Following",
-    "creator": "",
-    "note": ""
+    "creator": "Dwarkesh Patel",
+    "note": "",
+    "url": "https://www.dwarkesh.com/"
   },
   {
     "id": "media-39",
     "title": "Power Rangers",
     "kind": "Shows",
     "status": "On my list",
-    "creator": "",
+    "creator": "Haim Saban and Shuki Levy",
     "note": "Assorted series, from Mighty Morphin through Super Ninja Steel."
   },
   {
@@ -316,7 +324,7 @@
     "title": "Ben 10",
     "kind": "Shows",
     "status": "On my list",
-    "creator": "",
+    "creator": "Man of Action",
     "note": "Original series, Alien Force, Ultimate Alien, and Omniverse."
   },
   {
@@ -324,7 +332,7 @@
     "title": "Pantheon",
     "kind": "Shows",
     "status": "On my list",
-    "creator": "",
+    "creator": "Craig Silverstein; based on stories by Ken Liu",
     "note": ""
   },
   {
@@ -332,15 +340,15 @@
     "title": "Pokémon",
     "kind": "Shows",
     "status": "On my list",
-    "creator": "",
-    "note": ""
+    "creator": "The Pokémon Company · OLM",
+    "note": "Animated series. Credited to its production organizations."
   },
   {
     "id": "media-43",
     "title": "The Good Place",
     "kind": "Shows",
     "status": "On my list",
-    "creator": "",
+    "creator": "Michael Schur",
     "note": ""
   },
   {
@@ -348,7 +356,7 @@
     "title": "Attack on Titan",
     "kind": "Shows",
     "status": "On my list",
-    "creator": "",
+    "creator": "Hajime Isayama (original manga)",
     "note": ""
   },
   {
@@ -356,7 +364,7 @@
     "title": "Sword Art Online",
     "kind": "Shows",
     "status": "On my list",
-    "creator": "",
+    "creator": "Reki Kawahara (original novels)",
     "note": ""
   },
   {
@@ -364,7 +372,25 @@
     "title": "Naruto",
     "kind": "Shows",
     "status": "On my list",
-    "creator": "",
+    "creator": "Masashi Kishimoto (original manga)",
     "note": ""
+  },
+  {
+    "id": "media-47",
+    "title": "The Wall Street Journal",
+    "kind": "Podcasts & newsletters",
+    "status": "Following",
+    "creator": "The Wall Street Journal newsroom",
+    "note": "Newspaper and website.",
+    "url": "https://www.wsj.com/"
+  },
+  {
+    "id": "media-48",
+    "title": "The New York Times",
+    "kind": "Podcasts & newsletters",
+    "status": "Following",
+    "creator": "The New York Times newsroom",
+    "note": "Newspaper and website.",
+    "url": "https://www.nytimes.com/"
   }
 ]
