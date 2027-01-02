@@ -29,7 +29,9 @@ checked every six hours by GitHub Pages. New posts do not need this template.
 
 The sync uses curl with a Node fallback. Both publications must return valid
 feeds, including a valid empty feed for a publication with no public posts.
-If either fails, the job fails and previously imported posts remain intact.
+If either fails, the sync step reports failure and previously imported posts remain intact.
+Pages still deploys unrelated website updates with saved posts and an explicit workflow warning;
+the public status report records the failed refresh rather than claiming the feed is current.
 
 Each successful deployment publishes `/substack-status.json` with the actual
 check time, publication results, feed post counts, and HTTP client used.

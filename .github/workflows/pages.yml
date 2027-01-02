@@ -30,17 +30,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Sync, verify, and commit snapshot
+      - name: Install and verify
+        run: |
+          npm ci
+          npm test
+          npm run test:content
+      - name: Refresh Substack feeds
+        id: substack
+        continue-on-error: true
+        run: npm run sync:substack
+      - name: Report saved-content fallback
+        if: steps.substack.outcome == 'failure'
+        run: echo "::warning::Substack refresh failed. Deploying saved posts; see the feed report for details."
+      - name: Build and commit snapshot
         shell: bash
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for attempt in 1 2 3; do
-            npm ci
-            npm test
-            npm run test:content
-            npm run sync:substack
             npm run build
             git add blogs/substack-snapshot.json
             if ! git diff --cached --quiet; then
